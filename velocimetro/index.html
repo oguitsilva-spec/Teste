@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<title>Velocímetro de CPA · HUB</title>
+<style>
+  :root{
+    --bg:#0b0f17; --card:#121826; --card2:#171f30; --line:#243049;
+    --txt:#e6ebf5; --mut:#8b97b0; --dim:#5b6782;
+    --otimo:#22c55e; --meta:#a3e635; --aten:#f59e0b; --prej:#ef4444; --info:#60a5fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+       padding:max(16px,env(safe-area-inset-top)) 16px 40px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  h1 small{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:3px}
+  .controls{display:flex;gap:8px;align-items:center}
+  .tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .tabs button{background:none;border:0;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:7px 12px;border-radius:7px;cursor:pointer}
+  .tabs button.on{background:var(--card2);color:var(--txt);box-shadow:0 0 0 1px var(--line)}
+  .btn{background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 13px inherit;font-family:inherit;padding:8px 12px;border-radius:10px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card.acc{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:center}
+  @media(max-width:760px){.card.acc{grid-template-columns:1fr}}
+  .ctitle{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+  .ctitle h2{font-size:15px;font-weight:700}
+  .ctitle .sub{font-size:11.5px;color:var(--mut);margin-top:2px;font-family:ui-monospace,Menlo,monospace}
+  .pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .gauge{width:100%;max-width:360px;display:block;margin:6px auto 0}
+  .needle{transition:transform 1s cubic-bezier(.3,1.4,.5,1);transform-box:view-box;transform-origin:150px 160px}
+  .readout{text-align:center;margin-top:-6px}
+  .readout .v{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .readout .l{font-size:12px;color:var(--mut);margin-top:2px}
+  .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:11.5px;color:var(--mut)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .targets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .targets div{background:var(--card2);border-radius:10px;padding:8px 10px;border-left:3px solid}
+  .targets b{display:block;font-size:14px}
+  .targets span{font-size:11px;color:var(--mut)}
+  .funnel{margin-top:6px}
+  .frow{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .frow .n{color:var(--mut)}
+  .bar{height:7px;background:var(--card2);border-radius:9px;position:relative;overflow:visible}
+  .bar span{position:absolute;inset:0 auto 0 0;border-radius:9px}
+  .bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff8;border-radius:2px}
+  .frow .x{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+  .kpis div{background:var(--card2);border-radius:10px;padding:8px 10px}
+  .kpis b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kpis span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .diag{margin-top:12px;background:var(--card2);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5}
+  .diag h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+  .diag li{margin-left:16px}
+  .diag .act{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .warn{font-size:11.5px;color:var(--aten);margin-top:8px}
+  .accinfo h2{font-size:22px;margin-bottom:4px}
+  .accinfo p{color:var(--mut);font-size:13px;line-height:1.5}
+  .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .mini div{background:var(--card2);border-radius:12px;padding:12px}
+  .mini b{font-size:18px;display:block;font-variant-numeric:tabular-nums}
+  .mini span{font-size:11px;color:var(--mut)}
+  @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}.tabs button{padding:7px 9px;white-space:nowrap}.controls{width:100%;justify-content:space-between}.btn{white-space:nowrap}}
+  .foot{margin-top:18px;font-size:11.5px;color:var(--dim);line-height:1.6}
+  dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:520px;width:calc(100% - 24px)}
+  dialog::backdrop{background:#000a}
+  dialog h3{font-size:16px;margin-bottom:12px}
+  dialog fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  dialog legend{padding:0 6px;font-weight:700;font-size:13px}
+  dialog label{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin:6px 0}
+  dialog input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;width:100%}
+  dialog .row{display:flex;gap:8px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Velocímetro de CPA · HUB Prática Criativa
+      <small>Campanhas de venda ativas · Meta Ads · dados de 08/12/2026</small></h1>
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button data-p="3d">3 dias</button><button data-p="7d" class="on">7 dias</button>
+        <button data-p="30d">30 dias</button><button data-p="90d">90 dias</button>
+      </div>
+      <button class="btn" id="cfgBtn" title="Ajustar metas">⚙︎ Metas</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">
+    Compras = atribuídas pelo Meta (pixel). A receita é estimada como <b>compras × ticket</b>, porque o valor que o pixel envia não bate com o ticket.
+    Faixas: <b>CPA ótimo</b> = ticket ÷ ROAS ótimo · <b>CPA alvo</b> = ticket ÷ ROAS alvo · <b>CPA limite</b> = ticket ÷ ROAS limite.
+    ◆ branco = CPA real informado (checkout). Linhas brancas nas barras do funil = referência mínima.
+    Com menos de 3 compras no período a decisão fica bloqueada por amostra insuficiente.
+  </p>
+</div>
+
+<dialog id="cfg">
+  <h3>Metas por produto</h3>
+  <div id="cfgBody"></div>
+  <div class="row"><button class="btn" id="cfgReset">Restaurar padrão</button><button class="btn" id="cfgSave" style="background:#1d4ed8;border-color:#1d4ed8">Salvar</button></div>
+</dialog>
+
+<script>
+/* ===== Dados reais (Meta Ads · conta HUB 701459159899117) ===== */
+const ACCOUNT = { name:"HUB Prática Criativa", id:"701459159899117" };
+// s=gasto, i=impressões, c=cliques no link, lp=visualizações da página, ic=checkouts, p=compras
+const CAMPAIGNS = [
+  { key:"combo", product:"Combo", name:"[O7][PQ][VENDAS][COMBO]",
+    data:{ "3d":{s:229.91,i:11098,c:99,lp:69,ic:12,p:1}, "7d":{s:507.84,i:22107,c:198,lp:151,ic:21,p:2},
+           "30d":{s:858.38,i:31467,c:279,lp:167,ic:25,p:2}, "90d":{s:1947.12,i:87644,c:636,lp:453,ic:51,p:5} } },
+  { key:"template", product:"Template", name:"[O7][VENDAS][TEMPLATE]",
+    data:{ "3d":{s:162.48,i:52620,c:168,lp:94,ic:6,p:0}, "7d":{s:324.96,i:85136,c:264,lp:148,ic:9,p:0},
+           "30d":{s:689.15,i:149667,c:492,lp:318,ic:18,p:0}, "90d":{s:4794.67,i:1192333,c:4317,lp:2231,ic:127,p:11} } },
+];
+const DEFAULTS = {
+  combo:    { ticket:1297, rOtimo:5, rAlvo:3, rLimite:2, cpaReal:449.82 },
+  template: { ticket:497,  rOtimo:5, rAlvo:3, rLimite:2, cpaReal:246 },
+};
+const BENCH = { ctr:0.8, connect:75, checkout:15, compra:10 }; // skill tráfego perpétuo
+const C = { otimo:"#22c55e", meta:"#a3e635", aten:"#f59e0b", prej:"#ef4444", info:"#60a5fa", mut:"#8b97b0" };
+
+let cfg = JSON.parse(localStorage.getItem("velocimetro-cfg-hub") || "null") || structuredClone(DEFAULTS);
+let period = "7d";
+
+const brl = v => v==null||!isFinite(v) ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:v>=1000?0:2});
+const pct = v => v==null||!isFinite(v) ? "—" : v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+const num = v => v.toLocaleString("pt-BR",{maximumFractionDigits:2});
+
+function targets(k){ const t=cfg[k]; return { otimo:t.ticket/t.rOtimo, alvo:t.ticket/t.rAlvo, limite:t.ticket/t.rLimite, ticket:t.ticket, real:t.cpaReal }; }
+
+/* ===== Gauge SVG ===== */
+const CX=150, CY=160, R=118;
+const pt = (f,r=R) => { const a=Math.PI-f*Math.PI; return [CX+r*Math.cos(a), CY-r*Math.sin(a)]; };
+function arc(f1,f2,color,w=22){ const [x1,y1]=pt(f1),[x2,y2]=pt(f2);
+  return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" stroke="${color}" stroke-width="${w}" fill="none"/>`; }
+function gauge({zones,max,value,marks=[],real=null,dim=false}){
+  const f = v => Math.max(0,Math.min(1,v/max));
+  let s = `<svg class="gauge" viewBox="0 0 300 200">`;
+  s += arc(0,1,"#1c2536",26);
+  zones.forEach(z => s += arc(f(z.from),f(z.to),z.color+(dim?"55":"")));
+  for(let i=0;i<=40;i++){ const fr=i/40,[a,b]=pt(fr,R-17),[c,d]=pt(fr,R-(i%5?21:25));
+    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#3a4762" stroke-width="${i%5?1:1.6}"/>`; }
+  marks.forEach(m=>{ const [a,b]=pt(f(m.v),R+14),[c,d]=pt(f(m.v),R-11),[tx,ty]=pt(f(m.v),R+27);
+    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e6ebf5" stroke-width="1.5" opacity=".7"/>`;
+    s+=`<text x="${tx}" y="${ty+3}" fill="#8b97b0" font-size="9.5" font-weight="600" text-anchor="middle">${m.label}</text>`; });
+  if(real!=null){ const [x,y]=pt(f(real),R); s+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff" stroke="#0b0f17" stroke-width="2" transform="rotate(45 ${x} ${y})"/>`; }
+  const deg = f(value)*180;
+  s += `<g class="needle" style="transform:rotate(0deg)" data-deg="${deg}">
+          <path d="M${CX} ${CY-5} L${CX-R+30} ${CY} L${CX} ${CY+5} Z" fill="#e6ebf5"/></g>
+        <circle cx="${CX}" cy="${CY}" r="11" fill="#e6ebf5"/><circle cx="${CX}" cy="${CY}" r="5" fill="#121826"/>`;
+  return s+`</svg>`;
+}
+
+/* ===== Lógica ===== */
+function status(cpa,t,p,spend){
+  if(p===0){
+    if(spend>t.limite) return {k:"prej",txt:"Prejuízo · sem venda",col:C.prej};
+    return {k:"wait",txt:"Sem venda ainda",col:C.mut};
+  }
+  if(cpa<=t.otimo) return {k:"otimo",txt:"Ótimo",col:C.otimo};
+  if(cpa<=t.alvo)  return {k:"meta",txt:"Na meta",col:C.meta};
+  if(cpa<=t.limite)return {k:"aten",txt:"Atenção",col:C.aten};
+  return {k:"prej",txt:"Acima do limite",col:C.prej};
+}
+function funnel(d){
+  return { ctr: d.c/d.i*100, connect: d.lp/d.c*100, checkout: d.ic/d.lp*100, compra: d.ic? d.p/d.ic*100 : null };
+}
+function diagnose(fn,st,d,t){
+  const issues=[];
+  // leitura de baixo para cima (skill tráfego perpétuo)
+  if(fn.compra!=null && fn.compra<BENCH.compra) issues.push(`Taxa de compra ${pct(fn.compra)} (&lt; 10%) → checkout: confiança, formas de pagamento, preço visível antes do checkout.`);
+  if(fn.checkout<BENCH.checkout) issues.push(`Taxa de checkout ${pct(fn.checkout)} (&lt; 15%) → página/oferta: promessa, headline, alinhamento anúncio→página.`);
+  if(fn.connect<BENCH.connect) issues.push(`Connect rate ${pct(fn.connect)} (&lt; 75%) → página lenta ou pixel/API de conversão com falha.`);
+  if(fn.ctr<BENCH.ctr) issues.push(`CTR ${pct(fn.ctr)} (&lt; 0,8%) → criativo ou público: subir novos ganchos.`);
+  let act;
+  const low = d.p<3;
+  if(st.k==="otimo"||st.k==="meta") act = low ? "Tendência boa, mas com menos de 3 compras ainda não dá para escalar com segurança. Mantenha a verba e acompanhe o período maior."
+                                              : "CPA dentro da meta. Pode aumentar a verba em 20–30% e repetir a mesma janela de análise.";
+  else if(st.k==="aten") act = "Entre o alvo e o limite. Mantenha a verba, suba de 2 a 3 criativos novos e ataque o primeiro gargalo da lista.";
+  else if(st.k==="prej") act = "Acima do limite. Reduza a verba e corrija o primeiro gargalo antes de reinvestir. Não pause com base em 1 período só.";
+  else act = `Ainda sem venda. O gasto (${brl(d.s)}) está em ${pct(d.s/t.limite*100)} do CPA limite.`;
+  return {issues,act,low};
+}
+
+/* ===== Render ===== */
+function render(){
+  const grid=document.getElementById("grid"); let html="";
+  // Conta: ROAS estimado = Σ(compras×ticket)/Σgasto
+  let spend=0,rev=0,purch=0;
+  CAMPAIGNS.forEach(c=>{const d=c.data[period]; spend+=d.s; purch+=d.p; rev+=d.p*cfg[c.key].ticket;});
+  const roas = spend? rev/spend : 0;
+  const rO=cfg.combo.rOtimo, rA=cfg.combo.rAlvo, rL=cfg.combo.rLimite, rMax=rO*1.4;
+  const accSt = roas>=rO?{t:"Ótimo",c:C.otimo}:roas>=rA?{t:"Na meta",c:C.meta}:roas>=rL?{t:"Atenção",c:C.aten}:{t:"Abaixo do limite",c:C.prej};
+  html += `<div class="card acc">
+    <div>${gauge({max:rMax,value:Math.min(roas,rMax),
+       zones:[{from:0,to:rL,color:C.prej},{from:rL,to:rA,color:C.aten},{from:rA,to:rO,color:C.meta},{from:rO,to:rMax,color:C.otimo}],
+       marks:[{v:rL,label:"limite "+num(rL)+"x"},{v:rA,label:"alvo "+num(rA)+"x"},{v:rO,label:"ótimo "+num(rO)+"x"}]})}
+      <div class="readout"><div class="v" style="color:${accSt.c}">${num(roas)}x</div><div class="l">ROAS estimado da conta · ${accSt.t}</div></div></div>
+    <div class="accinfo"><h2>Conta ${ACCOUNT.name}</h2>
+      <p>Visão consolidada das campanhas de venda ativas (Combo + Template). Na conta o velocímetro usa ROAS, porque os dois produtos têm tickets diferentes: aqui o ponteiro à direita é melhor.</p>
+      <div class="mini">
+        <div><b>${brl(spend)}</b><span>Investido</span></div>
+        <div><b>${purch}</b><span>Compras (Meta)</span></div>
+        <div><b>${brl(rev)}</b><span>Receita estimada</span></div>
+        <div><b>${purch?brl(spend/purch):"—"}</b><span>CPA médio misto</span></div>
+      </div></div></div>`;
+
+  CAMPAIGNS.forEach(c=>{
+    const d=c.data[period], t=targets(c.key), fn=funnel(d);
+    const cpa = d.p? d.s/d.p : null;
+    const st = status(cpa,t,d.p,d.s);
+    const max = t.limite*1.5;
+    const val = cpa ?? d.s; // sem venda: ponteiro no gasto (CPA mínimo possível)
+    const dg = diagnose(fn,st,d,t);
+    const bar=(name,v,bench,scale)=>{ const ok=v>=bench, w=Math.min(100,v/scale*100), bw=bench/scale*100;
+      return `<div class="frow"><span class="n">${name}</span><div class="bar"><span style="width:${w}%;background:${ok?C.otimo:C.prej}"></span><em style="left:${bw}%"></em></div><span class="x" style="color:${ok?C.otimo:C.prej}">${pct(v)}</span></div>`; };
+    html += `<div class="card">
+      <div class="ctitle"><div><h2>${c.product} · ticket ${brl(t.ticket)}</h2><div class="sub">${c.name}</div></div>
+        <span class="pill" style="background:${st.col}22;color:${st.col}">${st.txt}</span></div>
+      ${gauge({max,value:Math.min(val,max),real:t.real,dim:st.k==="wait",
+         zones:[{from:0,to:t.otimo,color:C.otimo},{from:t.otimo,to:t.alvo,color:C.meta},{from:t.alvo,to:t.limite,color:C.aten},{from:t.limite,to:max,color:C.prej}],
+         marks:[{v:t.otimo,label:brl(t.otimo)},{v:t.alvo,label:brl(t.alvo)},{v:t.limite,label:brl(t.limite)}]})}
+      <div class="readout"><div class="v" style="color:${st.col}">${cpa?brl(cpa):"≥ "+brl(d.s)}</div>
+        <div class="l">${cpa?`CPA do período · ROAS ${num(t.ticket/cpa)}x`:"sem compra atribuída no período"}</div></div>
+      <div class="targets">
+        <div style="border-color:${C.otimo}"><b>${brl(t.otimo)}</b><span>CPA ótimo · ${num(cfg[c.key].rOtimo)}x</span></div>
+        <div style="border-color:${C.aten}"><b>${brl(t.alvo)}</b><span>CPA alvo · ${num(cfg[c.key].rAlvo)}x</span></div>
+        <div style="border-color:${C.prej}"><b>${brl(t.limite)}</b><span>CPA limite · ${num(cfg[c.key].rLimite)}x</span></div>
+      </div>
+      <div class="kpis">
+        <div><b>${brl(d.s)}</b><span>Gasto</span></div><div><b>${d.p}</b><span>Compras</span></div>
+        <div><b>${d.ic}</b><span>Checkouts</span></div><div><b>${brl(d.s/d.i*1000)}</b><span>CPM</span></div>
+      </div>
+      <div class="funnel">
+        ${bar("CTR (link)",fn.ctr,BENCH.ctr,2)}
+        ${bar("Connect rate",fn.connect,BENCH.connect,100)}
+        ${bar("Tx. checkout",fn.checkout,BENCH.checkout,40)}
+        ${fn.compra!=null?bar("Tx. compra",fn.compra,BENCH.compra,40):""}
+      </div>
+      <div class="diag"><h3>Diagnóstico do funil (de baixo para cima)</h3>
+        ${dg.issues.length?`<ul>${dg.issues.map(i=>`<li>${i}</li>`).join("")}</ul>`:"Nenhuma etapa abaixo da referência."}
+        <div class="act"><b>Ação:</b> ${dg.act}</div>
+        ${t.real?`<div class="warn">◆ CPA real informado: ${brl(t.real)} (${status(t.real,t,1,0).txt.toLowerCase()})</div>`:""}
+        ${dg.low&&d.p>0?`<div class="warn">⚠ Amostra baixa (${d.p} compra${d.p>1?"s":""}): decisão de escalar ou pausar bloqueada.</div>`:""}
+      </div></div>`;
+  });
+  grid.innerHTML = html;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".needle").forEach(n=>n.style.transform=`rotate(${n.dataset.deg}deg)`)));
+}
+
+/* ===== Período ===== */
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  period=b.dataset.p; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b)); render();
+});
+
+/* ===== Configuração de metas ===== */
+const dlg=document.getElementById("cfg");
+const FIELDS=[["ticket","Ticket (R$)"],["rOtimo","ROAS ótimo"],["rAlvo","ROAS alvo"],["rLimite","ROAS limite"],["cpaReal","CPA real informado (R$)"]];
+document.getElementById("cfgBtn").onclick=()=>{
+  document.getElementById("cfgBody").innerHTML = CAMPAIGNS.map(c=>`<fieldset><legend>${c.product}</legend>${
+    FIELDS.map(([f,l])=>`<label>${l}<input type="number" step="any" data-k="${c.key}" data-f="${f}" value="${cfg[c.key][f]??""}"></label>`).join("")}</fieldset>`).join("");
+  dlg.showModal();
+};
+document.getElementById("cfgSave").onclick=()=>{
+  dlg.querySelectorAll("input").forEach(i=>{ const v=parseFloat(i.value); cfg[i.dataset.k][i.dataset.f]=isFinite(v)?v:null; });
+  localStorage.setItem("velocimetro-cfg-hub",JSON.stringify(cfg)); dlg.close(); render();
+};
+document.getElementById("cfgReset").onclick=()=>{ cfg=structuredClone(DEFAULTS); localStorage.removeItem("velocimetro-cfg-hub"); dlg.close(); render(); };
+
+render();
+</script>
+</body>
+</html>
