@@ -4,41 +4,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
-<title>Velocímetro de CPA · HUB</title>
-<meta name="claude:search" content="Painel em formato de velocímetro que mostra o CPA das campanhas de venda de uma conta de anúncios da Meta, por produto, com faixas de CPA ótimo, alvo e limite. Cada produto tem seu ponteiro, o funil de métricas (CTR, connect rate, checkout, compra) e um diagnóstico com ação sugerida. Dados ao vivo pelo conector Meta Ads, com períodos de 3, 7, 30 e 90 dias. Visual escuro de painel de carro.">
+<title>Velocímetro de clientes</title>
+<meta name="claude:search" content="Painel de gestão de tráfego com um velocímetro por cliente: cada conta de anúncios da Meta aparece com o custo por resultado (CPA de venda ou custo por conversa no WhatsApp) dentro das faixas ótimo, alvo e limite. Tela inicial com todos os clientes ordenados pelo pior status e tela de detalhe com funil, diagnóstico e campanhas. Dados ao vivo pelo conector Meta Ads, períodos de 3, 7, 30 e 90 dias. Visual escuro de painel de carro.">
 <style>
-  :root{color-scheme:dark;
-    --bg:#0b0f17; --card:#121826; --card2:#171f30; --line:#243049;
-    --txt:#e6ebf5; --mut:#8b97b0; --dim:#6b7792;
-  }
+  :root{color-scheme:dark;--bg:#0b0f17;--card:#121826;--card2:#171f30;--line:#243049;--txt:#e6ebf5;--mut:#8b97b0;--dim:#6b7792}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   body{background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
        padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));-webkit-font-smoothing:antialiased;overflow-x:clip}
-  .wrap{max-width:1180px;margin:0 auto}
+  .wrap{max-width:1240px;margin:0 auto}
   header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-  h1{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  h1{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
   h1 small{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:4px}
-  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
   .tabs button{background:none;border:0;color:var(--mut);font:600 14px/1 inherit;font-family:inherit;padding:0 12px;min-height:38px;border-radius:7px;cursor:pointer;white-space:nowrap}
   .tabs button.on{background:var(--card2);color:var(--txt);box-shadow:0 0 0 1px var(--line)}
-  .btn{background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 14px/1 inherit;font-family:inherit;padding:0 14px;min-height:44px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  .btn{background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 14px/1 inherit;font-family:inherit;padding:0 14px;min-height:44px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
   .btn.pri{background:#1d4ed8;border-color:#1d4ed8}
-  button:focus-visible,input:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
   .src{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:16px;font-size:13px;color:var(--mut)}
-  .src .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
   .src .msg{flex:1 1 240px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .card.acc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:center}
-  @media(max-width:760px){.card.acc{grid-template-columns:minmax(0,1fr)}}
-  .ctitle{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
-  .ctitle h2{font-size:17px;font-weight:700}
-  .ctitle .sub{font-size:13px;color:var(--mut);margin-top:2px}
-  .pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+  .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .sum b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .sum span{font-size:13px;color:var(--mut)}
+  .clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+  .cl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;color:inherit;text-decoration:none;display:block;position:relative;border-top:3px solid var(--line)}
+  a.cl:hover{border-color:#34425f}
+  .cl.pend{border-style:dashed;opacity:.75}
+  .cl h2{font-size:17px;font-weight:700;line-height:1.2}
+  .cl .ty{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .cl .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:2px}
+  .cl .big{white-space:nowrap;font-size:clamp(19px,5vw,24px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .cl .lbl{font-size:12.5px;color:var(--mut)}
+  .cl .meta{font-size:12.5px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+  .cl .gauge{max-width:230px;margin:2px auto -4px}
+  .cl .empty{font-size:13.5px;color:var(--mut);padding:22px 0 10px}
+  .pill{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
   .gauge{width:100%;max-width:360px;display:block;margin:6px auto 0}
   .needle{transition:transform 1s cubic-bezier(.3,1.4,.5,1);transform-box:view-box;transform-origin:150px 160px}
   @media(prefers-reduced-motion:reduce){.needle{transition:none}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .ctitle{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+  .ctitle h2{font-size:17px;font-weight:700}
+  .ctitle .sub{font-size:13px;color:var(--mut);margin-top:2px}
   .readout{text-align:center;margin-top:-6px}
   .readout .v{font-size:32px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .readout .l{font-size:13px;color:var(--mut);margin-top:2px}
@@ -68,16 +79,14 @@
   .camp .nm{font-weight:600;overflow-wrap:anywhere}
   .camp .st{font-size:12px;color:var(--dim)}
   .camp .r{text-align:right;font-variant-numeric:tabular-nums}
-  .accinfo h2{font-size:24px;margin-bottom:4px;line-height:1.15}
-  .accinfo p{color:var(--mut);font-size:14px;line-height:1.5}
-  .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-  .mini div{background:var(--card2);border-radius:12px;padding:12px}
-  .mini b{font-size:19px;display:block;font-variant-numeric:tabular-nums}
-  .mini span{font-size:13px;color:var(--mut)}
+  .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+  .dhead h2{font-size:26px;line-height:1.15}
+  .dhead p{color:var(--mut);font-size:13.5px}
   .foot{margin-top:18px;font-size:13px;color:var(--dim);line-height:1.6}
   dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:520px;width:calc(100% - 24px);margin:auto}
   dialog::backdrop{background:#000a}
-  dialog h3{font-size:17px;margin-bottom:12px}
+  dialog h3{font-size:17px;margin-bottom:6px}
+  dialog p{font-size:13px;color:var(--mut);margin-bottom:10px}
   dialog fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
   dialog legend{padding:0 6px;font-weight:700;font-size:14px}
   dialog label{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:6px 0}
@@ -88,238 +97,313 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Velocímetro de CPA · HUB Prática Criativa
-      <small>Campanhas de venda da Meta, agrupadas por produto pelo nome (COMBO / TEMPLATE)</small></h1>
-    <div class="controls">
-      <div class="tabs" id="tabs">
-        <button data-p="3d">3 dias</button><button data-p="7d" class="on">7 dias</button>
-        <button data-p="30d">30 dias</button><button data-p="90d">90 dias</button>
-      </div>
-      <button class="btn" id="cfgBtn">Metas</button>
+    <h1 id="ttl">Velocímetro de clientes<small>Custo por resultado de cada conta contra as metas de ótimo, alvo e limite</small></h1>
+    <div class="tabs" id="tabs">
+      <button data-p="3d">3 dias</button><button data-p="7d" class="on">7 dias</button>
+      <button data-p="30d">30 dias</button><button data-p="90d">90 dias</button>
     </div>
   </header>
-
   <div class="src" id="src"><span class="msg"><span class="dot" style="background:#8b97b0"></span>Carregando…</span></div>
-
-  <div class="grid" id="grid"></div>
-
-  <p class="foot">
-    Compras = atribuídas pelo Meta (pixel). Receita estimada = compras × ticket, porque o valor que o pixel envia não bate com o ticket.
-    CPA ótimo = ticket ÷ ROAS ótimo · CPA alvo = ticket ÷ ROAS alvo · CPA limite = ticket ÷ ROAS limite.
-    O losango branco marca o CPA real informado (checkout). Nas barras do funil, a linha branca é a referência mínima.
-    Com menos de 3 compras no período, a decisão de escalar ou pausar fica bloqueada por amostra insuficiente.
-    Campanhas sem COMBO ou TEMPLATE no nome aparecem na conta como “outras” e não entram nos velocímetros.
-  </p>
+  <main id="view"></main>
+  <p class="foot" id="foot"></p>
 </div>
 
 <dialog id="cfg">
-  <h3>Metas por produto</h3>
+  <h3 id="cfgT">Metas</h3>
+  <p>Fica salvo só neste aparelho. Para valer em todos, me passe os números no chat.</p>
   <div id="cfgBody"></div>
   <div class="row"><button class="btn" id="cfgReset">Restaurar padrão</button><button class="btn" id="cfgClose">Cancelar</button><button class="btn pri" id="cfgSave">Salvar</button></div>
 </dialog>
 
 <script>
 {
-const ACCOUNT_ID = "701459159899117";
 const SERVER = "Meta Ads MCP", TOOL = "ads_get_ad_entities";
 const PRESET = {"3d":"last_3d","7d":"last_7d","30d":"last_30d","90d":"last_90d"};
 
-/* Foto de 15/12/2026 — usada quando o conector não está disponível.
-   [nome, status, gasto, impressões, cliques no link, visualizações da página, checkouts, compras] */
+/* ===== Clientes =====
+   kind: sales (CPA de compra) · msg (custo por conversa no WhatsApp) · open (objetivo ainda sem meta)
+   cpa: [ótimo, alvo, limite] em R$ · revenue: "ticket" (compras × ticket) ou "pixel" (valor enviado pelo pixel) */
+const CLIENTS = [
+  {id:"hub", name:"HUB", acct:"701459159899117", kind:"sales", revenue:"ticket",
+   products:[{key:"combo",label:"Combo",match:"COMBO",ticket:1297,cpa:[259.40,432.33,648.50],real:449.82},
+             {key:"template",label:"Template",match:"TEMPLATE",ticket:497,cpa:[99.40,165.67,248.50],real:246}]},
+  {id:"bluefit", name:"BlueFit", acct:"2122883054539033", kind:"msg", cpa:[4.84,6.92,10.38]},
+  {id:"clickhair", name:"ClickHair", acct:"1881644639779501", kind:"open", note:"Conta sem forma de pagamento cadastrada"},
+  {id:"civilita", name:"Civilitá", acct:"485827814343326", kind:"sales", revenue:"pixel", ticket:211, cpa:[30,40,70], note:"Alvo e limite provisórios"},
+  {id:"adornare", name:"Adornare", acct:"4070120076649668", kind:"msg", cpa:[1.80,2.57,3.86]},
+  {id:"balance", name:"Balance", pending:true},
+  {id:"yasmim", name:"Yasmim Malta", acct:"211170495674706", kind:"sales", revenue:"pixel", ticket:185, cpa:null, note:"Em reestruturação, metas a definir"},
+  {id:"grazi", name:"Grazi Valin", acct:"2123766581261216", kind:"sales", revenue:"pixel", ticket:47, cpa:[15.67,23.50,31.33]},
+  {id:"tiago", name:"Tiago Masotti", acct:"29141464302207496", kind:"msg", cpa:[7.58,10.83,16.25]},
+  {id:"avvento", name:"Avvento", acct:"1280968204244838", kind:"open"},
+  {id:"joao", name:"João Zanatta", acct:"1066720674087761", kind:"open"},
+  {id:"mayara", name:"Mayara Narimatsu", pending:true},
+  {id:"chefmoa", name:"Chef Moa", pending:true},
+];
+
+/* Foto dos últimos 7 dias em 15/12/2026 (reserva quando o conector não responde).
+   [nome, objetivo, status, gasto, impressões, cliques, vis. página, checkouts, compras, valor compras, indicador, resultados] */
 const SNAP_DATE = "15/12/2026";
-const SNAP = {
- "3d":[["[O7][TEMPLATE][D-MIX-QUENTE][ABO] Dez26","ACTIVE",76.07,3064,36,21,3,0],["[O7][TEMPLATE][A-LAB][FRIO][ABO] Dez26","ACTIVE",54.73,2995,22,14,0,0],["[O7][TEMPLATE][C-SNIPER][FRIO][CBO] Dez26","ACTIVE",48.4,1376,9,7,0,0],["[O7][COMBO][A-LAB][FRIO][ABO] Dez26","ACTIVE",24.66,1210,15,6,0,0],["[O7][COMBO][C-SNIPER][FRIO] Dez26","ACTIVE",81.47,2948,16,10,1,0],["[O7][COMBO][B-ESCALA][FRIO][CBO] Dez26","ACTIVE",158.13,4734,56,53,11,0],["[O7][PQ][VENDAS][COMBO]","ACTIVE",172.08,6951,48,38,8,0]],
- "7d":[["[O7][TEMPLATE][D-MIX-QUENTE][ABO] Dez26","ACTIVE",137.06,5555,61,37,6,0],["[O7][TEMPLATE][A-LAB][FRIO][ABO] Dez26","ACTIVE",93.99,4800,38,21,0,0],["[O7][TEMPLATE][C-SNIPER][FRIO][CBO] Dez26","ACTIVE",90.44,2554,22,20,1,0],["[O7][COMBO][A-LAB][FRIO][ABO] Dez26","ACTIVE",43.26,2032,23,12,1,0],["[O7][COMBO][C-SNIPER][FRIO] Dez26","ACTIVE",139.5,9093,41,27,1,0],["[O7][COMBO][B-ESCALA][FRIO][CBO] Dez26","ACTIVE",272.23,16382,153,120,15,0],["[O7][PQ][VENDAS][COMBO]","ACTIVE",420.92,18364,147,114,23,0],["[O7][VENDAS][TEMPLATE]","PAUSED",68.83,13711,52,28,3,0]],
- "30d":[["[O7][TEMPLATE][D-MIX-QUENTE][ABO] Dez26","ACTIVE",137.06,5555,61,37,6,0],["[O7][TEMPLATE][A-LAB][FRIO][ABO] Dez26","ACTIVE",93.99,4800,38,21,0,0],["[O7][TEMPLATE][C-SNIPER][FRIO][CBO] Dez26","ACTIVE",90.44,2554,22,20,1,0],["[O7][COMBO][A-LAB][FRIO][ABO] Dez26","ACTIVE",43.26,2032,23,12,1,0],["[O7][COMBO][C-SNIPER][FRIO] Dez26","ACTIVE",139.5,9093,41,27,1,0],["[O7][COMBO][B-ESCALA][FRIO][CBO] Dez26","ACTIVE",272.23,16382,153,120,15,0],["[O7][PQ][VENDAS][COMBO]","ACTIVE",910.07,38207,332,260,41,2],["[O7][BLACKVIP26][VENDA]","PAUSED",5393.14,197338,1295,1023,54,1],["[O7][VENDAS][TEMPLATE]","PAUSED",705.47,150544,501,326,19,0]],
- "90d":[["[O7][TEMPLATE][D-MIX-QUENTE][ABO] Dez26","ACTIVE",137.06,5555,61,37,6,0],["[O7][TEMPLATE][A-LAB][FRIO][ABO] Dez26","ACTIVE",93.99,4800,38,21,0,0],["[O7][TEMPLATE][C-SNIPER][FRIO][CBO] Dez26","ACTIVE",90.44,2554,22,20,1,0],["[O7][COMBO][A-LAB][FRIO][ABO] Dez26","ACTIVE",43.26,2032,23,12,1,0],["[O7][COMBO][C-SNIPER][FRIO] Dez26","ACTIVE",139.5,9093,41,27,1,0],["[O7][COMBO][B-ESCALA][FRIO][CBO] Dez26","ACTIVE",272.23,16382,153,120,15,0],["[O7][PQ][VENDAS][COMBO]","ACTIVE",2294.34,102443,756,550,68,5],["[O7][VENDAS][TEMPLATE] — [PAG NOVA]","PAUSED",638.12,395500,946,6,12,1],["[O7][BLACKVIP26][VENDA]","PAUSED",10378.03,401191,2671,1991,64,3],["[O7][PQ][VENDAS][COMBO] - Pag Azul","PAUSED",480.74,24193,217,173,9,1],["[O7][VENDAS][COMBO] - Pag Azul","PAUSED",4144.7,291228,4026,2806,63,7],["[O7][VENDAS][COMBO] - [TESTE QUENTE]","PAUSED",1011.45,54013,436,337,14,1],["[O7][VENDAS][RMK]","PAUSED",342.55,11810,116,47,1,0],["[O7][VENDAS][COMBO] - [LP VERDE]","PAUSED",1290.05,41807,336,271,22,3],["[O7][VENDAS][TEMPLATE]","PAUSED",4490.12,1177247,4201,2149,115,7]]
+const S="OUTCOME_SALES",E="OUTCOME_ENGAGEMENT",T="OUTCOME_TRAFFIC",W="OUTCOME_AWARENESS",MSG="msg",BUY="buy";
+const SNAP7 = {
+ hub:[["[O7][TEMPLATE][D-MIX-QUENTE][ABO] Dez26",S,"ACTIVE",137.06,5555,61,37,6,0,0,BUY,0],["[O7][TEMPLATE][A-LAB][FRIO][ABO] Dez26",S,"ACTIVE",93.99,4800,38,21,0,0,0,BUY,0],["[O7][TEMPLATE][C-SNIPER][FRIO][CBO] Dez26",S,"ACTIVE",90.44,2554,22,20,1,0,0,BUY,0],["[O7][COMBO][A-LAB][FRIO][ABO] Dez26",S,"ACTIVE",43.26,2032,23,12,1,0,0,BUY,0],["[O7][COMBO][C-SNIPER][FRIO] Dez26",S,"ACTIVE",139.5,9093,41,27,1,0,0,BUY,0],["[O7][COMBO][B-ESCALA][FRIO][CBO] Dez26",S,"ACTIVE",272.23,16382,153,120,15,0,0,BUY,0],["[O7][PQ][VENDAS][COMBO]",S,"ACTIVE",420.92,18364,147,114,23,0,0,BUY,0],["[O7][VENDAS][TEMPLATE]",S,"PAUSED",68.83,13711,52,28,3,0,0,BUY,0]],
+ bluefit:[["[O7][RMKT][WPP]",E,"ACTIVE",25.93,1129,6,1,0,0,0,MSG,5],["[O7][ENG][WPP] — Teste Posicionamento",E,"ACTIVE",112.75,5261,45,5,0,0,0,MSG,14],["Fase 1 - [O7][DISTR2]",T,"ACTIVE",41.37,7160,285,0,0,0,0,"visitas ao perfil",328],["Fase 1 - [O7][DISTR]",T,"ACTIVE",41.67,5620,375,0,0,0,0,"visitas ao perfil",480],["[O7] [ENG][WPP]",E,"PAUSED",209,8101,63,17,0,0,0,MSG,28]],
+ civilita:[["[O7][CIV] NOV 2026 | REMARKETING | BAURU",S,"ACTIVE",204.48,11344,125,78,0,4,466.94,BUY,4],["[O7][CIV] NOV 2026 | REC | BAURU",W,"ACTIVE",69.94,44867,0,0,0,0,0,"alcance",25468],["[O7][CIV] NOV 2026 | VENDAS | BAURU",S,"ACTIVE",669.58,60907,569,378,0,12,2422.12,BUY,12]],
+ adornare:[["[O7][ENG][WPP]",E,"ACTIVE",85.15,6698,40,0,0,0,0,MSG,20]],
+ yasmim:[],
+ grazi:[["[GV][VENDAS][QUENTE+RMKT] ABO - Guia Cerimônia R$37",S,"ACTIVE",48.83,1974,26,17,1,0,0,BUY,0],["[GV][VENDAS][FRIO] Teste de Criativos 1x1 - ABO - Guia Cerimônia R$37",S,"ACTIVE",265.97,10068,123,108,32,12,565.82,BUY,12]],
+ tiago:[["[O7][WPP][RMKT] Envolvimento 30/90D",E,"ACTIVE",45.11,2586,35,0,0,0,0,MSG,6],["[O7][WPP][FRIO] Ciático/Hérnia – Bauru+região",E,"ACTIVE",286.26,14480,81,0,0,0,0,MSG,28],["[O7][DIST][VIDEO] ThruPlay – Bauru",E,"PAUSED",37.8,3639,0,0,0,0,0,"ThruPlays",1994]],
+ clickhair:[], avvento:[], joao:[]
 };
 
-const PRODUCTS = [{key:"combo",label:"Combo"},{key:"template",label:"Template"}];
-const DEFAULTS = {
-  combo:    { ticket:1297, rOtimo:5, rAlvo:3, rLimite:2, cpaReal:449.82 },
-  template: { ticket:497,  rOtimo:5, rAlvo:3, rLimite:2, cpaReal:246 },
-};
 const BENCH = { ctr:0.8, connect:75, checkout:15, compra:10 };
-const C = { otimo:"#22c55e", meta:"#a3e635", aten:"#f59e0b", prej:"#ef4444", mut:"#8b97b0", live:"#22c55e" };
+const C = { otimo:"#22c55e", meta:"#a3e635", aten:"#f59e0b", prej:"#ef4444", mut:"#8b97b0", none:"#3a4762" };
+const RANK = {prej:0, aten:1, wait:2, nometa:3, meta:4, otimo:5, idle:6, pend:7};
 const STATUS_PT = {ACTIVE:"ativa",PAUSED:"pausada",CAMPAIGN_PAUSED:"pausada",ARCHIVED:"arquivada",DELETED:"excluída",WITH_ISSUES:"com problemas",IN_PROCESS:"em processamento"};
+const KIND_PT = {sales:"Vendas no site · CPA", msg:"WhatsApp · custo por conversa", open:"Objetivo a definir"};
 
-let cfg; try { cfg = JSON.parse(localStorage.getItem("velocimetro-cfg-hub")) } catch(e) {}
-if(!cfg) cfg = structuredClone(DEFAULTS);
+let over = {}; try { over = JSON.parse(localStorage.getItem("velocimetro-metas")) || {} } catch(e) {}
 let period = "7d";
-const live = {};          // period -> {rows, at}
-let mcp = null, mode = "snap", lastErr = null;
+const live = {};      // `${id}|${p}` -> {rows, at} | {err}
+const busy = new Set();
+let mcp = null, mcpChecked = false;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = v => v==null||!isFinite(v) ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:v>=1000?0:2});
 const pct = v => v==null||!isFinite(v) ? "—" : v.toLocaleString("pt-BR",{maximumFractionDigits:v<1?2:1})+"%";
 const num = v => v.toLocaleString("pt-BR",{maximumFractionDigits:2});
 const hhmm = t => new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const plural = (n,s,p) => `${n} ${n===1?s:(p||s+"s")}`;
 
-const classify = n => { const u=n.toUpperCase(); return u.includes("TEMPLATE")?"template":u.includes("COMBO")?"combo":"outras"; };
-const toRow = a => ({name:a[0],status:a[1],s:a[2],i:a[3],c:a[4],lp:a[5],ic:a[6],p:a[7]});
-function rowsFor(p){ return live[p] ? live[p].rows : SNAP[p].map(toRow); }
-
-function targets(k){ const t=cfg[k]; return { otimo:t.ticket/t.rOtimo, alvo:t.ticket/t.rAlvo, limite:t.ticket/t.rLimite, ticket:t.ticket, real:t.cpaReal }; }
-function sum(rows){ return rows.reduce((a,r)=>({s:a.s+r.s,i:a.i+r.i,c:a.c+r.c,lp:a.lp+r.lp,ic:a.ic+r.ic,p:a.p+r.p}),{s:0,i:0,c:0,lp:0,ic:0,p:0}); }
+/* ===== Dados ===== */
+const toRow = a => ({name:a[0],obj:a[1],status:a[2],s:a[3],i:a[4],c:a[5],lp:a[6],ic:a[7],p:a[8],pv:a[9],ind:a[10],r:a[11]});
+function dataFor(cl, p){
+  const L = live[cl.id+"|"+p];
+  if(L && L.rows) return {rows:L.rows, src:"live", at:L.at};
+  if(p==="7d" && SNAP7[cl.id]) return {rows:SNAP7[cl.id].map(toRow), src:"snap", err:L&&L.err};
+  return {rows:null, src:"none", err:L&&L.err};
+}
+function getCfg(cl, prodKey){
+  const o = over[cl.id+(prodKey?"/"+prodKey:"")] || {};
+  const base = prodKey ? cl.products.find(x=>x.key===prodKey) : cl;
+  return { ticket: o.ticket ?? base.ticket, cpa: o.cpa ?? base.cpa, real: o.real ?? base.real };
+}
+function agg(rows){ return rows.reduce((a,r)=>({s:a.s+r.s,i:a.i+r.i,c:a.c+r.c,lp:a.lp+r.lp,ic:a.ic+r.ic,p:a.p+r.p,pv:a.pv+r.pv,r:a.r+r.r}),{s:0,i:0,c:0,lp:0,ic:0,p:0,pv:0,r:0}); }
+// Segmentos medidos no velocímetro
+function segments(cl, rows){
+  if(cl.kind==="sales"){
+    const sales = rows.filter(r=>r.obj===S);
+    if(cl.products) return cl.products.map(pr=>({key:pr.key,label:pr.label,rows:sales.filter(r=>r.name.toUpperCase().includes(pr.match)),cfg:getCfg(cl,pr.key)}));
+    return [{key:null,label:null,rows:sales,cfg:getCfg(cl)}];
+  }
+  if(cl.kind==="msg") return [{key:null,label:null,rows:rows.filter(r=>r.ind===MSG),cfg:getCfg(cl)}];
+  return [];
+}
+function measure(cl, seg){
+  const d = agg(seg.rows);
+  const res = cl.kind==="msg" ? d.r : d.p;
+  const cost = res ? d.s/res : null;
+  const rev = cl.kind==="sales" ? (cl.revenue==="pixel" ? d.pv : d.p*(seg.cfg.ticket||0)) : 0;
+  return {d, res, cost, rev, roas: d.s&&rev ? rev/d.s : null};
+}
+function status(m, cfg){
+  if(!m.d.s) return {k:"idle",txt:"Sem veiculação",col:C.mut};
+  if(!cfg.cpa) return {k:"nometa",txt:"Metas a definir",col:C.mut};
+  const [o,a,l] = cfg.cpa;
+  if(!m.res) return m.d.s>l ? {k:"prej",txt:"Sem resultado",col:C.prej} : {k:"wait",txt:"Sem resultado ainda",col:C.mut};
+  if(m.cost<=o) return {k:"otimo",txt:"Ótimo",col:C.otimo};
+  if(m.cost<=a) return {k:"meta",txt:"Na meta",col:C.meta};
+  if(m.cost<=l) return {k:"aten",txt:"Atenção",col:C.aten};
+  return {k:"prej",txt:"Acima do limite",col:C.prej};
+}
 
 /* ===== Gauge ===== */
 const CX=150, CY=160, R=118;
 const pt = (f,r=R) => { const a=Math.PI-f*Math.PI; return [CX+r*Math.cos(a), CY-r*Math.sin(a)]; };
-function arc(f1,f2,color,w=22){ const [x1,y1]=pt(f1),[x2,y2]=pt(f2);
-  return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" stroke="${color}" stroke-width="${w}" fill="none"/>`; }
-function gauge({zones,max,value,marks=[],real=null,dim=false}){
+function arc(f1,f2,color,w=22){ const [x1,y1]=pt(f1),[x2,y2]=pt(f2); return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" stroke="${color}" stroke-width="${w}" fill="none"/>`; }
+function gauge({cpa,value,real=null,dim=false,marks=true}){
+  const max = cpa ? cpa[2]*1.5 : Math.max(value||1,1)*1.6;
   const f = v => Math.max(0,Math.min(1,v/max));
-  let s = `<svg class="gauge" viewBox="0 0 300 200" role="img">`;
-  s += arc(0,1,"#1c2536",26);
-  zones.forEach(z => s += arc(f(z.from),f(z.to),z.color+(dim?"55":"")));
-  for(let i=0;i<=40;i++){ const fr=i/40,[a,b]=pt(fr,R-17),[c,d]=pt(fr,R-(i%5?21:25));
-    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#3a4762" stroke-width="${i%5?1:1.6}"/>`; }
-  marks.forEach(m=>{ const [a,b]=pt(f(m.v),R+14),[c,d]=pt(f(m.v),R-11),[tx,ty]=pt(f(m.v),R+27);
-    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e6ebf5" stroke-width="1.5" opacity=".7"/>`;
-    s+=`<text x="${tx}" y="${ty+3}" fill="#8b97b0" font-size="10" font-weight="600" text-anchor="middle">${esc(m.label)}</text>`; });
+  let s = `<svg class="gauge" viewBox="0 0 300 ${marks?200:178}" role="img">` + arc(0,1,"#1c2536",26);
+  if(cpa){ const [o,a,l]=cpa; [[0,o,C.otimo],[o,a,C.meta],[a,l,C.aten],[l,max,C.prej]].forEach(([x,y,c])=> s+=arc(f(x),f(y),c+(dim?"55":""))); }
+  else s += arc(0,1,C.none);
+  for(let i=0;i<=40;i++){ const fr=i/40,[a,b]=pt(fr,R-17),[c,d]=pt(fr,R-(i%5?21:25)); s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#3a4762" stroke-width="${i%5?1:1.6}"/>`; }
+  if(cpa && marks) cpa.forEach(v=>{ const [a,b]=pt(f(v),R+14),[c,d]=pt(f(v),R-11),[tx,ty]=pt(f(v),R+27);
+    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e6ebf5" stroke-width="1.5" opacity=".7"/><text x="${tx}" y="${ty+3}" fill="#8b97b0" font-size="10" font-weight="600" text-anchor="middle">${esc(brl(v))}</text>`; });
   if(real!=null && isFinite(real)){ const [x,y]=pt(f(real),R); s+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff" stroke="#0b0f17" stroke-width="2" transform="rotate(45 ${x} ${y})"/>`; }
-  s += `<g class="needle" style="transform:rotate(0deg)" data-deg="${f(value)*180}">
-          <path d="M${CX} ${CY-5} L${CX-R+30} ${CY} L${CX} ${CY+5} Z" fill="#e6ebf5"/></g>
+  const deg = value==null ? 0 : f(value)*180;
+  s += `<g class="needle" style="transform:rotate(0deg)" data-deg="${deg}"><path d="M${CX} ${CY-5} L${CX-R+30} ${CY} L${CX} ${CY+5} Z" fill="${value==null?"#3a4762":"#e6ebf5"}"/></g>
         <circle cx="${CX}" cy="${CY}" r="11" fill="#e6ebf5"/><circle cx="${CX}" cy="${CY}" r="5" fill="#121826"/>`;
   return s+`</svg>`;
 }
+const spin = () => requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".needle").forEach(n=>n.style.transform=`rotate(${n.dataset.deg}deg)`)));
 
-/* ===== Lógica (skills tráfego perpétuo + e-commerce performance) ===== */
-function status(cpa,t,p,spend){
-  if(p===0){
-    if(spend>t.limite) return {k:"prej",txt:"Prejuízo · sem venda",col:C.prej};
-    return {k:"wait",txt:"Sem venda ainda",col:C.mut};
-  }
-  if(cpa<=t.otimo) return {k:"otimo",txt:"Ótimo",col:C.otimo};
-  if(cpa<=t.alvo)  return {k:"meta",txt:"Na meta",col:C.meta};
-  if(cpa<=t.limite)return {k:"aten",txt:"Atenção",col:C.aten};
-  return {k:"prej",txt:"Acima do limite",col:C.prej};
+/* ===== Tela inicial ===== */
+function clientSummary(cl){
+  if(cl.pending) return {st:{k:"pend",txt:"Aguardando BM",col:C.mut}};
+  const D = dataFor(cl, period);
+  if(!D.rows) return {st:{k:"load",txt: busy.has(cl.id)?"Carregando…":"Sem dados",col:C.mut}, D};
+  const segs = segments(cl, D.rows);
+  const total = agg(D.rows);
+  if(!segs.length) return {st: total.s? {k:"nometa",txt:"Metas a definir",col:C.mut} : {k:"idle",txt:"Sem veiculação",col:C.mut}, D, total};
+  const ms = segs.map(sg=>({sg, m:measure(cl,sg), st:null})); ms.forEach(x=>x.st=status(x.m,x.sg.cfg));
+  const worst = ms.filter(x=>x.m.d.s).sort((a,b)=>RANK[a.st.k]-RANK[b.st.k])[0] || ms[0];
+  return {st: worst.st, D, total, ms, worst};
 }
-const funnel = d => ({ ctr: d.i? d.c/d.i*100:null, connect: d.c? d.lp/d.c*100:null, checkout: d.lp? d.ic/d.lp*100:null, compra: d.ic? d.p/d.ic*100 : null });
-function diagnose(fn,st,d,t){
-  const issues=[];
-  if(fn.compra!=null && fn.compra<BENCH.compra) issues.push(`Taxa de compra ${pct(fn.compra)} (abaixo de 10%): checkout. Confiança, formas de pagamento, preço visível antes do checkout.`);
-  if(fn.checkout!=null && fn.checkout<BENCH.checkout) issues.push(`Taxa de checkout ${pct(fn.checkout)} (abaixo de 15%): página ou oferta. Promessa, headline, alinhamento anúncio → página.`);
-  if(fn.connect!=null && fn.connect<BENCH.connect) issues.push(`Connect rate ${pct(fn.connect)} (abaixo de 75%): página lenta ou pixel/API de conversão com falha.`);
-  if(fn.ctr!=null && fn.ctr<BENCH.ctr) issues.push(`CTR ${pct(fn.ctr)} (abaixo de 0,8%): criativo ou público. Subir novos ganchos.`);
-  let act;
-  const low = d.p<3;
-  if(st.k==="otimo"||st.k==="meta") act = low ? "Tendência boa, mas com menos de 3 compras ainda não dá para escalar com segurança. Mantenha a verba e confira o período maior."
-                                              : "CPA dentro da meta. Pode aumentar a verba em 20–30% e repetir a mesma janela de análise.";
-  else if(st.k==="aten") act = "Entre o alvo e o limite. Mantenha a verba, suba 2 a 3 criativos novos e ataque o primeiro gargalo da lista.";
-  else if(st.k==="prej") act = d.p===0 ? `Nenhuma compra atribuída e o gasto (${brl(d.s)}) já passou do CPA limite. Antes de cortar, confira as vendas no checkout: o pixel pode estar perdendo compras.`
-                                       : "Acima do limite. Reduza a verba e corrija o primeiro gargalo antes de reinvestir. Não pause com base em um período só.";
-  else act = `Ainda sem venda. O gasto (${brl(d.s)}) está em ${pct(d.s/t.limite*100)} do CPA limite.`;
-  return {issues,act,low};
-}
-
-/* ===== Render ===== */
-function campList(rows){
-  return rows.sort((a,b)=>b.s-a.s).map(r=>`<div class="camp">
-    <div><div class="nm">${esc(r.name)}</div><div class="st">${esc(STATUS_PT[r.status]||r.status.toLowerCase())} · ${r.ic} checkout${r.ic===1?"":"s"}</div></div>
-    <div class="r"><div>${brl(r.s)}</div><div class="st">${r.p} compra${r.p===1?"":"s"}${r.p?" · CPA "+brl(r.s/r.p):""}</div></div></div>`).join("");
-}
-function render(){
-  const all = rowsFor(period);
-  const by = {combo:[],template:[],outras:[]};
-  all.forEach(r=>by[classify(r.name)].push(r));
-
-  let spend=0,rev=0,purch=0;
-  PRODUCTS.forEach(p=>{const d=sum(by[p.key]); spend+=d.s; purch+=d.p; rev+=d.p*cfg[p.key].ticket;});
-  const outras = sum(by.outras);
-  const roas = spend? rev/spend : 0;
-  const rO=cfg.combo.rOtimo, rA=cfg.combo.rAlvo, rL=cfg.combo.rLimite, rMax=rO*1.4;
-  const accSt = roas>=rO?{t:"Ótimo",c:C.otimo}:roas>=rA?{t:"Na meta",c:C.meta}:roas>=rL?{t:"Atenção",c:C.aten}:{t:"Abaixo do limite",c:C.prej};
-
-  let html = `<div class="card acc">
-    <div>${gauge({max:rMax,value:Math.min(roas,rMax),
-       zones:[{from:0,to:rL,color:C.prej},{from:rL,to:rA,color:C.aten},{from:rA,to:rO,color:C.meta},{from:rO,to:rMax,color:C.otimo}],
-       marks:[{v:rL,label:"limite "+num(rL)+"x"},{v:rA,label:"alvo "+num(rA)+"x"},{v:rO,label:"ótimo "+num(rO)+"x"}]})}
-      <div class="readout"><div class="v" style="color:${accSt.c}">${num(roas)}x</div><div class="l">ROAS estimado da conta · ${accSt.t}</div></div></div>
-    <div class="accinfo"><h2>${purch? `${purch} venda${purch>1?"s":""} atribuída${purch>1?"s":""}, ROAS ${num(roas)}x` : `Nenhuma venda atribuída em ${esc(period.replace("d"," dias"))}`}</h2>
-      <p>Visão consolidada de Combo + Template. Na conta o ponteiro usa ROAS (à direita é melhor), porque os dois produtos têm tickets diferentes.</p>
-      <div class="mini">
-        <div><b>${brl(spend)}</b><span>Investido</span></div>
-        <div><b>${purch}</b><span>Compras (Meta)</span></div>
-        <div><b>${brl(rev)}</b><span>Receita estimada</span></div>
-        <div><b>${purch?brl(spend/purch):"—"}</b><span>CPA médio misto</span></div>
-      </div>
-      ${by.outras.length?`<details class="camps"><summary>Outras campanhas de venda: ${brl(outras.s)}, ${outras.p} compra${outras.p===1?"":"s"} (fora dos velocímetros)</summary>${campList(by.outras)}</details>`:""}
-    </div></div>`;
-
-  PRODUCTS.forEach(pr=>{
-    const rows = by[pr.key], d = sum(rows), t = targets(pr.key), fn = funnel(d);
-    const nAtivas = rows.filter(r=>r.status==="ACTIVE").length;
-    if(!rows.length){ html += `<div class="card"><div class="ctitle"><div><h2>${pr.label} · ticket ${brl(t.ticket)}</h2><div class="sub">Sem gasto neste período</div></div></div></div>`; return; }
-    const cpa = d.p? d.s/d.p : null;
-    const st = status(cpa,t,d.p,d.s);
-    const max = t.limite*1.5;
-    const val = cpa ?? d.s;
-    const dg = diagnose(fn,st,d,t);
-    const bar=(name,v,bench,scale)=>{ if(v==null) return ""; const ok=v>=bench, w=Math.min(100,v/scale*100), bw=bench/scale*100;
-      return `<div class="frow"><span class="n">${name}</span><div class="bar"><span style="width:${w}%;background:${ok?C.otimo:C.prej}"></span><em style="left:${bw}%"></em></div><span class="x" style="color:${ok?C.otimo:C.prej}">${pct(v)}</span></div>`; };
-    html += `<div class="card">
-      <div class="ctitle"><div><h2>${pr.label} · ticket ${brl(t.ticket)}</h2><div class="sub">${rows.length} campanha${rows.length>1?"s":""} com gasto · ${nAtivas} ativa${nAtivas===1?"":"s"}</div></div>
-        <span class="pill" style="background:${st.col}22;color:${st.col}">${st.txt}</span></div>
-      ${gauge({max,value:Math.min(val,max),real:t.real,dim:st.k==="wait",
-         zones:[{from:0,to:t.otimo,color:C.otimo},{from:t.otimo,to:t.alvo,color:C.meta},{from:t.alvo,to:t.limite,color:C.aten},{from:t.limite,to:max,color:C.prej}],
-         marks:[{v:t.otimo,label:brl(t.otimo)},{v:t.alvo,label:brl(t.alvo)},{v:t.limite,label:brl(t.limite)}]})}
-      <div class="readout"><div class="v" style="color:${st.col}">${cpa?brl(cpa):"≥ "+brl(d.s)}</div>
-        <div class="l">${cpa?`CPA do período · ROAS ${num(t.ticket/cpa)}x`:"sem compra atribuída no período"}</div></div>
-      <div class="targets">
-        <div style="border-color:${C.otimo}"><b>${brl(t.otimo)}</b><span>ótimo · ${num(cfg[pr.key].rOtimo)}x</span></div>
-        <div style="border-color:${C.aten}"><b>${brl(t.alvo)}</b><span>alvo · ${num(cfg[pr.key].rAlvo)}x</span></div>
-        <div style="border-color:${C.prej}"><b>${brl(t.limite)}</b><span>limite · ${num(cfg[pr.key].rLimite)}x</span></div>
-      </div>
-      <div class="kpis">
-        <div><b>${brl(d.s)}</b><span>Gasto</span></div><div><b>${d.p}</b><span>Compras</span></div>
-        <div><b>${d.ic}</b><span>Checkouts</span></div><div><b>${d.i?brl(d.s/d.i*1000):"—"}</b><span>CPM</span></div>
-      </div>
-      <div>
-        ${bar("CTR (link)",fn.ctr,BENCH.ctr,2)}
-        ${bar("Connect rate",fn.connect,BENCH.connect,100)}
-        ${bar("Tx. checkout",fn.checkout,BENCH.checkout,40)}
-        ${bar("Tx. compra",fn.compra,BENCH.compra,40)}
-      </div>
-      <div class="diag"><h3>Diagnóstico do funil, de baixo para cima</h3>
-        ${dg.issues.length?`<ul>${dg.issues.map(i=>`<li>${i}</li>`).join("")}</ul>`:"Nenhuma etapa abaixo da referência."}
-        <div class="act"><b>Ação:</b> ${dg.act}</div>
-        ${t.real?`<div class="warn">◆ CPA real informado: ${brl(t.real)} (${status(t.real,t,1,0).txt.toLowerCase()})</div>`:""}
-        ${dg.low&&d.p>0?`<div class="warn">Amostra baixa (${d.p} compra${d.p>1?"s":""}): decisão de escalar ou pausar bloqueada.</div>`:""}
-      </div>
-      <details class="camps"><summary>Ver as ${rows.length} campanha${rows.length>1?"s":""}</summary>${campList(rows)}</details>
-    </div>`;
+function renderHome(){
+  document.getElementById("ttl").innerHTML = `Velocímetro de clientes<small>Custo por resultado de cada conta contra as metas de ótimo, alvo e limite</small>`;
+  const list = CLIENTS.map(cl=>({cl, ...clientSummary(cl)}));
+  list.sort((a,b)=>(RANK[a.st.k]??6)-(RANK[b.st.k]??6));
+  const cnt = k => list.filter(x=>k.includes(x.st.k)).length;
+  const spend = list.reduce((a,x)=>a+(x.total?x.total.s:0),0);
+  let h = `<div class="sum">
+    <div><b style="color:${C.prej}">${cnt(["prej"])}</b><span>Acima do limite</span></div>
+    <div><b style="color:${C.aten}">${cnt(["aten"])}</b><span>Atenção</span></div>
+    <div><b style="color:${C.otimo}">${cnt(["otimo","meta"])}</b><span>Na meta ou ótimo</span></div>
+    <div><b>${brl(spend)}</b><span>Investido no período</span></div></div><div class="clients">`;
+  list.forEach(({cl,st,total,ms,worst})=>{
+    const ty = cl.pending ? "Estrutura pronta, falta acesso" : KIND_PT[cl.kind];
+    let body;
+    if(cl.pending) body = `<div class="empty">Crie a BM e libere o acesso ao seu usuário. Eu conecto a conta aqui.</div>`;
+    else if(!total) body = `<div class="empty">${st.k==="load"?"Buscando dados…":"Sem dados para este período. Abra no Claude para ver ao vivo."}</div>`;
+    else if(!total.s) body = `<div class="empty">Nenhum gasto neste período.</div>`;
+    else if(!ms) body = `<div class="empty">${brl(total.s)} investidos. Defina o objetivo e as metas para ligar o velocímetro.</div>`;
+    else {
+      const m = worst.m, cfg = worst.sg.cfg;
+      const lbl = cl.kind==="msg" ? "por conversa" : "CPA";
+      const resTxt = cl.kind==="msg" ? plural(m.res,"conversa") : plural(m.res,"compra");
+      body = gauge({cpa:cfg.cpa,value:m.cost ?? m.d.s,dim:!m.res,marks:false}) +
+        `<div class="row"><div><div class="big" style="color:${st.col}">${m.cost?brl(m.cost):"≥ "+brl(m.d.s)}</div><div class="lbl">${lbl}${worst.sg.label?" · "+esc(worst.sg.label):""}</div></div>
+         <div class="meta">${brl(total.s)} investidos<br>${resTxt}${m.roas?` · ROAS ${num(m.roas)}x`:""}</div></div>`;
+    }
+    const tag = cl.pending ? "div" : "a";
+    h += `<${tag} class="cl${cl.pending?" pend":""}" ${cl.pending?"":`href="#c-${cl.id}"`} style="border-top-color:${st.col}">
+      <div class="top"><div><h2>${esc(cl.name)}</h2><div class="ty">${esc(ty)}</div></div><span class="pill" style="background:${st.col}22;color:${st.col}">${esc(st.txt)}</span></div>
+      ${body}</${tag}>`;
   });
-  document.getElementById("grid").innerHTML = html;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".needle").forEach(n=>n.style.transform=`rotate(${n.dataset.deg}deg)`)));
-  renderSrc();
+  document.getElementById("view").innerHTML = h + `</div>`;
+  document.getElementById("foot").textContent = "Os clientes com pior situação aparecem primeiro. Toque num cliente para ver o funil, o diagnóstico e as campanhas. Compras e conversas são as atribuídas pela Meta.";
+  spin();
 }
 
-/* ===== Fonte dos dados ===== */
+/* ===== Detalhe ===== */
+function campList(rows, kind){
+  return rows.slice().sort((a,b)=>b.s-a.s).map(r=>{
+    const res = r.ind===MSG ? plural(r.r,"conversa") : r.ind===BUY ? plural(r.p,"compra") : (r.r? `${num(r.r)} ${esc(r.ind)}`:"");
+    const unit = r.ind===MSG ? r.r : r.ind===BUY ? r.p : 0;
+    return `<div class="camp"><div><div class="nm">${esc(r.name)}</div><div class="st">${esc(STATUS_PT[r.status]||String(r.status).toLowerCase())}${r.ind===BUY&&r.ic?` · ${plural(r.ic,"checkout")}`:""}</div></div>
+      <div class="r"><div>${brl(r.s)}</div><div class="st">${res}${unit?" · "+brl(r.s/unit):""}</div></div></div>`;}).join("");
+}
+function diagnose(cl, m, st, fn){
+  const issues=[];
+  if(cl.kind==="sales"){
+    if(fn.compra!=null && fn.compra<BENCH.compra) issues.push(`Taxa de compra ${pct(fn.compra)} (abaixo de 10%): checkout. Confiança, formas de pagamento, preço visível antes do checkout.`);
+    if(fn.checkout!=null && fn.checkout<BENCH.checkout) issues.push(`Taxa de checkout ${pct(fn.checkout)} (abaixo de 15%): página ou oferta. Promessa, headline, alinhamento anúncio → página.`);
+    if(fn.connect!=null && fn.connect<BENCH.connect) issues.push(`Connect rate ${pct(fn.connect)} (abaixo de 75%): página lenta ou pixel/API de conversão com falha.`);
+  }
+  if(fn.ctr!=null && fn.ctr<BENCH.ctr) issues.push(`CTR ${pct(fn.ctr)} (abaixo de 0,8%): criativo ou público. Subir novos ganchos.`);
+  const unit = cl.kind==="msg"?"conversas":"compras";
+  const low = cl.kind==="sales" ? m.res<3 : m.res<10;
+  let act;
+  if(st.k==="otimo"||st.k==="meta") act = low ? `Tendência boa, mas com poucas ${unit} ainda não dá para escalar com segurança. Mantenha a verba e confira o período maior.` : "Custo dentro da meta. Pode aumentar a verba em 20–30% e repetir a mesma janela de análise.";
+  else if(st.k==="aten") act = "Entre o alvo e o limite. Mantenha a verba, suba 2 a 3 criativos novos e ataque o primeiro gargalo da lista.";
+  else if(st.k==="prej") act = !m.res ? `Nenhum resultado atribuído e o gasto (${brl(m.d.s)}) já passou do limite. Antes de cortar, confira no ${cl.kind==="msg"?"WhatsApp":"checkout"} se houve ${unit}: o rastreamento pode estar falhando.` : "Acima do limite. Reduza a verba e corrija o primeiro gargalo antes de reinvestir. Não pause com base em um período só.";
+  else if(st.k==="nometa") act = "Sem metas definidas: o velocímetro mostra o custo atual sem faixas. Defina ótimo, alvo e limite em Metas.";
+  else act = `Ainda sem ${unit} no período.`;
+  return {issues, act, low};
+}
+function segCard(cl, sg){
+  const m = measure(cl, sg), st = status(m, sg.cfg), cfg = sg.cfg;
+  const d = m.d;
+  const fn = { ctr: d.i? d.c/d.i*100:null, connect: cl.kind==="sales"&&d.c? d.lp/d.c*100:null, checkout: cl.kind==="sales"&&d.lp&&d.ic? d.ic/d.lp*100:null, compra: cl.kind==="sales"&&d.ic? d.p/d.ic*100:null };
+  const dg = diagnose(cl, m, st, fn);
+  const bar=(name,v,bench,scale)=>{ if(v==null) return ""; const ok=v>=bench, w=Math.min(100,v/scale*100), bw=bench/scale*100;
+    return `<div class="frow"><span class="n">${name}</span><div class="bar"><span style="width:${w}%;background:${ok?C.otimo:C.prej}"></span><em style="left:${bw}%"></em></div><span class="x" style="color:${ok?C.otimo:C.prej}">${pct(v)}</span></div>`; };
+  const resName = cl.kind==="msg" ? "Conversas" : "Compras";
+  const costName = cl.kind==="msg" ? "custo por conversa" : "CPA";
+  const title = sg.label ? `${esc(sg.label)} · ticket ${brl(cfg.ticket)}` : (cl.kind==="msg" ? "Conversas no WhatsApp" : `Vendas${cfg.ticket?` · ticket ${brl(cfg.ticket)}`:""}`);
+  if(!d.s) return `<div class="card"><div class="ctitle"><div><h2>${title}</h2><div class="sub">Sem gasto neste período</div></div></div></div>`;
+  return `<div class="card">
+    <div class="ctitle"><div><h2>${title}</h2><div class="sub">${plural(sg.rows.length,"campanha")} com gasto</div></div>
+      <span class="pill" style="background:${st.col}22;color:${st.col}">${st.txt}</span></div>
+    ${gauge({cpa:cfg.cpa,value:m.cost ?? d.s,real:cfg.real,dim:!m.res})}
+    <div class="readout"><div class="v" style="color:${st.col}">${m.cost?brl(m.cost):"≥ "+brl(d.s)}</div>
+      <div class="l">${m.cost?`${costName} do período${m.roas?` · ROAS ${num(m.roas)}x`:""}`:`sem ${resName.toLowerCase()} atribuídas no período`}</div></div>
+    ${cfg.cpa?`<div class="targets">
+      <div style="border-color:${C.otimo}"><b>${brl(cfg.cpa[0])}</b><span>ótimo</span></div>
+      <div style="border-color:${C.aten}"><b>${brl(cfg.cpa[1])}</b><span>alvo</span></div>
+      <div style="border-color:${C.prej}"><b>${brl(cfg.cpa[2])}</b><span>limite</span></div></div>`:`<div class="warn" style="text-align:center">Metas a definir</div>`}
+    <div class="kpis">
+      <div><b>${brl(d.s)}</b><span>Gasto</span></div><div><b>${m.res}</b><span>${resName}</span></div>
+      ${cl.kind==="sales"?`<div><b>${d.ic}</b><span>Checkouts</span></div>`:`<div><b>${d.c}</b><span>Cliques</span></div>`}
+      <div><b>${d.i?brl(d.s/d.i*1000):"—"}</b><span>CPM</span></div></div>
+    <div>${bar("CTR (link)",fn.ctr,BENCH.ctr,2)}${bar("Connect rate",fn.connect,BENCH.connect,100)}${bar("Tx. checkout",fn.checkout,BENCH.checkout,40)}${bar("Tx. compra",fn.compra,BENCH.compra,40)}</div>
+    <div class="diag"><h3>Diagnóstico, de baixo para cima</h3>
+      ${dg.issues.length?`<ul>${dg.issues.map(i=>`<li>${i}</li>`).join("")}</ul>`:"Nenhuma etapa abaixo da referência."}
+      <div class="act"><b>Ação:</b> ${dg.act}</div>
+      ${cfg.real&&cfg.cpa?`<div class="warn">◆ CPA real informado: ${brl(cfg.real)}</div>`:""}
+      ${dg.low&&m.res>0?`<div class="warn">Amostra baixa (${m.res}): decisão de escalar ou pausar bloqueada.</div>`:""}
+    </div>
+    <details class="camps"><summary>Ver ${plural(sg.rows.length,"campanha")}</summary>${campList(sg.rows)}</details></div>`;
+}
+function renderDetail(cl){
+  document.getElementById("ttl").innerHTML = `${esc(cl.name)}<small>${esc(KIND_PT[cl.kind]||"")}${cl.note?" · "+esc(cl.note):""}</small>`;
+  const D = dataFor(cl, period);
+  let h = `<div class="dhead"><a class="btn" href="#">← Todos os clientes</a>${cl.kind!=="open"?`<button class="btn" id="metasBtn">Metas</button>`:""}</div>`;
+  if(!D.rows){ h += `<div class="card">${busy.has(cl.id)?"Buscando dados…":"Sem dados para este período. Abra no Claude para ver ao vivo."}</div>`; }
+  else {
+    const segs = segments(cl, D.rows);
+    const measured = new Set(segs.flatMap(s=>s.rows));
+    const others = D.rows.filter(r=>!measured.has(r));
+    h += `<div class="grid">${segs.map(sg=>segCard(cl,sg)).join("")}`;
+    if(others.length || !segs.length){
+      const o = agg(others);
+      h += `<div class="card"><div class="ctitle"><div><h2>${segs.length?"Outras campanhas":"Campanhas"}</h2><div class="sub">${brl(o.s)} investidos${segs.length?" · fora do velocímetro":""}</div></div></div>
+        ${others.length?campList(others):`<p class="sub" style="color:var(--mut)">Nenhum gasto neste período.</p>`}</div>`;
+    }
+    h += `</div>`;
+  }
+  document.getElementById("view").innerHTML = h;
+  document.getElementById("foot").textContent = cl.kind==="sales"
+    ? `Compras atribuídas pela Meta. ${cl.revenue==="ticket"?"Receita estimada como compras × ticket.":"Receita pelo valor enviado pelo pixel."} Nas barras do funil, a linha branca é a referência mínima. Com menos de 3 compras a decisão de escalar ou pausar fica bloqueada.`
+    : "Conversas iniciadas atribuídas pela Meta. Só entram no velocímetro as campanhas otimizadas para conversa; as outras aparecem separadas.";
+  const mb = document.getElementById("metasBtn"); if(mb) mb.onclick = ()=>openCfg(cl);
+  spin();
+}
+
+/* ===== Navegação ===== */
+const current = () => { const m = location.hash.match(/^#c-([a-z0-9-]+)$/); return m ? CLIENTS.find(c=>c.id===m[1]&&!c.pending) : null; };
+function render(){ const cl=current(); cl ? renderDetail(cl) : renderHome(); renderSrc(); }
+window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
+
+/* ===== Conector ===== */
 function renderSrc(){
   const el = document.getElementById("src");
-  const L = live[period];
-  let dot, msg, btn = "";
-  if(mode==="loading"){ dot=C.mut; msg="Buscando dados ao vivo da Meta…"; }
-  else if(L){ dot=C.live; msg=`Ao vivo · Meta Ads · atualizado ${hhmm(L.at)}`; btn=`<button class="btn" data-act="refresh">Atualizar</button>`; }
-  else {
-    dot=C.aten; msg=`Mostrando a foto de ${SNAP_DATE}. `;
-    if(!mcp) msg += "Abra esta página no Claude, com o conector Meta Ads ligado, para ver ao vivo.";
-    else if(lastErr) msg += lastErr.text;
-    if(mcp && lastErr && lastErr.button) btn=`<button class="btn pri" data-act="refresh">${lastErr.button}</button>`;
+  const ids = CLIENTS.filter(c=>c.acct).map(c=>c.id);
+  const lv = ids.filter(id=>live[id+"|"+period] && live[id+"|"+period].rows);
+  const errs = ids.map(id=>live[id+"|"+period]).filter(x=>x&&x.err).map(x=>x.err);
+  let dot, msg, btn="";
+  if(busy.size){ dot=C.mut; msg=`Buscando dados ao vivo da Meta… (${ids.length-busy.size}/${ids.length})`; }
+  else if(lv.length){ const at = Math.min(...lv.map(id=>live[id+"|"+period].at)); dot=C.otimo;
+    msg=`Ao vivo · Meta Ads · atualizado ${hhmm(at)}${lv.length<ids.length?` · ${ids.length-lv.length} conta(s) sem resposta`:""}`; btn=`<button class="btn" data-act="refresh">Atualizar</button>`; }
+  else { dot=C.aten;
+    msg = period==="7d" ? `Mostrando a foto de ${SNAP_DATE}. ` : "Sem dados ao vivo para este período. ";
+    if(!mcp) msg += mcpChecked ? "Abra este app no Claude, com o conector Meta Ads ligado, para ver ao vivo." : "";
+    else if(errs.length){ const e=errInfo(errs[0]); msg += e.text; if(e.button) btn=`<button class="btn pri" data-act="refresh">${e.button}</button>`; }
   }
   el.innerHTML = `<span class="msg"><span class="dot" style="background:${dot}"></span>${esc(msg)}</span>${btn}`;
 }
 function errInfo(e){
   const c = e && e.code;
   if(c==="needs_reauth") return {text:"A conexão com a Meta expirou: reconecte o Meta Ads em claude.ai → Configurações → Conectores.", button:"Tentar de novo"};
-  if(c==="server_not_connected"||c==="selection_required") return {text:"O conector Meta Ads não está ligado nesta conta: confira em claude.ai → Configurações → Conectores.", button:"Tentar de novo"};
-  if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required") return {text:"Falta permitir o acesso desta página ao Meta Ads.", button:"Permitir acesso à Meta"};
-  if(c==="blocked_by_policy") return {text:"A consulta de campanhas não está disponível para esta página."};
+  if(c==="server_not_connected"||c==="selection_required") return {text:"O conector Meta Ads não está ligado: confira em claude.ai → Configurações → Conectores.", button:"Tentar de novo"};
+  if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required") return {text:"Falta permitir o acesso deste app ao Meta Ads.", button:"Permitir acesso à Meta"};
+  if(c==="blocked_by_policy") return {text:"A consulta de campanhas não está disponível para este app."};
   if(c==="held_export") return {text: e.message || "Conectores não estão disponíveis nesta visualização."};
-  if(c==="tool_error") return {text:"A Meta recusou a consulta: "+(e.message||"erro desconhecido").slice(0,160), button:"Tentar de novo"};
+  if(c==="tool_error") return {text:"A Meta recusou a consulta: "+String(e.message||"erro desconhecido").slice(0,160), button:"Tentar de novo"};
   return {text:"Não foi possível falar com a Meta agora.", button:"Tentar de novo"};
 }
+const numv = v => v==null?0:(typeof v==="object"?parseFloat(v.value):parseFloat(v))||0;
 function parseRows(res){
   let p = res && res.payload;
   if(typeof p==="string"){ try{ p=JSON.parse(p) }catch(e){} }
@@ -327,62 +411,85 @@ function parseRows(res){
   let ents = p && p.ad_entities;
   if(typeof ents==="string") ents = JSON.parse(ents);
   if(!Array.isArray(ents)) throw {code:"tool_error",message:"resposta em formato inesperado"};
-  const n = v => v==null?0:(typeof v==="object"?parseFloat(v.value):parseFloat(v))||0;
-  return ents.map(e=>({name:String(e.name||e.id),status:String(e.effective_status||""),s:n(e.amount_spent),i:n(e.impressions),c:n(e.link_click),lp:n(e.landing_page_view),ic:n(e.omni_initiated_checkout),p:n(e.omni_purchase)}));
+  return ents.map(e=>{
+    const ri = e.results && e.results.indicator ? String(e.results.indicator) : "";
+    const rv = e.results ? (Array.isArray(e.results.values)&&e.results.values[0] ? numv(e.results.values[0].value) : numv(e.results.value)) : 0;
+    const ind = ri.includes("messaging_conversation_started") ? MSG : (ri.includes("purchase") || e.objective===S) ? BUY : ri.replace(/^actions:/,"").replace(/_/g," ");
+    return {name:String(e.name||e.id),obj:String(e.objective||""),status:String(e.effective_status||""),s:numv(e.amount_spent),i:numv(e.impressions),c:numv(e.link_click),lp:numv(e.landing_page_view),ic:numv(e.omni_initiated_checkout),p:numv(e.omni_purchase),pv:numv(e.omni_purchase_values),ind,r:rv};
+  });
 }
 const CONV_ID = Array.from({length:20},()=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*62)]).join("");
-async function load(p, refresh=false, retried=false){
-  if(!mcp) return;
-  mode="loading"; renderSrc();
+async function loadOne(cl, p, refresh, retried=false){
   try{
     const res = await mcp.callTool(SERVER, TOOL, {
-      ad_account_id: ACCOUNT_ID, level:"campaign", date_preset: PRESET[p],
-      fields:["id","name","effective_status","amount_spent","impressions","link_click","landing_page_view","omni_initiated_checkout","omni_purchase"],
-      filtering:[{field:"objective",operator:"IN",value:["OUTCOME_SALES"]},{field:"amount_spent",operator:"GREATER_THAN",value:["0"]}],
+      ad_account_id: cl.acct, level:"campaign", date_preset: PRESET[p],
+      fields:["name","objective","effective_status","amount_spent","impressions","link_click","landing_page_view","omni_initiated_checkout","omni_purchase","omni_purchase_values","results"],
+      filtering:[{field:"amount_spent",operator:"GREATER_THAN",value:["0"]}],
       reporting_purpose:["metric_lookup"], include_additional_context:false, limit:200,
       advertiser_job:"report_measure_or_look_up", client_conversation_id: CONV_ID
     }, {cache:{staleTime:10*60*1000, gcTime:24*60*60*1000, refresh}});
-    live[p] = {rows: parseRows(res), at: (res.cache && res.cache.storedAt) || Date.now()};
-    lastErr = null;
+    live[cl.id+"|"+p] = {rows: parseRows(res), at: (res.cache && res.cache.storedAt) || Date.now()};
   }catch(e){
-    if(e && e.retryable && !retried){ await new Promise(r=>setTimeout(r, Math.min(e.retryAfterMs||1500+Math.random()*1500, 60000))); mode="snap"; return load(p,refresh,true); }
-    lastErr = errInfo(e);
-    if(e && ["needs_reauth","server_not_connected","not_in_manifest","blocked_by_policy","approval_required"].includes(e.code)) for(const k in live) delete live[k];
+    if(e && e.retryable && !retried){ await new Promise(r=>setTimeout(r, Math.min(e.retryAfterMs||1500+Math.random()*1500, 60000))); return loadOne(cl,p,refresh,true); }
+    live[cl.id+"|"+p] = {err:e};
   }
-  mode="snap";
-  if(p===period) render(); else renderSrc();
 }
+async function loadAll(p, refresh=false){
+  if(!mcp) return;
+  const todo = CLIENTS.filter(c=>c.acct && (refresh || !(live[c.id+"|"+p]&&live[c.id+"|"+p].rows)));
+  if(!todo.length) return;
+  // a primeira chamada pede a permissão; as outras seguem depois
+  const first = todo[0]; busy.add(first.id); render();
+  await loadOne(first, p, refresh); busy.delete(first.id);
+  const fe = live[first.id+"|"+p].err;
+  if(fe && ["approval_required","not_in_manifest","needs_reauth","server_not_connected","blocked_by_policy","held_export","consent_required"].includes(fe.code)){ if(p===period) render(); return; }
+  todo.slice(1).forEach(c=>busy.add(c.id)); if(p===period) render();
+  let pending = 0;
+  for(const c of todo.slice(1)){
+    pending++;
+    loadOne(c,p,refresh).then(()=>{ busy.delete(c.id); if(p===period) render(); });
+    if(pending%4===0) await new Promise(r=>setTimeout(r,250));
+  }
+}
+
+/* ===== Metas ===== */
+const dlg = document.getElementById("cfg");
+let cfgFor = null;
+function openCfg(cl){
+  cfgFor = cl;
+  document.getElementById("cfgT").textContent = "Metas · " + cl.name;
+  const segs = cl.products ? cl.products.map(p=>({key:p.key,label:p.label})) : [{key:null,label:cl.kind==="msg"?"Custo por conversa":"CPA de venda"}];
+  document.getElementById("cfgBody").innerHTML = segs.map(sg=>{ const c=getCfg(cl,sg.key), k=sg.key||"";
+    const f=(n,l,v)=>`<label>${l}<input type="number" step="any" inputmode="decimal" data-k="${k}" data-f="${n}" value="${v??""}"></label>`;
+    return `<fieldset><legend>${esc(sg.label)}</legend>${f("o","Ótimo (R$)",c.cpa&&c.cpa[0])}${f("a","Alvo (R$)",c.cpa&&c.cpa[1])}${f("l","Limite (R$)",c.cpa&&c.cpa[2])}${cl.kind==="sales"?f("ticket","Ticket (R$)",c.ticket)+f("real","CPA real informado (R$)",c.real):""}</fieldset>`; }).join("");
+  dlg.showModal();
+}
+document.getElementById("cfgClose").onclick = ()=>dlg.close();
+document.getElementById("cfgSave").onclick = ()=>{
+  const cl = cfgFor, by = {};
+  dlg.querySelectorAll("input").forEach(i=>{ (by[i.dataset.k] ||= {})[i.dataset.f] = parseFloat(i.value); });
+  for(const k in by){ const v=by[k], o={};
+    if([v.o,v.a,v.l].every(isFinite) && v.o<v.a && v.a<v.l) o.cpa=[v.o,v.a,v.l];
+    if(isFinite(v.ticket)) o.ticket=v.ticket; if(isFinite(v.real)) o.real=v.real;
+    over[cl.id+(k?"/"+k:"")] = o; }
+  try{ localStorage.setItem("velocimetro-metas",JSON.stringify(over)) }catch(e){}
+  dlg.close(); render();
+};
+document.getElementById("cfgReset").onclick = ()=>{ const cl=cfgFor; Object.keys(over).forEach(k=>{ if(k===cl.id||k.startsWith(cl.id+"/")) delete over[k]; });
+  try{ localStorage.setItem("velocimetro-metas",JSON.stringify(over)) }catch(e){} dlg.close(); render(); };
 
 /* ===== Eventos ===== */
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   period=b.dataset.p; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  render();
-  if(mcp && !live[period]) load(period);
+  render(); loadAll(period);
 });
-document.getElementById("src").addEventListener("click",e=>{
-  if(e.target.closest("[data-act=refresh]")) load(period, true);
-});
-
-const dlg=document.getElementById("cfg");
-const FIELDS=[["ticket","Ticket (R$)"],["rOtimo","ROAS ótimo"],["rAlvo","ROAS alvo"],["rLimite","ROAS limite"],["cpaReal","CPA real informado (R$)"]];
-document.getElementById("cfgBtn").onclick=()=>{
-  document.getElementById("cfgBody").innerHTML = PRODUCTS.map(p=>`<fieldset><legend>${p.label}</legend>${
-    FIELDS.map(([f,l])=>`<label>${l}<input type="number" step="any" inputmode="decimal" data-k="${p.key}" data-f="${f}" value="${cfg[p.key][f]??""}"></label>`).join("")}</fieldset>`).join("");
-  dlg.showModal();
-};
-document.getElementById("cfgClose").onclick=()=>dlg.close();
-document.getElementById("cfgSave").onclick=()=>{
-  dlg.querySelectorAll("input").forEach(i=>{ const v=parseFloat(i.value); cfg[i.dataset.k][i.dataset.f]=isFinite(v)?v:(i.dataset.f==="cpaReal"?null:DEFAULTS[i.dataset.k][i.dataset.f]); });
-  try{ localStorage.setItem("velocimetro-cfg-hub",JSON.stringify(cfg)) }catch(e){}
-  dlg.close(); render();
-};
-document.getElementById("cfgReset").onclick=()=>{ cfg=structuredClone(DEFAULTS); try{ localStorage.removeItem("velocimetro-cfg-hub") }catch(e){} dlg.close(); render(); };
+document.getElementById("src").addEventListener("click",e=>{ if(e.target.closest("[data-act=refresh]")) loadAll(period, true); });
 
 render();
 if(window.claude && window.claude.use){
-  window.claude.use("mcp").then(m=>{ mcp=m; if(mcp) load(period); else renderSrc(); }).catch(()=>renderSrc());
-}
+  window.claude.use("mcp").then(m=>{ mcp=m; mcpChecked=true; if(mcp) loadAll(period); else renderSrc(); }).catch(()=>{ mcpChecked=true; renderSrc(); });
+} else { mcpChecked=true; renderSrc(); }
 }
 </script>
 </body>
