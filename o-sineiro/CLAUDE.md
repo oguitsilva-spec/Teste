@@ -31,7 +31,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 
 ## Estado atual
 
-A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). A fita da lembrança ainda é um bloco, e os ícones, móveis e interiores são provisórios, desenhados por código em `ferramentas/tratar_arte.py` até chegar a arte dos prompts 14 a 21.
+A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). Ícones, itens, móveis, interiores, sino do poder, Bento de armadura e Brasa de costas também. Com as quatro peças, Bento aparece de armadura: parado é arte própria; andando é adaptada por código; atacando, só as luvas mudam. Faltam os prompts 15, 22 e 23.
 
 O protótipo vai do começo ao fim: vila, enigma das três pedras, troca de câmera, luta contra Brasa, derrota, vitória e volta à vila. Bento entra em três casas, acha armaduras, sobe de nível, usa poções e solta a Grande Badalada. Foi testado só com o robô, em telas simuladas de 844x390 e 390x844. Falta testar em celular de verdade e com pessoas.
 
@@ -45,7 +45,7 @@ O robô vence em 30 a 60 segundos, conforme o equipamento. O conceito prevê lut
 - Ajustes de equilíbrio ficam no objeto `T`, no começo do script.
 - As imagens ficam embutidas entre `/*ARTE:inicio*/` e `/*ARTE:fim*/`, em uma linha enorme. Não leia nem edite essa linha: rode `python ferramentas/tratar_arte.py` (precisa de numpy e pillow).
 - `sp()` desenha um sprite; `bento()` e `gigante()` escolhem a pose. `walls` guarda só colisão e `deco` só o visual da vila, então mude os dois juntos.
-- Brasa só tem arte de frente: de costas ela aparece de frente, apenas espelhada. Bento só ataca de lado.
+- Bento só tem arte de ataque de lado.
 - Níveis, itens e poder: valores em `T` e `ITENS`; casas, móveis e textos em `CASAS`. O progresso (`G`) é salvo no `localStorage` do aparelho.
 - `window.jogo` existe para o robô de teste.
 

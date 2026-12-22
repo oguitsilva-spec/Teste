@@ -174,7 +174,7 @@ Match the attached village scene. Pixel art, large clean square pixels, maximum 
 
 ## Segunda leva: interface, itens, casas e poder
 
-Hoje o jogo usa ícones e móveis provisórios desenhados por código. Estes prompts geram a arte definitiva. Comece pelos prompts 14, 16, 17 e 18, que trocam tudo o que é provisório.
+Os prompts 14 e 16 a 21 já foram gerados e estão no jogo. Faltam o 15 (molduras) e os 22 e 23 (Bento de armadura andando e atacando).
 
 ### 14. Ícones dos botões e da vida
 
@@ -267,6 +267,28 @@ Anexe a folha de batalha de Brasa (prompt 11).
 
 ```
 Using the attached Brasa as the exact design, create the same 4 battle poses in the same order, same size and same foot line, now seen from behind, isometric three-quarter back view facing upper left: rocky back and shoulders on fire, face and chest not visible. In pose 4 the fire is out, cold gray wet rock. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no smoke outside the body, no text. Landscape format.
+```
+
+### 22. Bento de armadura andando
+
+Anexe a folha da armadura (prompt 20). Gere uma direção por vez, trocando o trecho entre colchetes por `facing right`, `facing the viewer`, `facing away, back visible` e `facing away in three-quarter view toward the upper right`.
+
+```
+Using the attached armored Bento as the exact design, create a 4-frame walk cycle, [facing right], in one single row, evenly spaced. Frames in order: right foot forward, legs passing, left foot forward, legs passing. Only the legs, arms and coat hem move. Same height, same head position, feet on the same line, same face, mauve hood, leather shoulder plates, brown gloves, feather boots and bell hammer in every frame. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 23. Bento de armadura atacando
+
+Anexe a folha da armadura (prompt 20).
+
+```
+Using the attached armored Bento as the exact design, create 5 action poses facing right, in one single row, wide even spacing so the hammer never touches the next pose. Poses in order:
+1. hammer pulled back, ready to strike
+2. hammer swinging forward at chest height
+3. hammer hitting the ground in front of him
+4. dodge roll, body curled low
+5. hurt, leaning back
+Same mauve hood, leather shoulder plates, brown gloves and feather boots, same character size and same foot line in every pose. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing, no motion blur, no effects. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
 ```
 
 ## Aprovar e corrigir
