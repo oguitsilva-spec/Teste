@@ -19,6 +19,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Gratuito com anúncios, com meta de gerar renda.
 - Arte toda feita no ChatGPT. A Layer foi descartada por ser paga.
 - Gostou do protótipo em blocos.
+- XP por dano, poder que tira uma porcentagem da vida do gigante e casas com armaduras que somam nas habilidades.
 
 ## Sugerido e ainda não confirmado por ele
 
@@ -30,13 +31,13 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 
 ## Estado atual
 
-A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). Só a fita vermelha da lembrança ainda é um bloco.
+A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). A fita da lembrança ainda é um bloco, e os ícones, móveis e interiores são provisórios, desenhados por código em `ferramentas/tratar_arte.py` até chegar a arte dos prompts 14 a 21.
 
-O protótipo vai do começo ao fim: vila, enigma das três pedras, troca de câmera, luta contra Brasa, derrota, vitória e volta à vila. Foi testado só com o robô, em telas simuladas de 844x390 e 390x844. Falta testar em celular de verdade e com pessoas.
+O protótipo vai do começo ao fim: vila, enigma das três pedras, troca de câmera, luta contra Brasa, derrota, vitória e volta à vila. Bento entra em três casas, acha armaduras, sobe de nível, usa poções e solta a Grande Badalada. Foi testado só com o robô, em telas simuladas de 844x390 e 390x844. Falta testar em celular de verdade e com pessoas.
 
 Mecânica central: tocar o sino provoca Brasa, que investe. Se ela atravessar uma poça, o fogo apaga e ela pode levar dano. Tocar o sino nessa janela revela o ponto fraco, que dobra o dano.
 
-O robô vence em cerca de 30 segundos. O conceito prevê luta de 3 a 5 minutos, então o ritmo ainda precisa de ajuste, de preferência depois de ver pessoas jogando.
+O robô vence em 30 a 60 segundos, conforme o equipamento. O conceito prevê luta de 3 a 5 minutos, então o ritmo ainda precisa de ajuste, de preferência depois de ver pessoas jogando.
 
 ## Notas técnicas do protótipo
 
@@ -45,6 +46,7 @@ O robô vence em cerca de 30 segundos. O conceito prevê luta de 3 a 5 minutos, 
 - As imagens ficam embutidas entre `/*ARTE:inicio*/` e `/*ARTE:fim*/`, em uma linha enorme. Não leia nem edite essa linha: rode `python ferramentas/tratar_arte.py` (precisa de numpy e pillow).
 - `sp()` desenha um sprite; `bento()` e `gigante()` escolhem a pose. `walls` guarda só colisão e `deco` só o visual da vila, então mude os dois juntos.
 - Brasa só tem arte de frente: de costas ela aparece de frente, apenas espelhada. Bento só ataca de lado.
+- Níveis, itens e poder: valores em `T` e `ITENS`; casas, móveis e textos em `CASAS`. O progresso (`G`) é salvo no `localStorage` do aparelho.
 - `window.jogo` existe para o robô de teste.
 
 ## Próximos passos

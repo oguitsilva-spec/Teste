@@ -172,6 +172,103 @@ Create 8 separate game objects in 2 rows of 4, evenly spaced, not touching, high
 Match the attached village scene. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
 ```
 
+## Segunda leva: interface, itens, casas e poder
+
+Hoje o jogo usa ícones e móveis provisórios desenhados por código. Estes prompts geram a arte definitiva. Comece pelos prompts 14, 16, 17 e 18, que trocam tudo o que é provisório.
+
+### 14. Ícones dos botões e da vida
+
+```
+Create 8 separate game interface icons in 2 rows of 4, evenly spaced, not touching, all the same size, each one a simple bold symbol readable at 24 pixels:
+1. golden bell-headed hammer in a diagonal swing
+2. leather boot with two short speed lines
+3. small golden hand bell
+4. large golden bell bursting with light rays
+5. round glass bottle with red potion and cork
+6. brown leather backpack
+7. full red heart
+8. the same heart, empty, dark gray
+Pixel art, large clean square pixels, dark outline, maximum 16 colors, no anti-aliasing. No circle, no frame and no button behind the icons. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 15. Molduras da interface
+
+```
+Create 4 separate game interface pieces, evenly spaced, not touching, carved from the same mauve-gray stone as the attached arena pillars, with thin bell-gold details:
+1. round button frame, empty dark center
+2. the same round frame, glowing gold and orange, for a power that is ready
+3. long horizontal health bar frame, empty dark center, a small flame ornament at the left end
+4. rectangular dialog panel frame, wide, empty dark center, small bell ornaments in the corners
+Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Flat front view. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 16. Armaduras e itens
+
+```
+Create 6 separate game item icons in 2 rows of 3, evenly spaced, not touching, all the same size, three-quarter front view, readable at 32 pixels:
+1. thick blacksmith gloves, scorched brown leather with small brass plates
+2. reinforced muted blue wool coat with leather plates and mauve trim
+3. light worn leather boots with a small feather tied to the side
+4. old mauve bell ringer hood with a small golden bell pin
+5. a red ribbon tied in a loose bow
+6. a silver bell-shaped amulet on a cord
+Pixel art, large clean square pixels, dark outline, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 17. Interior das casas, vazio
+
+Anexe a vila aprovada.
+
+```
+Create the empty interior of a small stone cottage from the attached village, for a top-down game. High top-down three-quarter camera, straight horizontal and vertical layout, no perspective lines. One rectangular room: a back wall of mauve-gray stone at the top with two small windows glowing with warm light, dark wooden plank floor, thin dark side walls, and one open doorway in the center of the bottom wall. Completely empty floor: no furniture, no rug, no objects, no people. The room is slightly wider than tall and fills most of the image. Outside the room is solid flat black. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing, no text. Square format.
+```
+
+### 18. Móveis das casas
+
+Use fundo magenta. Anexe o interior aprovado.
+
+```
+Create 10 separate furniture objects in 2 rows of 5, evenly spaced, not touching, high top-down three-quarter view with the front side visible, same pixel size, matching the attached room:
+1. closed wooden chest with brass fittings
+2. the same chest, open and empty
+3. clay pot
+4. the same clay pot, broken into pieces
+5. simple wooden bed with a muted blue blanket, headboard at the top
+6. wooden table with a candle and an open book
+7. bookshelf with books and jars
+8. blacksmith anvil on a wood stump
+9. sewing table with cloth and thread
+10. worn dark red rug, flat on the floor
+Pixel art, large clean square pixels, dark outline, maximum 32 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
+```
+
+### 19. Grande Badalada, o poder
+
+```
+Create 4 frames of a special attack effect in one single row, evenly spaced, not touching:
+1. a giant translucent golden bell with ancient carvings, seen from the front, glowing
+2. the same bell tilted to the left, ringing, with short light rays
+3. the same bell tilted to the right, ringing, with short light rays
+4. the bell breaking into golden light shards
+Same bell size in frames 1 to 3. Bell gold #F2C14E as the main color. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing, no blur. Solid flat pure green #00FF00 background, no text. Landscape format.
+```
+
+### 20. Bento com a armadura completa
+
+Anexe a folha das cinco direções (prompt 8). Se ficar bom, repetimos com a mesma roupa os prompts 9 e 10.
+
+```
+Using the attached Bento sprite sheet as the exact design, create the same 5 poses in the same order, same size and same foot line, now wearing his full armor: mauve hood lowered on the shoulders with a small golden bell pin, leather plates over the chest and shoulders of the same blue coat, thick brown gloves with brass plates, light boots with a small feather. Same face, hair and bell hammer in every pose. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no lines between poses, no text. Landscape format.
+```
+
+### 21. Brasa de costas
+
+Anexe a folha de batalha de Brasa (prompt 11).
+
+```
+Using the attached Brasa as the exact design, create the same 4 battle poses in the same order, same size and same foot line, now seen from behind, isometric three-quarter back view facing upper left: rocky back and shoulders on fire, face and chest not visible. In pose 4 the fire is out, cold gray wet rock. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no smoke outside the body, no text. Landscape format.
+```
+
 ## Aprovar e corrigir
 
 Aprove uma imagem quando Bento ou Brasa forem reconhecíveis com ela reduzida ao tamanho em que aparece no celular.

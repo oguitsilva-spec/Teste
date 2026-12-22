@@ -34,7 +34,15 @@ Cada capítulo dura de 6 a 10 minutos, metade busca e metade luta, com salvament
 - **Polegar direito:** ataque com o martelo do sino (combo de três golpes), esquiva e duas habilidades.
 - **Toque do sino:** a habilidade central. No momento certo, revela o ponto fraco do gigante por alguns segundos.
 
-Cada vitória libera uma habilidade nova. Não há subida de nível por repetição: o jogador vence porque aprendeu a luta.
+Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado na luta e com pequenos achados; não há inimigos comuns para repetir. O equipamento ajuda, mas aprender a luta continua valendo mais.
+
+**Sistemas de RPG no protótipo** (pedidos pelo Guilherme em dez/2026: XP, poder e armaduras nas casas)
+
+- **XP e nível:** cada dano dá XP. Cada nível soma 6% de dano e devolve um coração. O progresso continua depois de uma derrota.
+- **Grande Badalada:** o dano também enche o poder. Cheio, ele tira 15% da vida total do gigante, mesmo com o fogo aceso.
+- **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). As três primeiras estão nas casas. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
+- **Poções e potes:** potes quebráveis dão poção ou XP. A poção cura dois corações.
+- **Esquiva perfeita:** esquivar no último instante deixa a cena lenta e enche o poder.
 
 ## Os cinco gigantes
 

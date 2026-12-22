@@ -159,6 +159,56 @@ ref = abrir('06-arena-referencia'); bg = np.abs(ref-np.array([33, 27, 40])).max(
 for k, cx in {'r0': (178, 24, 266, 80), 'r1': (1520, 194, 1610, 252), 'r2': (1500, 760, 1615, 830), 'r3': (100, 78, 208, 134), 'r4': (1482, 98, 1640, 156)}.items():
     s, a = recortar(ref, bg, cx, 5.4); pecas[k] = (dobrar(s), a*2)
 
+# ---------- PROVISÓRIO: ícones, móveis e interior desenhados por código, até a arte dos prompts 14 a 17 chegar ----------
+TOM = dict(o='17121c', r='d8434f', w='f3d9d0', d='8f2438', y='f2c14e', g='b57a2a', b='7a4a32', c='a9744a', e='4e2c22', u='4d5f9a', p='b07898', m='7c6a86', k='2a2230', l='c08a5a', v='3f8fd0')
+TOM = {k: tuple(int(v[i:i+2], 16) for i in (0, 2, 4)) for k, v in TOM.items()}
+def icone(nome, txt, troca={}):
+    ls = txt.split(); w = max(map(len, ls)); s = np.zeros((len(ls), w, 4), np.uint8)
+    for y, l in enumerate(ls):
+        for x, ch in enumerate(l):
+            if ch != '.': s[y, x] = (*TOM[troca.get(ch, ch)], 255)
+    pecas[nome] = (s, w/2)
+CORACAO = '..oo...oo.. .orro.orro. orwrrorrrro orwrrrrrrro orrrrrrrrdo .orrrrrrdo. ..orrrrdo.. ...orrdo... ....oro.... .....o.....'
+icone('i_vida', CORACAO); icone('i_vazio', CORACAO, dict(r='k', w='m', d='k'))
+icone('i_pocao', '...ooooo... ...obcbo... ....owo.... ....owo.... ...owwwo... ..owrrrwo.. .orwrrrrro. .orwrrrrro. .orrrrrrdo. .orrrrrddo. ..orrrddo.. ...ooooo...')
+icone('i_sino', '.....o..... ....oyo.... ...oywyo... ...oywyo... ...oywyo... ..oywyyyo.. ..oywyygo.. .oywyyyygo. oyyyyyyyggo ooooooooooo ....ogo.... .....o.....')
+icone('i_poder', 'y.....o.....y .y...oyo...y. ....oywyo.... ....oywyo.... yy..oywyo..yy ...oywyyyo... ...oywyygo... ..oywyyyygo.. .oyyyyyyyggo. .ooooooooooo. y....ogo....y .y....o....y. y.....y.....y')
+icone('i_botas', '..ooooo.... ..ollbo.... ..occco.... ..obbbo.... ..obbbo.... ..obbbbo... ..obbbbboo. .obbbbbbbbo .obbbbbbbbo .oeeeeeeeeo .oooooooooo')
+icone('i_casaco', '...oo...oo... ..opuo.oupo.. .ouupuoupuuo. ouuuupupuuuuo ouuouupuuouuo ouuouupuuouuo opuoccyccoupo .oo.uupuuo.oo ...ouupuuo... ..ouuupuuuo.. ..oppppppppo. ..ooooooooo..')
+icone('i_luvas', '...o.o.o... ..olololo.. ..olololoo. ..olllllolo ..olllllllo ..ollllllo. ..olllllo.. ...olllo... ..obyyybo.. ..obbbbbo.. ..ooooooo..')
+icone('i_capuz', '...ooooo... ..ommmmmo.. .omppmmmmo. ommooooommo omokkkkkomo omokkkkkomo omokkkkkomo ommokkkommo .ommoyommo. ..ommommo.. ...ooooo...')
+icone('i_bolsa', '...ooooo... ..obo.obo.. ..ooooooo.. .obbbbbbbo. obbcccccbbo obccccccccbo obbbooobbbo obbboyobbbo obbbooobbbo .oeeeeeeeo. ..ooooooo..')
+def movel(nome, w, h, partes, epx=True):
+    """partes: (x, y, largura, altura, cor[, contorno]) desenhadas em ordem."""
+    s = np.zeros((h, w, 4), np.uint8)
+    for x, y, a, b, c, *semborda in partes:
+        if not semborda: s[y:y+b, x:x+a] = (*TOM['o'], 255); x, y, a, b = x+1, y+1, a-2, b-2
+        s[y:y+b, x:x+a] = (*TOM[c], 255)
+    pecas[nome] = (s, w/2)
+f1 = lambda x, y, a, b, c: (x, y, a, b, c, 1)
+movel('bau', 26, 20, [(0, 0, 26, 11, 'c'), f1(1, 7, 24, 2, 'b'), (0, 9, 26, 11, 'b'), f1(1, 16, 24, 3, 'e'), f1(4, 1, 2, 18, 'g'), f1(20, 1, 2, 18, 'g'), (10, 7, 6, 7, 'y'), f1(12, 10, 2, 2, 'o')])
+movel('bauab', 26, 24, [(0, 0, 26, 9, 'b'), f1(1, 1, 24, 2, 'c'), (0, 8, 26, 7, 'k'), (0, 13, 26, 11, 'b'), f1(1, 20, 24, 3, 'e'), f1(4, 14, 2, 9, 'g'), f1(20, 14, 2, 9, 'g')])
+movel('pote', 13, 15, [(3, 0, 7, 4, 'l'), (1, 3, 11, 12, 'c'), f1(2, 5, 2, 7, 'l'), f1(3, 12, 8, 2, 'b')])
+movel('cama', 26, 42, [(0, 0, 26, 10, 'b'), f1(1, 1, 24, 2, 'c'), (1, 6, 24, 34, 'w'), (4, 8, 18, 8, 'w'), (1, 18, 24, 20, 'u'), f1(2, 19, 22, 3, 'p'), f1(4, 26, 2, 9, 'm'), f1(18, 25, 2, 10, 'm'), (0, 36, 26, 6, 'b')])
+movel('mesa', 38, 24, [(2, 12, 5, 12, 'e'), (31, 12, 5, 12, 'e'), (0, 3, 38, 14, 'c'), f1(1, 13, 36, 3, 'b'), f1(5, 6, 12, 1, 'l'), f1(20, 9, 13, 1, 'l'), (9, 4, 7, 5, 'w'), (25, 0, 4, 9, 'w'), f1(26, 0, 2, 2, 'y')])
+movel('estante', 34, 38, [(0, 0, 34, 38, 'b'), f1(2, 3, 30, 9, 'k'), f1(2, 15, 30, 9, 'k'), f1(2, 27, 30, 8, 'k'), f1(4, 5, 3, 7, 'r'), f1(8, 4, 3, 8, 'u'), f1(12, 6, 4, 6, 'g'), f1(22, 6, 6, 6, 'm'), f1(5, 18, 6, 6, 'l'), f1(15, 17, 3, 7, 'p'), f1(19, 18, 3, 6, 'u'), f1(24, 19, 5, 5, 'v'), f1(6, 29, 8, 6, 'c'), f1(20, 30, 9, 5, 'g')])
+movel('bigorna', 28, 20, [(4, 13, 20, 7, 'b'), (10, 7, 8, 8, 'm'), (0, 0, 28, 8, 'm'), f1(2, 1, 24, 2, 'p')])
+movel('tapete', 66, 38, [(0, 0, 66, 38, 'd'), f1(3, 3, 60, 32, 'g'), f1(4, 4, 58, 30, 'd'), f1(24, 14, 18, 10, 'g'), f1(26, 15, 14, 8, 'm')])
+ref = abrir('05-vila-referencia'); img = reduzir(ref, np.zeros(ref.shape[:2], bool), 4.49)[..., :3].astype(int)
+sala = np.zeros((158, 187, 3), int)+np.array([26, 20, 32]); sala[2:39, 5:182] = tecido([(200, 205, 430, 255), (1040, 205, 1165, 250)], 177, 37, 9, 3)
+tab = np.array([[104, 70, 58], [96, 63, 54], [112, 77, 62], [90, 58, 52]])
+for i in range(12):                                               # assoalho: 11 fileiras de tábuas com emendas alternadas
+    y0, y1 = 39+i*10, min(149, 49+i*10)
+    if y0 >= 149: break
+    for j, x in enumerate(range(5-(i*23) % 44, 182, 44)):
+        a, b = max(5, x), min(182, x+44)
+        if b <= a: continue
+        sala[y0:y1, a:b] = tab[(i*7+j*3) % 4]; sala[y0, a:b] += 12; sala[y1-1, a:b] = [52, 34, 40]; sala[y0:y1, b-1] = [52, 34, 40]
+sala[39:43, 5:182] = sala[39:43, 5:182]//2; sala[146:158, 80:107] = [140, 104, 130]; sala[146:158, 80:82] = sala[146:158, 105:107] = [52, 34, 40]
+jan = pecas['casa'][0][52:72, 26:44]                              # janela acesa reaproveitada da casa
+for x in (30, 139): m = jan[..., 3] > 0; sala[10:10+jan.shape[0], x:x+jan.shape[1]][m] = jan[..., :3][m]
+pecas['sala'] = (np.dstack([sala, np.full(sala.shape[:2], 255)]).clip(0, 255).astype(np.uint8), 93.5)
+
 # ---------- folha única ----------
 L = 640; x = y = alt = 0; pos = {}
 for k, (s, a) in sorted(pecas.items(), key=lambda q: -q[1][0].shape[0]):
