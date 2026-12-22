@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/notebook.webp';
+import MiniPainel from './MiniPainel.astro';
+
+// Encaixa o painel (960x640) nos quatro cantos da tela do notebook, em pixels da foto de 1344x756.
+const cantos = [[624, 217], [1099, 198], [1064.5, 550.5], [577.500, 509]];
+function matriz(w: number, h: number, [p0, p1, p2, p3]: number[][]) {
+  const dx1 = p1[0] - p2[0], dx2 = p3[0] - p2[0], sx = p0[0] - p1[0] + p2[0] - p3[0];
+  const dy1 = p1[1] - p2[1], dy2 = p3[1] - p2[1], sy = p0[1] - p1[1] + p2[1] - p3[1];
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / den, k = (dx1 * sy - sx * dy1) / den;
+  const a = p1[0] - p0[0] + g * p1[0], b = p3[0] - p0[0] + k * p3[0];
+  const d = p1[1] - p0[1] + g * p1[1], e = p3[1] - p0[1] + k * p3[1];
+  return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, p0[0], p0[1], 0, 1].map((n) => +n.toFixed(8)).join(',')})`;
+}
+---
+<section class="sec como" id="como">
+  <div class="wrap">
+    <h2 class="rv">Do relatório ao painel <em>em três passos.</em></h2>
+    <ol>
+      <li class="rv"><h3>Exporte o relatório</h3><p><span class="fill-me">[Como o cliente envia: export do sistema de gestão ou planilha]</span></p></li>
+      <li class="rv"><h3>A IA organiza tudo</h3><p>Os números viram gráficos, ranking, comparativos e projeção, sem você montar fórmula.</p></li>
+      <li class="rv"><h3>Você decide com clareza</h3><p>Leve o painel para a reunião com sócios e equipe e defina as metas do próximo mês.</p></li>
+    </ol>
+  </div>
+  <figure class="rv">
+    <div class="janela" id="notebook">
+      <div class="set">
+        <Image src={foto} alt="Notebook com o painel de faturamento aberto num consultório de hospital veterinário" widths={[720, 1344]} sizes="(min-width:900px) 1344px, 760px" loading="lazy" />
+        <div class="tela" style={`transform:${matriz(960, 640, cantos)}`}><MiniPainel /></div>
+      </div>
+    </div>
+    <figcaption class="wrap"><b>Pronto para a reunião de segunda.</b> O painel abre em qualquer computador ou celular.</figcaption>
+  </figure>
+</section>
+<style>
+  .como{padding-bottom:40px}
+  ol{list-style:none;padding:0;margin-top:40px;display:grid;gap:32px}
+  li p{color:var(--mut);margin-top:8px}
+  figure{margin-top:52px}
+  .janela{height:300px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+  /* A escala (--s) e o deslocamento (--dx/--dy) vêm do script, conforme a largura. */
+  .set{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0;transform:translate(var(--dx,-300px),var(--dy,-60px)) scale(var(--s,.56))}
+  .set img{width:1344px;height:756px;max-width:none}
+  .tela{position:absolute;left:0;top:0;width:960px;height:640px;transform-origin:0 0;overflow:hidden;border-radius:6px}
+  figcaption{margin-top:18px;color:var(--mut)}figcaption b{color:var(--txt)}
+  @media(min-width:900px){
+    ol{grid-template-columns:1fr 1.1fr 1.2fr;gap:56px;margin-top:56px}
+    li:nth-child(2){margin-top:36px}li:nth-child(3){margin-top:72px}
+    h3{font-size:24px}
+    .janela{height:min(720px,54vw)}
+    figcaption{font-size:18px;text-align:center}
+  }
+</style>

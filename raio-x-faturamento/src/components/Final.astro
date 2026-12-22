@@ -1,0 +1,36 @@
+---
+import Botao from './Botao.astro';
+import MiniPainel from './MiniPainel.astro';
+---
+<section class="final">
+  <div class="wrap grade">
+    <div class="rv">
+      <h2>Seu sistema já tem os números. <em>Falta virar decisão.</em></h2>
+      <p class="lead">Comece pelo faturamento e veja o seu hospital por inteiro.</p>
+      <Botao />
+    </div>
+    <div class="cel rv"><MiniPainel celular /></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <b>ZOG</b>
+    <p>Zog Hospital Veterinário<br>Av. Affonso José Aiello, 6-10, Vila Aviação, Bauru-SP<br><span class="fill-me">[CNPJ]</span></p>
+  </div>
+</footer>
+<style>
+  .final{background:linear-gradient(180deg,var(--bg),var(--ind));overflow:hidden;padding-top:72px}
+  .lead{color:#D5D6EE}
+  .final :global(.btn){margin-top:30px}
+  .cel{width:320px;height:400px;margin:56px auto 0;border:10px solid #06050F;border-bottom:0;border-radius:46px 46px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(180,181,211,.35)}
+  footer{border-top:1px solid var(--line);padding:36px 0 110px;font-size:14px;color:var(--mut)}
+  footer .wrap{display:flex;gap:16px 60px;flex-wrap:wrap;justify-content:space-between}
+  footer b{color:var(--sky);font-weight:900;font-size:22px;letter-spacing:.04em}
+  @media(min-width:900px){
+    .final{padding-top:96px}
+    .grade{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+    .cel{height:520px;margin:0 auto}
+    .grade>div:first-child{padding-bottom:96px}
+    footer{padding-bottom:40px}
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+const pares = [
+  ['O mês fechou bem, mas não sei por quê.', 'Veja qual serviço puxou o resultado e qual começou a cair.'],
+  ['Comparo os meses de cabeça.', 'Todos os meses lado a lado, sem planilha.'],
+  ['Planejo o ano no chute.', 'Metas com base no histórico e em três cenários.'],
+  ['A reunião com os sócios vira opinião.', 'Todos olhando para o mesmo número.'],
+];
+---
+<section class="sec">
+  <div class="wrap grade">
+    <h2 class="rv">O sistema guarda os números. <em>Ninguém tem tempo de ler.</em></h2>
+    <ul>
+      {pares.map(([dor, ganho]) => <li class="rv"><p class="dor">“{dor}”</p><p class="ganho">{ganho}</p></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  ul{list-style:none;padding:0;margin-top:44px;display:grid;gap:44px}
+  .dor{color:#9A9CC4;font-size:17px}
+  .ganho{font-size:clamp(23px,2.7vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.025em;margin-top:8px}
+  @media(min-width:900px){
+    .grade{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+    h2{position:sticky;top:120px;font-size:clamp(36px,3.8vw,48px)}
+    ul{margin:0;gap:88px;padding:8px 0 40px}
+  }
+</style>

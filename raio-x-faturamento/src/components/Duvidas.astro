@@ -1,0 +1,22 @@
+<section class="sec" id="duvidas">
+  <div class="wrap grade">
+    <h2 class="rv">Perguntas <em>frequentes.</em></h2>
+    <div class="rv">
+      <details><summary>Funciona com o meu sistema de gestão?</summary><p><span class="fill-me">[Sistemas e formatos aceitos]</span></p></details>
+      <details><summary>Preciso entender de planilha ou de IA?</summary><p>Não. Você exporta o relatório do jeito que o guia mostra e recebe o painel pronto para ler.</p></details>
+      <details><summary>Meus dados ficam seguros?</summary><p><span class="fill-me">[Como os dados são tratados, de acordo com a LGPD]</span></p></details>
+      <details><summary>Serve para clínica pequena?</summary><p><span class="fill-me">[Porte mínimo recomendado]</span></p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso, sem precisar explicar o motivo.</p></details>
+    </div>
+  </div>
+</section>
+<style>
+  .grade>div{margin-top:28px}
+  details{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 4px;font-size:17px;font-weight:700;line-height:1.35}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'';flex:none;width:14px;height:14px;background:linear-gradient(var(--sky),var(--sky)) center/100% 2px no-repeat,linear-gradient(var(--sky),var(--sky)) center/2px 100% no-repeat;transition:transform .3s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--mut);padding:0 44px 24px 4px}
+  @media(min-width:900px){.grade{display:grid;grid-template-columns:.7fr 1fr;gap:80px}.grade>div{margin:0}summary{font-size:19px;padding:26px 4px}}
+</style>

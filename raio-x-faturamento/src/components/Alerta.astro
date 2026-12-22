@@ -1,0 +1,52 @@
+---
+import { MESES, TOTAIS, leituraDoMes } from '../data/painel';
+const x = (i: number) => 4 + (i / 11) * 92;
+const y = (v: number) => 100 - ((v - 270) / 160) * 100;
+const pts = TOTAIS.map((t, i) => `${x(i).toFixed(2)},${y(t).toFixed(2)}`);
+---
+<section class="sec alerta">
+  <div class="wrap">
+    <h2 class="rv">O painel avisa antes <em>do caixa apertar.</em></h2>
+    <div class="cena rv" style={`--x:${x(1)}%;--y:${y(TOTAIS[1])}%`}>
+      <div class="graf" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#35A8E0" stop-opacity=".34" /><stop offset="1" stop-color="#35A8E0" stop-opacity="0" /></linearGradient></defs>
+          <polygon points={`${x(0)},100 ${pts.join(' ')} ${x(11)},100`} fill="url(#ar)" />
+          <polyline points={pts.join(' ')} />
+        </svg>
+        <span class="ponto"></span>
+        <span class="v" style={`left:${x(1)}%;top:${y(296)}%`}>R$ 296 mil</span>
+        <span class="v fim" style={`left:${x(11)}%;top:${y(412)}%`}>R$ 412 mil</span>
+        {MESES.map((m, i) => <span class="m" style={`left:${x(i)}%`}>{m}</span>)}
+      </div>
+      <div class="cartao">
+        <p><b>Leitura da IA:</b> {leituraDoMes(1)}</p>
+        <span class="sim">Dados simulados</span>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .alerta{background:linear-gradient(180deg,var(--bg),#15113F 45%,var(--bg))}
+  .cena{position:relative;margin-top:44px}
+  .graf{position:relative;height:240px;margin:0 calc(var(--pad)*-.6)}
+  svg{position:absolute;inset:0;width:100%;height:100%}
+  polyline{fill:none;stroke:var(--sky);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .ponto{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--txt);box-shadow:0 0 0 5px var(--ind)}
+  .ponto::after{content:'';position:absolute;left:7px;top:22px;width:2px;height:calc(240px*(1 - var(--yn,.84)) + 34px);background:var(--txt)}
+  .v{position:absolute;font-size:14px;font-weight:700;white-space:nowrap;transform:translate(18px,-4px)}
+  .v.fim{transform:translate(-88%,-32px)}
+  .m{position:absolute;bottom:-24px;translate:-50%;font-size:11px;font-weight:600;color:var(--mut)}
+  .m:nth-of-type(5){color:var(--txt);background:#110D31;padding:0 5px;border-radius:4px;z-index:1}
+  .cartao{position:relative;margin-top:46px;background:var(--raised);border:1px solid rgba(180,181,211,.28);border-radius:var(--r);padding:22px;max-width:480px}
+  .cartao p{font-size:18px;line-height:1.45;font-weight:600}
+  .cartao b{color:var(--sky)}
+  .cartao .sim{display:block;margin-top:12px}
+  @media(prefers-reduced-motion:no-preference){
+    :global(.js) .graf svg{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s .2s cubic-bezier(.6,0,.3,1)}
+    :global(.js) .cena:global(.in) .graf svg{clip-path:inset(0)}
+    :global(.js) .cena :is(.ponto,.v,.cartao){opacity:0;transition:opacity .5s 1.3s}
+    :global(.js) .cena:global(.in) :is(.ponto,.v,.cartao){opacity:1}
+  }
+  @media(min-width:900px){.graf{height:340px;margin:0}.m{font-size:13px}.v{font-size:18px}.cartao{margin-left:calc(var(--x) - 34px);padding:28px}.cartao p{font-size:21px}.ponto::after{height:88px}}
+</style>

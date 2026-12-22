@@ -1,0 +1,44 @@
+---
+import Botao from './Botao.astro';
+---
+<section class="sec oferta" id="oferta">
+  <div class="wrap">
+    <h2 class="rv">Comece pelo faturamento. <em>Ele organiza todo o resto.</em></h2>
+    <div class="folha rv">
+      <div class="inclui">
+        <h3>O que você recebe</h3>
+        <ul>
+          <li>Painel com as 5 leituras: evolução, comparativo, ranking, ano a ano e projeção</li>
+          <li>Leitura da IA com os pontos de atenção de cada mês</li>
+          <li>Guia de como exportar os dados do seu sistema</li>
+          <li><span>Acesso por <span class="fill-me">[X meses]</span></span></li>
+        </ul>
+      </div>
+      <div class="preco">
+        <p class="nome">Raio-X do Faturamento</p>
+        <p class="valor"><small>R$</small>97</p>
+        <p>à vista, ou em até 12x no cartão</p>
+        <Botao id="checkout" href="https://pay.hubla.com.br/6mwjyLIhqIWJocBUNGmw">Garantir meu Raio-X</Botao>
+        <p class="gar"><b>Garantia de 7 dias:</b> não gostou, devolvemos o valor. Pagamento seguro pela Hubla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .folha{margin-top:40px;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column-reverse}
+  .inclui{padding:30px 24px 32px}
+  ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:16px}
+  li{padding-left:32px;position:relative;line-height:1.5}
+  li::before{content:'';position:absolute;left:3px;top:4px;width:8px;height:13px;border:solid var(--sky);border-width:0 2.500px 2.500px 0;transform:rotate(42deg)}
+  .preco{padding:30px 24px 32px;background:var(--ind)}
+  .nome{font-weight:700}
+  .valor{font-size:clamp(104px,30vw,176px);font-weight:900;letter-spacing:-.07em;line-height:.95;display:flex;align-items:flex-start;margin:6px 0 12px;font-variant-numeric:lining-nums}
+  .valor small{font-size:.2em;letter-spacing:0;font-weight:700;margin:.55em .35em 0 0;line-height:1}
+  .preco :global(.btn){width:100%;margin-top:24px;min-height:60px;font-size:17px}
+  .gar{font-size:14px;color:#D5D6EE;margin-top:18px}.gar b{color:var(--txt)}
+  @media(min-width:900px){
+    .folha{display:grid;grid-template-columns:1.15fr 1fr;margin-top:56px}
+    .inclui{padding:56px}.inclui h3{font-size:26px}ul{gap:22px;margin-top:30px;font-size:18px}
+    .preco{padding:52px 56px}
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// Painel em miniatura usado nas telas do notebook e do celular.
+import { MESES, SERVICOS, TOTAIS, MAIOR, fmt } from '../data/painel';
+interface Props { celular?: boolean }
+const { celular = false } = Astro.props;
+---
+<div class:list={['mp', { cel: celular }]} aria-hidden="true">
+  <div class="cab"><strong>Raio-X do Faturamento</strong><span>Dados simulados</span></div>
+  <div class="kp"><div><span>Dezembro</span><b>R$ 412 mil</b></div><div><span>Total de 2026</span><b>R$ 4,26 mi</b></div><div><span>Projeção 2027</span><b>R$ 4,73 mi</b></div></div>
+  <div class="ev">{TOTAIS.map((t, i) => <div><i style={`height:${(t / MAIOR) * 100}%;--i:${i}`}></i><span>{celular ? MESES[i][0] : MESES[i]}</span></div>)}</div>
+  <div class="sv">{SERVICOS.slice(0, celular ? 4 : 5).map((s) => <div><span>{s.nome}</span><i style={`width:${(s.valores[11] / 118) * 100}%`}></i><b>{fmt((s.valores[11] / 412) * 100, 1)}%</b></div>)}</div>
+</div>
+<style>
+  .mp{width:960px;height:640px;background:#120F33;color:var(--txt);padding:34px 40px;display:grid;grid-template:auto auto 1fr/1.6fr 1fr;gap:26px 44px;font-size:17px;line-height:1.4}
+  .cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.cab strong{font-size:22px}.cab span,.kp span,.ev span{color:var(--mut)}
+  .kp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.kp b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .ev{display:flex;gap:9px;min-height:0}.ev div{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;padding-bottom:28px}
+  .ev i{width:100%;background:#3F55B0;border-radius:4px 4px 0 0;transform-origin:bottom}.ev div:last-child i{background:var(--sky)}
+  .ev span{position:absolute;bottom:0;left:50%;translate:-50%;font-size:14px}
+  .sv{display:grid;align-content:space-between}.sv div{display:grid;grid-template-columns:1fr auto;gap:5px}.sv i{grid-column:1/-1;grid-row:2;height:10px;border-radius:0 4px 4px 0;background:var(--sky)}
+  .cel{width:300px;height:560px;padding:44px 20px 20px;grid-template:auto auto 200px 1fr/1fr;gap:18px;font-size:13px}
+  .cel .cab{display:grid;gap:2px}.cel .cab strong{font-size:16px}.cel .kp{grid-template-columns:1fr 1fr;gap:10px}.cel .kp b{font-size:20px}.cel .kp div:first-child{grid-column:1/-1}.cel .kp div:first-child b{font-size:34px}
+  .cel .ev{gap:5px}.cel .ev span{font-size:11px}.cel .ev div{padding-bottom:22px}
+  @media(prefers-reduced-motion:no-preference){
+    :global(.js .rv) .ev i{transform:scaleY(0);transition:transform .9s var(--ease) calc(.25s + var(--i)*50ms)}
+    :global(.js .rv.in) .ev i{transform:none}
+  }
+</style>

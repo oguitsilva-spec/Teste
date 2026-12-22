@@ -1,0 +1,197 @@
+---
+import { MESES, MESES_LONGOS, SERVICOS, TOTAIS, MAIOR, ANOS, CENARIOS, fmt, variacao, comSinal, leituraDoMes, leituraComparativo, leituraServico } from '../data/painel';
+const abas = ['Evolução mensal', 'Comparativo', 'Ranking', 'Ano a ano', 'Projeção 2027'];
+const y = (v: number) => 100 - ((v - 3) / 2.2) * 100; // escala do gráfico de projeção: R$ 3,0 a 5,2 mi
+const x = [6, 32, 58, 84];
+---
+<section class="sec" id="painel">
+  <div class="wrap">
+    <h2 class="rv">Cinco leituras. <em>Uma decisão por vez.</em></h2>
+    <p class="lead rv">Este é o painel. Toque nos meses, compare períodos e troque de cenário.</p>
+    <div class="painel rv" id="demo">
+      <div class="abas" role="tablist" aria-label="Leituras do painel">
+        {abas.map((a, i) => <button role="tab" id={`t${i}`} aria-controls={`p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a}</button>)}
+      </div>
+      <div class="corpo">
+        <div role="tabpanel" id="p0" aria-labelledby="t0">
+          <div class="nums" aria-live="polite">
+            <div><span id="ev-nome">Dezembro de 2026</span><b id="ev-valor">R$ 412 mil</b></div>
+            <div><span>Sobre o mês anterior</span><b id="ev-var">{comSinal(variacao(TOTAIS[10], TOTAIS[11]), 1)}</b></div>
+            <div><span>Total de 2026</span><b>R$ 4,26 mi</b></div>
+          </div>
+          <div class="barras" role="group" aria-label="Escolha um mês">
+            {TOTAIS.map((t, i) => (
+              <button data-mes={i} aria-pressed={i === 11 ? 'true' : 'false'} aria-label={`${MESES_LONGOS[i]}: R$ ${t} mil`}>
+                <span class="tubo"><i style={`height:${((t / MAIOR) * 100).toFixed(1)}%;--i:${i}`}><em>{t}</em></i></span>
+                <span class="m">{MESES[i]}</span>
+              </button>
+            ))}
+          </div>
+          <p class="ia"><span><b>Leitura da IA:</b> <span id="ev-ia">{leituraDoMes(11)}</span></span></p>
+        </div>
+
+        <div role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+          <div class="escolha">
+            <label><span><i class="a"></i>De</span><select id="cmp-a">{MESES_LONGOS.map((m, i) => <option value={i} selected={i === 10}>{m}</option>)}</select></label>
+            <label><span><i class="b"></i>Para</span><select id="cmp-b">{MESES_LONGOS.map((m, i) => <option value={i} selected={i === 11}>{m}</option>)}</select></label>
+            <div class="total"><span>Variação total</span><b id="cmp-total">{comSinal(variacao(TOTAIS[10], TOTAIS[11]), 1)}</b></div>
+          </div>
+          <div class="cmp" id="cmp">
+            {SERVICOS.map((s) => (
+              <div class="lin">
+                <span>{s.nome}</span>
+                <div class="par"><i class="a" style={`--v:${s.valores[10] / 118}`}></i><i class="b" style={`--v:${s.valores[11] / 118}`}></i></div>
+                <b>{comSinal(variacao(s.valores[10], s.valores[11]))}</b>
+              </div>
+            ))}
+          </div>
+          <p class="ia"><span><b>Leitura da IA:</b> <span id="cmp-ia" aria-live="polite">{leituraComparativo(10, 11)}</span></span></p>
+        </div>
+
+        <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <p class="sub">Participação no faturamento de dezembro. Toque num serviço para ver o ano dele.</p>
+          <div class="rank">
+            <div class="lista" role="group" aria-label="Escolha um serviço">
+              {SERVICOS.map((s, i) => (
+                <button data-serv={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <span>{s.nome}</span><i style={`--v:${s.valores[11] / 118}`}></i><b>{fmt((s.valores[11] / 412) * 100, 1)}%</b>
+                </button>
+              ))}
+            </div>
+            <div class="ficha">
+              <span id="rk-nome">Consultas em 2026, R$ mil</span>
+              <div class="mini" id="rk-mini" aria-hidden="true">
+                {SERVICOS[0].valores.map((v, i) => <div><em>{v}</em><i style={`--v:${v / 118}`}></i><span>{MESES[i][0]}</span></div>)}
+              </div>
+            </div>
+          </div>
+          <p class="ia"><span><b>Leitura da IA:</b> <span id="rk-ia" aria-live="polite">{leituraServico(0)}</span></span></p>
+        </div>
+
+        <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div class="anos">
+            {ANOS.map((a, i) => (
+              <div>
+                <span class="tubo"><i style={`height:${(a.valor / 4.26) * 100}%;--i:${i * 2}`}><em>R$ {fmt(a.valor, 2)} mi</em></i></span>
+                <span class="m">{a.ano}</span>
+              </div>
+            ))}
+          </div>
+          <div class="nums">
+            <div><span>De 2024 para 2025</span><b>+14,5%</b></div><div><span>De 2025 para 2026</span><b>+12,4%</b></div><div><span>Em dois anos</span><b>+28,7%</b></div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div class="cen" role="group" aria-label="Escolha um cenário">
+            {CENARIOS.map((c, i) => <button data-cen={i} aria-pressed={i === 1 ? 'true' : 'false'}>{c.nome}</button>)}
+          </div>
+          <div class="nums" aria-live="polite">
+            <div><span>Projeção para 2027</span><b id="pj-valor">R$ 4,73 mi</b></div>
+            <div><span>Sobre 2026</span><b id="pj-alta">+11%</b></div>
+            <div><span>Meta mensal média</span><b id="pj-mes">R$ 394 mil</b></div>
+          </div>
+          <div class="proj" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline class="hist" points={ANOS.map((a, i) => `${x[i]},${y(a.valor)}`).join(' ')} />
+              {CENARIOS.map((c, i) => <line class:list={['fut', { on: i === 1 }]} data-fut={i} x1={x[2]} y1={y(4.26)} x2={x[3]} y2={y(c.valor)} />)}
+            </svg>
+            {ANOS.map((a, i) => <span class="pt" style={`left:${x[i]}%;top:${y(a.valor)}%`}><b>{fmt(a.valor, 2)}</b></span>)}
+            {CENARIOS.map((c, i) => <span class:list={['pt', 'f', { on: i === 1 }]} data-fut={i} style={`left:${x[3]}%;top:${y(c.valor)}%`}><b>{fmt(c.valor, 2)}</b></span>)}
+            {[2024, 2025, 2026, 2027].map((a, i) => <span class="an" style={`left:${x[i]}%`}>{a}</span>)}
+          </div>
+          <p class="ia"><span><b>Leitura da IA:</b> no cenário <span id="pj-nome">provável</span>, a meta mensal média de 2027 é <span id="pj-mes2">R$ 394 mil</span>. Use esse número para planejar contratações.</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="sim nota">Todos os números desta página são simulados, para ilustrar o painel.</p>
+  </div>
+</section>
+<script src="../scripts/demo.ts"></script>
+<style>
+  .painel{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .abas{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding:0 8px}
+  .abas::-webkit-scrollbar{display:none}
+  .abas button{flex:none;padding:18px 14px;font-size:14px;font-weight:600;color:var(--mut);box-shadow:inset 0 0 0 var(--sky);transition:color .2s,box-shadow .2s}
+  .abas button[aria-selected=true]{color:var(--txt);box-shadow:inset 0 -3px 0 var(--sky)}
+  .abas button:focus-visible{outline-offset:-4px}
+  .corpo{padding:22px 18px 24px}
+  [role=tabpanel]{display:flex;flex-direction:column;gap:24px}
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+  .nums div:first-child{grid-column:1/-1}
+  .nums span,.total span{display:block;font-size:13px;color:var(--mut)}
+  .nums b{font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .nums div:first-child b{font-size:38px;font-weight:800;line-height:1.15;letter-spacing:-.035em;font-variant-numeric:normal}
+  .barras{display:flex;height:236px}
+  .barras button{flex:1;min-width:0;padding:0 2px}
+  .barras button,.anos>div{display:flex;flex-direction:column;align-items:stretch;gap:8px;height:100%}
+  .tubo{flex:1;display:flex;align-items:flex-end;padding-top:24px;min-height:0}
+  .tubo i{display:block;width:100%;position:relative;background:#2E3A8C;border-radius:5px 5px 0 0;transform-origin:bottom;transition:background .25s}
+  .tubo em{position:absolute;inset:-22px -8px auto;text-align:center;font-size:11px;font-weight:700;color:var(--mut);line-height:20px}
+  .m{font-size:11px;font-weight:600;color:var(--mut);text-align:center}
+  .barras [aria-pressed=true] i{background:var(--sky)}.barras [aria-pressed=true] :is(em,.m){color:var(--txt)}
+  @media(hover:hover){.barras button:hover i{background:#4A66C4}.barras [aria-pressed=true]:hover i{background:var(--sky)}}
+  .escolha{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .escolha label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+  .escolha select{appearance:none;height:48px;border-radius:12px;border:1px solid rgba(180,181,211,.35);background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23B4B5D3' stroke-width='2'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 34px 0 14px;font-size:16px;font-weight:600;color:var(--txt);width:100%}
+  .escolha label span{display:flex;align-items:center;gap:7px}.escolha label i{width:11px;height:11px;border-radius:3px}.escolha .a{background:#4A55B8}.escolha .b{background:var(--sky)}
+  .total{grid-column:1/-1}.total b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .cmp{display:grid;gap:15px}
+  .lin{display:grid;grid-template-columns:86px 1fr 52px;gap:12px;align-items:center;font-size:14px}
+  .lin b{text-align:right;font-variant-numeric:tabular-nums}
+  .lin b:global(.cai){color:#FFB4A8}
+  .par{display:grid;gap:3px}
+  .par i,.lista i,.mini i{display:block;transform-origin:left;transition:transform .6s var(--ease)}
+  .par i{height:10px;border-radius:0 4px 4px 0;transform:scaleX(var(--v))}
+  .par .a{background:#4A55B8}.par .b{background:var(--sky)}
+  .sub{color:var(--mut);font-size:15px}
+  .rank{display:grid;gap:26px}
+  .lista{display:grid;gap:2px}
+  .lista button{display:grid;grid-template-columns:86px 1fr 52px;gap:12px;align-items:center;min-height:46px;padding:0 10px;margin:0 -10px;border-radius:12px;font-size:14px;transition:background .2s}
+  .lista i{height:12px;border-radius:0 4px 4px 0;background:#4A55B8;transform:scaleX(var(--v))}
+  .lista b{text-align:right;font-variant-numeric:tabular-nums}
+  .lista [aria-pressed=true]{background:var(--raised)}.lista [aria-pressed=true] i{background:var(--sky)}
+  .ficha>span{font-size:13px;color:var(--mut)}
+  .mini{display:flex;gap:4px;height:150px;margin-top:10px}
+  .mini div{flex:1;display:grid;grid-template-rows:18px 1fr 18px;text-align:center;font-size:11px;color:var(--mut)}
+  .mini em{color:inherit;font-weight:600}
+  .mini i{transform-origin:bottom;background:var(--sky);transform:scaleY(var(--v));border-radius:3px 3px 0 0}
+  .anos{display:flex;gap:20px;height:260px;max-width:520px;width:100%;margin:0 auto}.anos>div{flex:1}
+  .anos .m{font-size:14px}.anos .tubo em{font-size:14px;color:var(--txt)}.anos div:last-child i{background:var(--sky)}
+  .cen{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border-radius:99px;padding:4px}
+  .cen button{min-height:44px;border-radius:99px;font-size:13px;font-weight:700;text-align:center;color:var(--mut);transition:background .25s,color .25s}
+  .cen [aria-pressed=true]{background:var(--sky);color:var(--bg)}
+  .proj{position:relative;height:230px;margin-bottom:26px}
+  .proj svg{position:absolute;inset:0;width:100%;height:100%}
+  .proj polyline,.proj line{fill:none;stroke:var(--txt);stroke-width:2.5;vector-effect:non-scaling-stroke}
+  .proj .fut{stroke:#6A6FC0;stroke-width:1.500;stroke-dasharray:4 5;transition:stroke .3s}
+  .proj .fut:global(.on){stroke:var(--sky);stroke-width:3.5}
+  .pt{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--txt)}
+  .pt b{position:absolute;bottom:13px;left:50%;translate:-50%;font-size:13px}
+  .pt.f{background:#6A6FC0;transition:background .3s}.pt.f b{bottom:auto;top:50%;left:18px;translate:0 -50%;line-height:1;opacity:0;transition:opacity .3s}
+  .pt.f:global(.on){background:var(--sky);z-index:1}.pt.f:global(.on) b{opacity:1}
+  .an{position:absolute;bottom:-26px;translate:-50%;font-size:13px;color:var(--mut)}
+  .nota{margin-top:14px}
+  @media(prefers-reduced-motion:no-preference){
+    :global(.js) .tubo i{transform:scaleY(0)}
+    .tubo i{transition:background .25s,transform .9s var(--ease) calc(var(--i)*45ms)}
+    :global(.js) .painel:global(.in) [role=tabpanel]:not(:global(.zera)) .tubo i{transform:none}
+    :global(.js) .zera .par i,:global(.js) .zera .lista i{transform:scaleX(0)}
+    :global(.js) .zera .mini i{transform:scaleY(0)}
+  }
+  @media(min-width:900px){
+    .painel{margin-top:52px;display:grid;grid-template-columns:230px 1fr}
+    .abas{flex-direction:column;border:0;border-right:1px solid var(--line);padding:22px 0}
+    .abas button{padding:16px 26px;font-size:15px}
+    .abas button[aria-selected=true]{box-shadow:inset 3px 0 0 var(--sky);background:var(--raised)}
+    .corpo{padding:34px 40px 38px;min-height:560px;display:grid}
+    [role=tabpanel]{gap:30px;justify-content:space-between}
+    .nums{grid-template-columns:1.5fr 1fr 1fr;align-items:end}.nums div:first-child{grid-column:auto}
+    .nums b{font-size:24px}.nums div:first-child b{font-size:50px}
+    .barras{height:290px}.barras button{padding:0 5px}.tubo em{font-size:14px}.m{font-size:13px}
+    .escolha{grid-template-columns:200px 200px 1fr;align-items:end}.total{grid-column:auto;text-align:right}
+    .lin{grid-template-columns:110px 1fr 64px;font-size:15px}.par i{height:13px}
+    .rank{grid-template-columns:1.1fr 1fr;gap:48px}.mini{height:240px;gap:6px}
+    .anos{height:330px;max-width:none;gap:32px}.cen{width:420px}.proj{height:210px}
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Topo from '../components/Topo.astro';
+import Hero from '../components/Hero.astro';
+import Planilha from '../components/Planilha.astro';
+import Demo from '../components/Demo.astro';
+import Alerta from '../components/Alerta.astro';
+import PorQue from '../components/PorQue.astro';
+import Como from '../components/Como.astro';
+import Thialla from '../components/Thialla.astro';
+import Oferta from '../components/Oferta.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Final from '../components/Final.astro';
+
+const titulo = 'Raio-X do Faturamento · Para hospitais e clínicas veterinárias';
+const descricao = 'Raio-X do Faturamento: painel com IA para donos e gestores de hospitais e clínicas veterinárias: evolução mensal, comparativos, ranking de serviços, ano a ano e projeção do próximo ano.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descricao}>
+  <meta name="theme-color" content="#0B0920">
+  <link rel="canonical" href={Astro.site}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Raio-X do Faturamento · Para hospitais veterinários">
+  <meta property="og:description" content="O faturamento do seu hospital, claro como um laudo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={Astro.site}>
+  <meta property="og:image" content={new URL('/img/og.jpg', Astro.site)}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <Topo />
+  <main id="topo">
+    <Hero />
+    <Planilha />
+    <Demo />
+    <Alerta />
+    <PorQue />
+    <Como />
+    <Thialla />
+    <Oferta />
+    <Duvidas />
+    <Final />
+  </main>
+  <script src="../scripts/pagina.ts"></script>
+</body>
+</html>

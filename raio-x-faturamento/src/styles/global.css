@@ -1,0 +1,44 @@
+@font-face{font-family:Montserrat;src:url(/fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:113%;ascent-override:86%;descent-override:22%;line-gap-override:0%}
+:root{
+  --bg:#0B0920;--surface:#141136;--raised:#1C1850;--ind:#312782;--sky:#35A8E0;
+  --txt:#F2F3FB;--mut:#B4B5D3;--line:rgba(180,181,211,.16);
+  --r:18px;--ease:cubic-bezier(.16,1,.3,1);--pad:24px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:500 16px/1.6 Montserrat,'Montserrat Fallback',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.sec{padding:88px 0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.1;font-weight:800}
+h2{font-size:clamp(30px,4.6vw,54px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:700}
+em{font-style:normal;color:var(--sky)}
+p{text-wrap:pretty}
+.lead{color:var(--mut);font-size:clamp(16px,1.4vw,18px);max-width:56ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:99px;background:var(--sky);color:var(--bg);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:active{transform:scale(.98)}
+@media(hover:hover){.btn:hover{background:#5BBCEB}.btn:hover svg{transform:translateX(4px)}}
+.sim{font-size:12px;font-weight:600;color:var(--mut)}
+.fill-me{background:rgba(255,206,71,.16);color:#FFD76A;border-radius:4px;padding:1px 5px;font-weight:600}
+.ia{display:flex;gap:14px;font-size:15px;line-height:1.5;color:var(--mut);border-left:2px solid var(--sky);padding:2px 0 2px 16px}
+.ia b{color:var(--txt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:900px){.sec{padding:128px 0}:root{--pad:40px}}
+
+/* Entrada ao rolar: só age quando há JS e o visitante aceita movimento. */
+@media(prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

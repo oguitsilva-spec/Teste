@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/thialla.webp';
+---
+<section class="quem" id="thialla">
+  <div class="wrap grade">
+    <div class="retrato rv"><Image src={foto} alt="Retrato de Thialla Odorício Garcia" widths={[540, 823]} sizes="(min-width:900px) 760px, 480px" loading="lazy" quality={78} /></div>
+    <div class="txt rv">
+      <blockquote>“Equipe boa não nasce pronta. Ela é construída com <em>processo, clareza e os números certos</em> na mesa.”</blockquote>
+      <p><span class="fill-me">[confirmar frase com ela]</span></p>
+      <h2>Thialla Odorício Garcia</h2>
+      <p class="cargo">Médica Veterinária, Zog Hospital Veterinário</p>
+      <p class="bio">Liderança de equipe no mercado pet, com processos e IA no dia a dia do hospital. <span class="fill-me">[trajetória e resultados reais]</span></p>
+    </div>
+  </div>
+</section>
+<style>
+  .quem{padding:56px 0 88px}
+  .retrato{height:400px;border-radius:var(--r);overflow:hidden;background:radial-gradient(80% 90% at 45% 40%,#4336A8,var(--ind) 45%,#19144A);position:relative}
+  .retrato :global(img){position:absolute;width:128%;max-width:none;left:-13%;top:14px}
+  blockquote{font-size:clamp(25px,3vw,40px);font-weight:700;line-height:1.2;letter-spacing:-.03em;margin:32px 0 12px;text-wrap:balance}
+  h2{font-size:21px;letter-spacing:-.015em;margin-top:28px}
+  .cargo{font-weight:600}
+  .bio{color:var(--mut);margin-top:10px;max-width:52ch}
+  @media(min-width:900px){
+    .quem{padding:100px 0 128px}
+    .grade{display:grid;grid-template-columns:.85fr 1fr;gap:72px;align-items:center}
+    .retrato{height:600px}blockquote{margin-top:0}
+  }
+</style>

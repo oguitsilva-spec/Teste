@@ -1,0 +1,74 @@
+---
+import { MESES, SERVICOS, TOTAIS, MAIOR } from '../data/painel';
+const tons = ['#A9E1FA', '#6CC4EE', '#35A8E0', '#3F78CC', '#4A55B8', '#3B319A'];
+---
+<section class="cena" id="cena" style="--p:.5">
+  <div class="palco">
+    <div class="wrap">
+      <h2>Da planilha <em>ao painel.</em></h2>
+      <div class="falas">
+        <p class="a">72 números soltos. Qual serviço sustenta o seu hospital?</p>
+        <p class="b">Os mesmos 72 números. Dezembro foi o melhor mês, com consultas na frente.</p>
+      </div>
+      <div class="mesa">
+        <table class="planilha">
+          <caption class="sr">Exemplo simulado: faturamento por serviço em cada mês de 2026, em R$ mil</caption>
+          <thead><tr><th scope="col"><span class="sr">Serviço</span></th>{MESES.map((m) => <th scope="col">{m}</th>)}</tr></thead>
+          <tbody>
+            {SERVICOS.map((s) => <tr><th scope="row">{s.nome}</th>{s.valores.map((v) => <td>{v}</td>)}</tr>)}
+          </tbody>
+        </table>
+        <div class="grafico" aria-hidden="true">
+          <div class="cols">
+            {TOTAIS.map((t, m) => (
+              <div>
+                <b>{t}</b>
+                <div class="pilha" style={`height:${((t / MAIOR) * 100).toFixed(1)}%`}>
+                  {[...SERVICOS].map((s, i) => <i style={`flex:${s.valores[m]};background:${tons[i]}`} />)}
+                </div>
+                <span>{MESES[m]}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="linha" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="legenda" aria-hidden="true">{SERVICOS.map((s, i) => <span><i style={`background:${tons[i]}`} />{s.nome}</span>)}</div>
+      <p class="sim">Dados simulados, em R$ mil</p>
+    </div>
+  </div>
+</section>
+<style>
+  .cena{padding:88px 0;overflow-x:clip}
+  .falas{display:grid;margin-top:16px;color:var(--mut);font-size:clamp(16px,1.5vw,19px);max-width:44ch}
+  .falas p{grid-area:1/1;transition:opacity .35s}
+  .falas .b{opacity:0}
+  .virou .falas .a{opacity:0}.virou .falas .b{opacity:1}
+  .mesa{position:relative;height:min(46svh,400px);min-height:270px;margin-top:28px}
+  .planilha,.grafico{position:absolute;inset:0;width:100%;height:100%}
+  .planilha{border-collapse:collapse;table-layout:fixed;font-size:clamp(10px,2.7vw,15px);font-variant-numeric:tabular-nums;color:#8F91B5;clip-path:inset(0 0 0 calc(var(--p)*100%))}
+  .planilha th,.planilha td{border:1px solid var(--line);font-weight:500;text-align:center;padding:0}
+  .planilha thead th{height:30px;background:var(--surface);color:var(--mut)}
+  .planilha th:first-child{display:none}
+  .grafico{background:var(--bg);clip-path:inset(-24px calc((1 - var(--p))*100%) 0 0)}
+  .cols{display:flex;height:100%}
+  .cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:26px;position:relative;min-width:0}
+  .pilha{width:74%;display:flex;flex-direction:column;gap:2px;border-radius:5px 5px 0 0;overflow:hidden;flex:0 1 auto}
+  .cols b{font-size:clamp(9.500px,2.600vw,14px);line-height:22px;font-weight:700;flex:none}
+  .cols span{position:absolute;bottom:0;font-size:clamp(10px,2.7vw,13px);color:var(--mut);line-height:20px}
+  .linha{position:absolute;inset:-14px 0;transform:translateX(calc(var(--p)*100%));pointer-events:none;opacity:var(--o,1)}
+  .linha i{position:absolute;left:-1px;top:0;bottom:0;width:2px;background:#A9E1FA;border-radius:2px}
+  .linha i::before{content:'';position:absolute;right:2px;top:0;bottom:0;width:90px;background:linear-gradient(270deg,rgba(53,168,224,.3),transparent)}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;font-weight:600;color:var(--mut)}
+  .legenda span{display:flex;align-items:center;gap:7px}.legenda i{width:11px;height:11px;border-radius:3px}
+  .sim{margin-top:10px}
+  @media(prefers-reduced-motion:no-preference){
+    :global(.js) .cena{height:260svh;padding:0}
+    :global(.js) .palco{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden}
+  }
+  @media(max-width:899px) and (max-height:700px){h2{font-size:26px}.falas{margin-top:8px;font-size:15px}.mesa{margin-top:20px;height:38svh;min-height:190px}.legenda{margin-top:14px;font-size:12px;gap:3px 14px}.sim{margin-top:6px}}
+  @media(min-width:900px){
+    .planilha th:first-child{display:table-cell;width:120px;text-align:left;padding-left:12px}
+    .cols{padding-left:120px}
+  }
+</style>

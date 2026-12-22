@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/thialla.webp';
+import Botao from './Botao.astro';
+import { MESES, TOTAIS, MAIOR } from '../data/painel';
+---
+<section class="hero">
+  <div class="wrap grade">
+    <div class="txt">
+      <p class="selo">Para donos de hospitais e clínicas veterinárias</p>
+      <h1>O faturamento do seu hospital, <em>claro como um laudo.</em></h1>
+      <p class="lead">Um painel com IA que mostra evolução mensal, comparativos, ranking de serviços e projeção do próximo ano numa tela só.</p>
+      <div class="acoes">
+        <Botao />
+        <a class="ver" href="#painel">Ver por dentro</a>
+      </div>
+    </div>
+    <div class="filme">
+      <div class="barras" aria-hidden="true">
+        {TOTAIS.map((t, i) => <div style={`--h:${((t / MAIOR) * 100).toFixed(1)}%`}><i></i><span>{MESES[i]}</span></div>)}
+      </div>
+      <div class="feixe" aria-hidden="true"></div>
+      <Image class="foto" src={foto} alt="Thialla Odorício Garcia, criadora do Raio-X do Faturamento" widths={[360, 540, 823]} sizes="(min-width:900px) 440px, 270px" loading="eager" fetchpriority="high" quality={78} />
+      <div class="laudo">
+        <span>Faturamento de dezembro</span>
+        <b>R$ 412 mil</b>
+        <span><strong>+8,4%</strong> sobre novembro</span>
+        <small>Dados simulados</small>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .hero{padding:26px 0 0}
+  .selo{display:inline-block;background:var(--sky);color:var(--bg);border-radius:99px;padding:6px 13px;font-size:clamp(10.5px,2.95vw,13px);font-weight:700;line-height:1.35}
+  h1{font-size:clamp(31px,8.6vw,40px);margin-top:18px;line-height:1.08;letter-spacing:-.035em}
+  .lead{margin-top:14px;font-size:16px;line-height:1.5}
+  .acoes{display:flex;align-items:center;gap:28px;margin-top:22px}
+  .ver{display:none;font-weight:600;text-underline-offset:6px;text-decoration-color:var(--sky);text-decoration-thickness:2px;padding:12px 0;white-space:nowrap}
+  @media(max-width:359px){.acoes :global(.btn){padding:0 18px;gap:8px;font-size:15px}}
+  .filme{position:relative;height:350px;margin:30px calc(var(--pad)*-1) 0;overflow:hidden;background:radial-gradient(90% 85% at 62% 35%,#4336A8 0,var(--ind) 38%,#19144A 72%,var(--bg) 100%)}
+  .barras{position:absolute;inset:34px 12px 10px;display:flex;gap:5px;align-items:stretch}
+  .barras div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0}
+  .barras i{height:calc((100% - 22px)*var(--p,1));flex:0 1 var(--h);background:linear-gradient(180deg,rgba(124,205,243,.62),rgba(53,168,224,.12));border-radius:4px 4px 0 0}
+  .barras div:last-child i{background:linear-gradient(180deg,#7CCDF3,var(--sky))}
+  .barras span{font-size:11px;font-weight:600;text-align:center;color:var(--mut);line-height:16px}
+  .foto{position:absolute;right:0;bottom:0;height:98%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 91%,transparent);mask-image:linear-gradient(#000 91%,transparent)}
+  .laudo{position:absolute;left:16px;bottom:44px;display:grid;gap:2px;padding:14px 16px;border-radius:var(--r);background:rgba(11,9,32,.93);border:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.4}
+  .laudo b{font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--txt);line-height:1.2}
+  .laudo strong{color:var(--sky)}
+  .laudo small{font-size:11px;margin-top:4px}
+  .feixe{position:absolute;inset:0;border-right:2px solid #A9E1FA;background:linear-gradient(90deg,transparent 78%,rgba(53,168,224,.28));transform:translateX(-101%)}
+  /* A varredura revela as barras uma única vez, na abertura. */
+  @media(prefers-reduced-motion:no-preference){
+    .barras{animation:revela 1.9s .25s cubic-bezier(.6,0,.3,1) both}
+    .feixe{animation:varre 1.9s .25s cubic-bezier(.6,0,.3,1) both}
+    @keyframes revela{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes varre{from{transform:translateX(-101%)}88%{opacity:1}to{transform:translateX(1%);opacity:0}}
+  }
+  @media(min-width:600px) and (max-width:899px){.filme{height:460px}.lead{max-width:48ch}h1{font-size:52px}}
+  @media(min-width:900px){
+    .hero{padding:36px 0 0}
+    .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:48px;align-items:center}
+    h1{font-size:clamp(42px,4.5vw,62px);margin-top:26px;line-height:1.05}
+    .lead{font-size:18px;margin-top:22px}
+    .acoes{margin-top:34px}.ver{display:block}
+    .filme{height:min(640px,calc(100dvh - 140px));min-height:480px;margin:0;border-radius:var(--r)}
+    .barras{inset:56px 24px 16px;gap:9px}
+    .laudo{left:24px;bottom:56px;padding:18px 22px;font-size:13px}.laudo b{font-size:34px}
+  }
+</style>
