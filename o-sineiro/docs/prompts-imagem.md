@@ -1,0 +1,187 @@
+# O Sineiro: prompts de imagem
+
+Dec 22, 2026 · @Guilherme
+
+Todas as imagens saem do ChatGPT, em duas etapas: primeiro o visual de Bento, Brasa e dos cenários, depois as peças que entram no jogo.
+
+## Ordem de uso
+
+1. **Abra uma conversa nova** e cole o estilo base.
+2. **Gere Bento e Brasa** (prompts 1 e 2) até gostar dos dois. Todo o resto copia o visual deles.
+3. **Gere as outras referências** (prompts 3 a 7).
+4. **Gere as peças do jogo** (prompts 8 a 13), sempre com a imagem aprovada anexada.
+5. **Baixe os arquivos originais em PNG.** Print da tela perde qualidade.
+
+Se a conversa ficar longa e o estilo começar a mudar, abra outra, cole o estilo base e anexe as imagens aprovadas de Bento e Brasa.
+
+## Estilo base
+
+Este bloco define o visual do jogo. Os prompts do ChatGPT mandam seguir este estilo, então cole-o uma vez no começo da conversa. Os prompts estão em inglês porque os modelos de imagem costumam obedecer melhor.
+
+```
+I am making an original mobile action RPG called "O Sineiro" (The Bell Ringer). Keep this art style in every image of this conversation:
+
+STYLE: 16-bit era pixel art, crisp square pixels on one consistent grid, no blur, no gradients, no anti-aliasing, no photorealism. Dark selective outlines, 3 to 4 tones per material, strong readable silhouettes at small size.
+MOOD: melancholic, quiet, lonely, a small human against something ancient and enormous.
+LIGHT: dusk, one warm light source from the upper left.
+PALETTE: night violet #17151C, stone gray #5D5863, dusty mauve #7C6A86, muted blue #4D82B8, bell gold #F2C14E, ember orange #FF6B2C, water blue #3F8FD0. Gold is reserved for bells and important objects. Orange is reserved for fire.
+RULES: original characters only, no text, no logos, no watermark, no interface.
+
+Reply only "ready" and wait for my first image request.
+```
+
+## Referências visuais
+
+Use todos na mesma conversa, nesta ordem. A partir do segundo, anexe a imagem aprovada de Bento quando ele aparecer.
+
+### 1. Bento, folha de personagem
+
+```
+Create a character reference sheet of Bento, the hero.
+
+Bento is a bell ringer in his early twenties from a mountain village: slim, tired but determined eyes, messy dark brown hair, light brown skin. He wears a muted blue wool coat with a high collar, dark blue trousers, worn leather boots and a rope belt. He carries a long wooden hammer whose head is a small golden bell.
+
+Show the same character four times in one row, full body, same height, standing relaxed: front view, three-quarter view, side view, back view. Proportions: about 3 heads tall, large readable head. Plain flat light gray background, even spacing, nothing else in the image. Landscape format.
+```
+
+### 2. Brasa, folha do gigante
+
+```
+Create a creature reference sheet of Brasa, the first giant.
+
+Brasa is an ancient guardian born from the first campfire in the world: a towering hunched humanoid made of cracked volcanic rock, huge heavy forearms, short thick legs, small head sunk between the shoulders, two golden eyes. Fire burns inside the cracks and along the back and shoulders. It looks sad and old, not evil. In the center of the chest there is a small round golden core shaped like a bell.
+
+Show two full-body versions side by side, same pose, three-quarter view. LEFT: burning, orange fire in the cracks, core hidden behind flames. RIGHT: extinguished, cold gray wet rock, steam rising, golden core clearly visible. Plain flat light gray background. Landscape format.
+```
+
+### 3. Bento e Brasa, escala
+
+```
+Using the attached Bento and Brasa, create a scale image: Bento seen from behind, very small in the lower part of the image, holding his bell hammer, facing Brasa, who is about eight times taller and fills most of the frame. Dusk, embers in the air, circular stone arena. Keep both designs exactly as attached. Portrait format.
+```
+
+### 4. Velho Anselmo e a fogueira
+
+```
+Create a character image of Old Anselmo, the village storyteller: about 75 years old, short white beard, light brown skin, worn mauve cloak, sitting on a log beside a small campfire, one hand raised as if telling a story. Same proportions and pixel size as Bento. Show two versions side by side. LEFT: fire lit, warm light, lively expression. RIGHT: fire out, cold light, empty gaze, hand resting on his lap. Plain flat light gray background. Landscape format.
+```
+
+### 5. A vila, vista de cima
+
+```
+Create an in-game exploration scene of a small mountain village at dusk, seen from a high top-down three-quarter camera, like a classic 16-bit role-playing game map. Straight horizontal and vertical layout, no perspective lines, no horizon.
+
+Three stone houses with slate roofs, a central square with a campfire, a few pine trees, low stone walls around the village, a path leaving north through a closed stone gate. Three bell-shaped standing stones of clearly different sizes: small, medium and large. Empty and quiet, no people. Landscape format.
+```
+
+### 6. A arena, visão isométrica
+
+```
+Create an in-game battle arena, isometric camera at a fixed 45 degree angle, no horizon. A wide circular floor of cracked dark volcanic stone surrounded by a ring of broken pillars, low in the front and tall in the back. Three round pools of clear blue water set into the floor, well separated. Faint glowing ember lines in the cracks. The center is empty and flat so characters can fight there. No characters. Landscape format.
+```
+
+### 7. Capa para teste de anúncio
+
+```
+Create a vertical key art illustration for the game, using the attached Bento and Brasa. Bento stands small on a cliff in the lower third, bell hammer raised. Behind him, Brasa rises out of the smoke, filling the upper two thirds, golden eyes looking down with sadness. A faint red ribbon floats in the wind near Bento. Leave calm dark space in the top 20 percent for a title. More detailed pixel art than the in-game images, same palette. Portrait format, no text.
+```
+
+## Peças do jogo no ChatGPT
+
+O fundo verde ou magenta serve para recortar a imagem depois, então não aceite fundo com textura, sombra ou degradê.
+
+### 8. Bento em cinco direções
+
+Anexe a folha aprovada de Bento. As três direções que faltam são espelhadas depois.
+
+```
+Using the attached Bento as the exact design, create a game sprite sheet with 5 full-body standing poses in one single row, evenly spaced, same size, feet on the same line. High three-quarter game camera looking slightly down. Directions in order:
+1. facing the viewer
+2. facing diagonally toward the viewer and to the right
+3. facing right
+4. facing diagonally away and to the right
+5. facing away, back visible
+Same face, coat, hair and bell hammer in every pose. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no lines between poses, no text. Landscape format.
+```
+
+### 9. Bento andando
+
+Gere uma direção por vez. Troque o trecho entre colchetes por `facing right`, `facing the viewer` e `facing away, back visible`.
+
+```
+Using the attached Bento as the exact design, create a 4-frame walk cycle, [facing right], in one single row, evenly spaced. Frames in order: right foot forward, legs passing, left foot forward, legs passing. Only the legs, arms and coat hem move. Same height, same head position, feet on the same line, same face, coat and bell hammer in every frame. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 10. Bento atacando e esquivando
+
+```
+Using the attached Bento as the exact design, create 5 action poses facing right, in one single row, wide even spacing so the hammer never touches the next pose. Poses in order:
+1. hammer pulled back, ready to strike
+2. hammer swinging forward at chest height
+3. hammer hitting the ground in front of him
+4. dodge roll, body curled low
+5. hurt, leaning back
+Same character size and same foot line in every pose. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing, no motion blur, no effects. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 11. Brasa em batalha
+
+Anexe a folha aprovada de Brasa.
+
+```
+Using the attached Brasa as the exact design, create 4 full-body battle poses in one single row, evenly spaced, same size, feet on the same line, isometric three-quarter view facing lower left. Poses in order:
+1. burning, standing, breathing
+2. burning, both arms raised above the head, about to smash the ground
+3. burning, leaning forward, charging
+4. extinguished, on one knee, cold gray wet rock, no fire, golden bell-shaped core glowing in the chest
+Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no smoke outside the body, no text. Landscape format.
+```
+
+### 12. Chão da arena
+
+As poças e os pilares ficam separados, porque precisam aparecer, sumir e cobrir Bento durante a luta.
+
+```
+Create only the floor of a circular battle arena, isometric camera at a fixed 45 degree angle, so the circle appears as an ellipse exactly twice as wide as it is tall. Cracked dark volcanic stone in violet-gray, faint ember lines in the cracks, a thin carved ring in the middle. Completely flat: no walls, no pillars, no water, no characters, no objects. Pixel art, large clean square pixels, no anti-aliasing. The area outside the ellipse is solid flat pure green #00FF00. Landscape format.
+```
+
+### 13. Objetos separados
+
+Uma imagem para a arena e outra para a vila.
+
+```
+Create 5 separate game objects in one row, evenly spaced, not touching, isometric three-quarter view, light from the upper left:
+1. round shallow pool of clear blue water with a stone rim, as an ellipse twice as wide as tall
+2. the same pool, dry and empty
+3. tall cracked ancient stone pillar with worn bell carvings
+4. broken low stump of the same pillar
+5. small ball of fire
+Match the violet-gray stone of the attached arena. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+```
+Create 8 separate game objects in 2 rows of 4, evenly spaced, not touching, high top-down three-quarter view, front side visible, light from the upper left:
+1. small stone house with slate roof
+2. dark pine tree
+3. closed stone gate with a bell carving
+4. low stone wall segment
+5. campfire with three logs, lit
+6. the same campfire, burned out, gray ash
+7. bell-shaped standing stone, dull gray
+8. the same standing stone, glowing gold
+Match the attached village scene. Pixel art, large clean square pixels, maximum 16 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
+```
+
+## Aprovar e corrigir
+
+Aprove uma imagem quando Bento ou Brasa forem reconhecíveis com ela reduzida ao tamanho em que aparece no celular.
+
+| Problema | O que pedir |
+| --- | --- |
+| O rosto ou a roupa mudou | Use the attached approved image as the exact design. Change only the pose. |
+| Pixels borrados | Hard-edged square pixels on one consistent grid, no anti-aliasing, no gradients. |
+| Brasa parece um demônio | Make it look ancient, tired and sad. No horns, no fangs, no angry expression. |
+| Cenário com horizonte | Fixed isometric camera looking down, no horizon, no sky, no vanishing point. |
+| Detalhe demais | Fewer details, larger shapes, maximum 16 colors, readable at 64 pixels tall. |
+
+O pixel art do ChatGPT costuma sair fora da grade e com tamanhos desiguais. Por isso, toda peça passa por um tratamento antes de entrar no jogo: recorte do fundo, ajuste à grade de pixels, redução de cores e alinhamento dos pés.

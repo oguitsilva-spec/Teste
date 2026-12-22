@@ -1,0 +1,81 @@
+# O Sineiro: conceito do jogo
+
+Dec 22, 2026 · @Guilherme
+
+RPG de ação para Android e iOS, gratuito com anúncios. Um sineiro silencia cinco gigantes para trazer a irmã de volta, e descobre que eles eram a memória do mundo. O título é provisório.
+
+## História
+
+Bento toca o sino de uma vila no alto da serra. Um dia a irmã, Clara, some, e só ele se lembra de que ela existiu.
+
+Uma voz dentro do sino oferece um acordo: silenciar os cinco gigantes, um em cada era, e Clara volta. Bento aceita sem perguntar o que eles são.
+
+A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O jogador percebe antes de Bento que os gigantes guardavam a memória do mundo. O último guarda a lembrança de Clara.
+
+**Finais**
+
+- **Silenciar o último gigante:** Clara volta, mas não sabe quem é Bento, e a vila está vazia.
+- **Poupar o último gigante:** o que restou do mundo permanece, e Bento segue como o único que se lembra dela.
+- **Final secreto:** quem encontrou as cinco lembranças escondidas toca o sino para devolver tudo. Bento é esquecido no lugar de Clara.
+
+## Como se joga
+
+Cada capítulo dura de 6 a 10 minutos, metade busca e metade luta, com salvamento automático.
+
+1. **Vila:** Bento conversa com os moradores e escolhe a era pelo sino.
+2. **Exploração, vista de cima:** ele segue pistas, resolve pequenos enigmas e procura a lembrança escondida. Não há inimigos comuns.
+3. **Encontro:** o chão treme, a música para e a câmera muda para a arena.
+4. **Batalha isométrica em tempo real:** o jogador estuda o gigante, revela o ponto fraco e ataca.
+5. **Retorno:** a vila mudou, e alguém ou alguma coisa não está mais lá.
+
+**Controles da batalha**
+
+- **Polegar esquerdo:** direcional.
+- **Polegar direito:** ataque com o martelo do sino (combo de três golpes), esquiva e duas habilidades.
+- **Toque do sino:** a habilidade central. No momento certo, revela o ponto fraco do gigante por alguns segundos.
+
+Cada vitória libera uma habilidade nova. Não há subida de nível por repetição: o jogador vence porque aprendeu a luta.
+
+## Os cinco gigantes
+
+| Gigante | Era | Como vencer | O que some da vila |
+| --- | --- | --- | --- |
+| Brasa | Primeira fogueira | Atrair o gigante até a água para apagar a armadura de fogo | As histórias contadas à noite |
+| Raiz | Floresta antiga | Fazer os braços prenderem no chão e cortar as raízes | A praça e sua árvore |
+| Muralha | Reino de pedra | Usar as investidas dele para quebrar a própria couraça | A rua onde Bento cresceu |
+| Engrenagem | Cidade a vapor | Tocar o sino no ritmo das máquinas para travá-las | A música e o melhor amigo |
+| Eco | Fim do tempo | Enfrentar os golpes do próprio Bento, repetidos com atraso | A lembrança de Clara |
+
+## Visual e receita
+
+**Visual:** pixel art retrô, com poucas cores por era e gigantes que ocupam boa parte da tela. A vila perde cor a cada vitória.
+
+- **ChatGPT:** estilo, cenários, retratos e conceito dos gigantes.
+- **Modelos 3D simples convertidos em pixel art:** Bento e os gigantes em batalha, para manter o mesmo desenho em todas as direções.
+
+**Receita:** o jogo é gratuito e pode ser terminado sem pagar.
+
+- **Vídeo opcional com recompensa:** continuar a luta depois de uma derrota ou receber uma pista na exploração.
+- **Compra única:** remove os anúncios e mantém as recompensas.
+- **Desafio diário:** revanche contra um gigante com regra diferente, para dar motivo de voltar depois do final.
+
+Nenhum anúncio aparece durante uma luta ou cena da história.
+
+## Protótipo
+
+O protótipo responde a uma pergunta: a luta contra Brasa é divertida mesmo sem arte?
+
+- **Entra:** um mapa pequeno, a transição de câmera e a luta contra Brasa, tudo em blocos cinza.
+- **Fica de fora:** arte final, história completa, anúncios e as outras eras.
+- **Teste:** cinco pessoas jogam no celular, sem explicação.
+- **Aprovado se:** pelo menos três delas tentam de novo depois de perder, sem ninguém pedir.
+
+Se não passar, a luta muda antes de qualquer gasto com visual.
+
+## Decisões em aberto
+
+- [ ] Título definitivo e checagem de nome nas lojas
+- [ ] Nomes de Bento e Clara
+- [ ] Pixel art de 8 ou 16 bits (16 dá mais expressão aos gigantes)
+- [ ] Celular em pé ou deitado (deitado favorece a batalha com dois polegares)
+- [ ] Orçamento para arte, som e contas nas lojas
