@@ -174,7 +174,7 @@ Match the attached village scene. Pixel art, large clean square pixels, maximum 
 
 ## Segunda leva: interface, itens, casas e poder
 
-Os prompts 14 e 16 a 21 já foram gerados e estão no jogo. Faltam o 15 (molduras) e os 22 e 23 (Bento de armadura andando e atacando).
+Os prompts 14 e 16 a 21 já foram gerados e estão no jogo. Faltam o 15 (molduras) e os 22 e 23 (Bento de armadura andando e atacando) e os 24 a 27 (abertura, Clara, fagulhas e objetos da mata e da masmorra).
 
 ### 14. Ícones dos botões e da vida
 
@@ -289,6 +289,61 @@ Using the attached armored Bento as the exact design, create 5 action poses faci
 4. dodge roll, body curled low
 5. hurt, leaning back
 Same mauve hood, leather shoulder plates, brown gloves and feather boots, same character size and same foot line in every pose. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing, no motion blur, no effects. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 24. Cenas da abertura
+
+Hoje a abertura usa montagens com os sprites do jogo. Estas artes substituem uma por uma. Anexe o Bento aprovado e gere uma cena por vez, trocando o trecho entre colchetes.
+
+```
+Create a cinematic pixel art story scene for the opening of a classic 16-bit fantasy RPG: [SCENE]. Dark, melancholic and epic mood, strong silhouettes, limited palette of mauve, deep blue and bell gold, maximum 32 colors, large clean square pixels, no anti-aliasing. Keep the main subject in the center. No text, no letters, no frame. Wide landscape format, 16:9.
+```
+
+Cenas para o lugar de `[SCENE]`:
+
+1. `five colossal giants standing on the horizon at night, each with a different glow: orange fire, forest green, stone gray, brass gold and violet`
+2. `a small stone village on a mountain at night, a young bell ringer next to a huge ancient bell, warm windows, moon`
+3. `at sunset, a laughing young girl with a red ribbon in her brown hair runs ahead, her older brother in a blue coat follows, a mountain field`
+4. `inside a small stone cottage at dawn, a young man in a blue coat stands looking at an empty, neatly made bed, a second bed beside it`
+5. `a young man in silhouette facing a giant glowing golden bell in total darkness, light coming from inside the bell`
+6. `a tiny young man with a bell hammer walking toward a colossal dark stone giant with two glowing eyes and fire behind it`
+
+### 25. Clara
+
+Anexe a folha das cinco direções do Bento (prompt 8).
+
+```
+Using the attached Bento sheet only as style, scale and pixel size reference, create Clara, his younger sister, about 10 years old: long brown wavy hair tied with a red ribbon, light mauve dress, small brown boots, a tiny silver bell on her wrist, curious smile. 5 poses in one single row, evenly spaced, feet on the same line: facing the viewer, three-quarter front, side facing right, running to the right, facing away. She is 75% of Bento's height. Pixel art, large clean square pixels, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 26. Fagulhas e chama guardiã
+
+```
+Create fire spirit enemies for a top-down pixel art RPG, in one single row, evenly spaced, not touching: 
+1 to 3. a small round living ember with two dark eyes, 3 frames of flickering flame
+4. the same small ember, angry, leaning forward to attack
+5 and 6. a large guardian flame three times bigger, with a cracked dark stone core and two dark eyes, 2 frames of flickering flame
+7. the large guardian soaked, gray smoke, fire almost out
+Pixel art, large clean square pixels, dark outline, maximum 24 colors, no anti-aliasing. Solid flat pure green #00FF00 background, no shadow, no text. Landscape format.
+```
+
+### 27. Objetos da mata e da masmorra
+
+Use fundo magenta. Anexe a vila aprovada.
+
+```
+Create 10 separate objects in 2 rows of 5, evenly spaced, not touching, high top-down three-quarter view with the front side visible, same pixel size, matching the attached village:
+1. cave dungeon entrance: a carved stone arch with a bell symbol built into a dark rocky hill, black opening
+2. ancient standing stone with worn carvings, softly glowing blue
+3. thick dead tree without leaves
+4. fallen mossy log
+5. bush with small mauve flowers
+6. wooden signpost with a blank board
+7. stone wall torch, lit
+8. broken stone statue of a bell ringer
+9. pile of old bones and burned wood
+10. closed iron gate between two short stone pillars
+Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
 ```
 
 ## Aprovar e corrigir

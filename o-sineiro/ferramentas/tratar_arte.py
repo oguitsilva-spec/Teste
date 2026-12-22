@@ -167,7 +167,10 @@ lin = lambda nomes, xs, y0, y1: {k: ((a, y0, b, y1), None) for k, a, b in zip(no
 grupo('14-icones', 'verde', 8, {**lin(['i_martelo', 'i_bota', 'i_sino', 'i_poder'], [30, 435, 910, 1280, 1774], 0, 450),
       **lin(['i_pocao', 'i_bolsa'], [40, 430, 890], 455, 887)}, 40)
 grupo('14-icones', 'verde', 21, lin(['i_vida', 'i_vazio'], [890, 1325, 1774], 455, 887), 12)
-grupo('16-itens', 'verde', 8, {**lin(['i_luvas', 'i_casaco', 'i_botas'], [0, 510, 1020, 1536], 0, 520), **lin(['i_capuz', 'i_fita'], [0, 520, 1040], 530, 1024)}, 48)
+grupo('16-itens', 'verde', 8, {**lin(['i_luvas', 'i_casaco', 'i_botas'], [0, 510, 1020, 1536], 0, 520), **lin(['i_capuz', 'i_fita', 'i_guizo'], [0, 520, 1040, 1536], 530, 1024)}, 48)
+for k, cor in (('i_badalo', (1.12, .84, .3)), ('i_dente', (1.15, .42, .3)), ('i_gota', (.42, .78, 1.2))):      # o amuleto de prata em outras cores
+    s, a = pecas['i_guizo']; s = s.copy(); v = s[..., :3].astype(int); m = (v.max(2)-v.min(2) < 26) & (v.max(2) > 60)
+    s[m, :3] = (v[m].mean(1, keepdims=True)*np.array(cor)).clip(0, 255).astype(np.uint8); pecas[k] = (s, a)
 grupo('18-moveis', 'magenta', 7.5, {**lin(['bau', 'bauab', 'pote', 'cacos', 'cama'], [40, 410, 820, 1170, 1560, 1983], 0, 400),
       **lin(['mesa', 'estante', 'bigorna', 'costura', 'tapete'], [30, 430, 790, 1160, 1550, 1983], 420, 793)}, 48)
 grupo('17-interior', 'preto', 5.8, {'sala': ((40, 110, 1214, 1144), None)}, 40)
@@ -193,6 +196,40 @@ for pre, base in (('ad', 'Ap2'), ('af', 'Ap0'), ('ac', 'Ap4'), ('ax', 'Ap3')):
         pecas[f'A{pre}{i}'] = (s, a)
 for k in ('g0', 'g1', 'g2', 'rola', 'dor'): s = pecas[k][0].copy(); luva(s); pecas['A'+k] = (s, pecas[k][1])
 
+# ---------- mapas da mata e da masmorra: o jogo usa estes mesmos números para saber onde dá para andar ----------
+# mata: caminhos [x1, y1, x2, y2, meia largura]; clareira = começo e fim no mesmo ponto. gruta: salas [x1, y1, x2, y2]
+MATA = [[22, 47.5, 22, 36, 1.7], [22, 36, 22, 36, 3.7], [22, 36, 11, 32, 1.5], [10, 32, 10, 32, 3.4], [22, 36, 32, 30, 1.5], [32, 30, 32, 30, 3.8],
+        [32, 30, 31, 22, 1.5], [31, 22, 22, 20, 1.5], [22, 19.5, 22, 19.5, 3.9], [10, 32, 8, 25, 1.4], [8, 25, 12, 20, 1.4], [12, 20, 22, 20, 1.5],
+        [12, 20, 9, 14, 1.4], [9, 13.5, 9, 13.5, 3.3], [22, 19.5, 24, 12, 1.4], [24, 12, 24, 8, 1.6], [24, 7.5, 24, 7.5, 3.8]]
+GRUTA = [[11.2, 43, 14.8, 49.5], [6.5, 36, 19.5, 44], [2, 38.6, 7.5, 41.2], [-4, 36.5, 3, 43], [11.2, 31, 14.8, 37], [5.5, 22.5, 20.5, 32],
+         [19.5, 26, 24.5, 28.6], [23.5, 23.5, 30, 31], [11.2, 17.5, 14.8, 23.5]]
+def malha(x0, y0, x1, y1):
+    W, H = (x1-x0)*D, (y1-y0)*D; r = rng.random((H//5+3, W//5+3))
+    r = np.asarray(Image.fromarray((r*255).astype(np.uint8)).resize((W, H), Image.Resampling.BICUBIC))/255-.5
+    return W, H, *np.meshgrid(x0+(np.arange(W)+.5)/D, y0+(np.arange(H)+.5)/D), r
+lado_a_lado = lambda p, W, H: np.tile(p, (H//p.shape[0]+1, W//p.shape[1]+1, 1))[:H, :W].astype(float)
+CM, CG = [-5, -4, 47, 54], [-9, 10, 35, 54]; escuro = np.array([33, 27, 40])
+W, H, mx, my, mr = malha(*CM); d = np.full((H, W), 99.)
+for a, b, c, e, r in MATA:
+    vx, vy = c-a, e-b; k = np.clip(((mx-a)*vx+(my-b)*vy)/max(vx*vx+vy*vy, 1e-6), 0, 1); d = np.minimum(d, np.hypot(mx-a-k*vx, my-b-k*vy)-r)
+relva = lado_a_lado(mato, W, H)*[.62, .86, .84]; barro = lado_a_lado(terra, W, H)*[.86, .86, .84]
+cm = np.where((d+.35+mr*1.3 < 0)[..., None], barro, relva)*np.clip(1.1-np.maximum(d, 0)/7, .25, 1)[..., None]
+chao_mata = Image.fromarray(cm.clip(0, 255).astype(np.uint8)).quantize(40, dither=0)
+W, H, mx, my, mr = malha(*CG); d = np.full((H, W), 99.)
+for a, b, c, e in GRUTA: d = np.minimum(d, np.maximum(np.maximum(a-mx, mx-c), np.maximum(b-my, my-e)))
+piso = lado_a_lado(pedra, W, H)*[.56, .53, .62]; dentro = d < 0; tij = pecas['sala'][0][14:44, 68:132, :3]; h = 30
+cg = np.where(dentro[..., None], piso*np.clip(.62-d*.35, .62, 1)[..., None], escuro)
+perto = np.zeros_like(dentro)
+for k in range(-5, 6): perto |= np.roll(dentro, k, 0) | np.roll(dentro, k, 1)
+cg = np.where((perto & ~dentro)[..., None], np.array([92, 72, 92]), cg)                                   # beirada de pedra
+for y in range(H-1):                                                                                     # parede de frente, acima de cada sala
+    for x in np.where(dentro[y+1] & ~dentro[y])[0]:
+        for k in range(h+4):
+            if y-k < 0 or dentro[y-k, x]: break
+            cg[y-k, x] = tij[h-1-k, x % 64]*.8 if k < h else np.array([124, 98, 116])
+cg *= np.clip((my-17.5)/2, 0, 1)[..., None]*1; cg += escuro*(1-np.clip((my-17.5)/2, 0, 1))[..., None]
+chao_gruta = Image.fromarray(cg.clip(0, 255).astype(np.uint8)).quantize(40, dither=0)
+
 # ---------- folha única ----------
 L = 800; x = y = alt = 0; pos = {}
 for k, (s, a) in sorted(pecas.items(), key=lambda q: -q[1][0].shape[0]):
@@ -203,11 +240,13 @@ folha = np.zeros((y+alt, L, 4), np.uint8)
 for k, (a, b, w, h, _) in pos.items(): folha[b:b+h, a:a+w] = pecas[k][0]
 TRA.mkdir(exist_ok=True)
 Image.fromarray(folha).save(TRA/'folha.png', optimize=True); chao.save(TRA/'chao-vila.png', optimize=True)
+chao_mata.save(TRA/'chao-mata.png', optimize=True); chao_gruta.save(TRA/'chao-gruta.png', optimize=True)
 Image.open(ORI/'03-escala.webp').convert('RGB').resize((470, 836), Image.Resampling.LANCZOS).save(TRA/'capa.webp', quality=78, method=6)
-dados = {'pos': pos, 'nucleo': nucleo, 'chao': [X0, Y0, X1-X0, Y1-Y0]}
+dados = {'pos': pos, 'nucleo': nucleo, 'chao': [X0, Y0, X1-X0, Y1-Y0],
+         'mapas': {'mata': MATA, 'gruta': GRUTA}, 'cmata': [CM[0], CM[1], CM[2]-CM[0], CM[3]-CM[1]], 'cgruta': [CG[0], CG[1], CG[2]-CG[0], CG[3]-CG[1]]}
 (TRA/'folha.json').write_text(json.dumps(dados))
 uri = lambda n, t: f'data:image/{t};base64,'+base64.b64encode((TRA/n).read_bytes()).decode()
-bloco = 'const ARTE='+json.dumps({**dados, 'folha': uri('folha.png', 'png'), 'vila': uri('chao-vila.png', 'png'), 'capa': uri('capa.webp', 'webp')}, separators=(',', ':'))+';'
+bloco = 'const ARTE='+json.dumps({**dados, 'folha': uri('folha.png', 'png'), 'vila': uri('chao-vila.png', 'png'), 'mata': uri('chao-mata.png', 'png'), 'gruta': uri('chao-gruta.png', 'png'), 'capa': uri('capa.webp', 'webp')}, separators=(',', ':'))+';'
 html = JOGO.read_text(encoding='utf-8')
 novo, n = re.subn(r'(/\*ARTE:inicio\*/).*?(/\*ARTE:fim\*/)', lambda m: m[1]+bloco+m[2], html, flags=re.S)
 if n: JOGO.write_text(novo, encoding='utf-8')

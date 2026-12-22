@@ -23,7 +23,7 @@ A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O joga
 Cada capítulo dura de 6 a 10 minutos, metade busca e metade luta, com salvamento automático.
 
 1. **Vila:** Bento conversa com os moradores e escolhe a era pelo sino.
-2. **Exploração, vista de cima:** ele segue pistas, resolve pequenos enigmas e procura a lembrança escondida. Não há inimigos comuns.
+2. **Exploração, vista de cima:** ele atravessa uma região e uma masmorra, segue pistas, resolve pequenos enigmas, abre baús fora do caminho e procura a lembrança escondida. Os únicos inimigos comuns são pedaços do próprio gigante, poucos e que não voltam.
 3. **Encontro:** o chão treme, a música para e a câmera muda para a arena.
 4. **Batalha isométrica em tempo real:** o jogador estuda o gigante, revela o ponto fraco e ataca.
 5. **Retorno:** a vila mudou, e alguém ou alguma coisa não está mais lá.
@@ -34,13 +34,19 @@ Cada capítulo dura de 6 a 10 minutos, metade busca e metade luta, com salvament
 - **Polegar direito:** ataque com o martelo do sino (combo de três golpes), esquiva e duas habilidades.
 - **Toque do sino:** a habilidade central. No momento certo, revela o ponto fraco do gigante por alguns segundos.
 
-Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado na luta e com pequenos achados; não há inimigos comuns para repetir. O equipamento ajuda, mas aprender a luta continua valendo mais.
+Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado na luta e na exploração; os inimigos comuns não reaparecem, então não há repetição. O equipamento ajuda, mas aprender a luta continua valendo mais.
 
 **Sistemas de RPG no protótipo** (pedidos pelo Guilherme em dez/2026: XP, poder e armaduras nas casas)
 
 - **XP e nível:** cada dano dá XP. Cada nível soma 6% de dano e devolve um coração. O progresso continua depois de uma derrota.
-- **Grande Badalada:** o dano também enche o poder. Cheio, ele tira 15% da vida total do gigante, mesmo com o fogo aceso.
-- **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). As três primeiras estão nas casas. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
+- **Grande Badalada:** o dano também enche o poder. Cheio, ele tira 15% da vida total do gigante. Com o fogo aceso, os golpes comuns tiram só 20% do normal.
+- **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). Luvas e casaco estão nas casas, e as botas, na mata. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
+- **Bônus de nível:** a cada nível, o jogo para e o jogador escolhe um de três bônus sorteados entre oito.
+- **Amuletos:** quatro, um por vez, cada um com ganho e custo. Um na vila, um baú na mata, um da chama guardiã e um na masmorra.
+- **Abertura:** seis cenas com texto e música antes do capítulo 1, que podem ser puladas.
+- **Mata dos Sinos:** caminho em laço com baús, fagulhas, fogueiras de descanso e a chama guardiã, que ensina a regra de Brasa em pequeno: sino atrai, água apaga.
+- **Masmorra:** dois salões, duas salas laterais e um enigma de três sinos cuja ordem está escrita em uma pedra.
+- **Segunda fase de Brasa:** com metade da vida ela salta sobre o jogador, investe duas vezes e o chão pega fogo.
 - **Poções e potes:** potes quebráveis dão poção ou XP. A poção cura dois corações.
 - **Esquiva perfeita:** esquivar no último instante deixa a cena lenta e enche o poder.
 
