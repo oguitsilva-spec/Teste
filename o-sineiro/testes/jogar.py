@@ -25,7 +25,7 @@ with sync_playwright() as p:
     for name,w,h in [('land',844,390),('port',390,844)]:
         pg=b.new_page(viewport={'width':w,'height':h},has_touch=True)
         pg.on('pageerror',lambda e:print('ERR',e)); pg.on('console',lambda m:m.type=='error' and print('C',m.text[:120]))
-        pg.goto(JOGO); pg.wait_for_timeout(500)
+        pg.goto(JOGO); pg.wait_for_timeout(800)
         shot=lambda n:(pg.evaluate('jogo.draw()'),pg.screenshot(path=str(CAP/f'{name}_{n}.png')))
         shot('0'); pg.click('#go'); pg.evaluate('jogo.pausa(true);for(let i=0;i<30;i++)jogo.step(1/60)'); shot('1')
         print(name,pg.evaluate(BOT));

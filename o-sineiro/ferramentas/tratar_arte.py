@@ -1,0 +1,180 @@
+"""Transforma as imagens de arte/originais em sprites prontos (arte/tratadas) e embute tudo no protótipo.
+
+Uso: python ferramentas/tratar_arte.py      (precisa de numpy e pillow)
+Os originais nunca são alterados. Para trocar um desenho, substitua o arquivo original e rode de novo.
+"""
+import base64, io, json, re
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+RAIZ = Path(__file__).resolve().parent.parent
+ORI, TRA, JOGO = RAIZ/'arte'/'originais', RAIZ/'arte'/'tratadas', RAIZ/'prototipo'/'index.html'
+rng = np.random.default_rng(7)
+
+def abrir(nome):
+    return np.asarray(Image.open(ORI/f'{nome}.webp').convert('RGB')).astype(int)
+
+def fundo(im, tipo):
+    """Máscara dos pixels de fundo, inclusive a franja misturada com a cor do fundo."""
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    if tipo == 'verde': return g - np.maximum(r, b) > 14
+    if tipo == 'magenta': return np.minimum(r, b) - g > 45
+    perto = np.abs(im - np.array([192, 192, 194])).max(2) < 14   # cinza: só o que encosta na borda
+    m = np.zeros_like(perto); m[0] = perto[0]; m[-1] = perto[-1]; m[:, 0] = perto[:, 0]; m[:, -1] = perto[:, -1]
+    while True:
+        n = m.copy(); n[1:] |= m[:-1]; n[:-1] |= m[1:]; n[:, 1:] |= m[:, :-1]; n[:, :-1] |= m[:, 1:]; n &= perto
+        if (n == m).all(): return m
+        m = n
+
+def reduzir(im, bg, passo):
+    """Cada célula da grade vira um pixel: a cor mediana, ou transparente se a maioria for fundo."""
+    H, W = int(np.ceil(im.shape[0]/passo)), int(np.ceil(im.shape[1]/passo)); out = np.zeros((H, W, 4), np.uint8)
+    for y in range(H):
+        for x in range(W):
+            c = (slice(round(y*passo), max(round(y*passo)+1, round((y+1)*passo))), slice(round(x*passo), max(round(x*passo)+1, round((x+1)*passo))))
+            f = ~bg[c]
+            if f.size and f.mean() > .5: out[y, x, :3] = np.median(im[c][f], 0); out[y, x, 3] = 255
+    return out
+
+def recortar(im, bg, caixa, passo, ancora=None):
+    """Recorta uma peça, encosta nas bordas e devolve (sprite, x da âncora)."""
+    x0, y0, x1, y1 = caixa; f = ~bg[y0:y1, x0:x1]
+    ys, xs = np.where(f.sum(1) > 2)[0], np.where(f.sum(0) > 2)[0]
+    a, b, c, d = x0+xs[0], y0+ys[0], x0+xs[-1]+1, y0+ys[-1]+1
+    s = reduzir(im[b:d, a:c], bg[b:d, a:c], passo)
+    while not s[-1, :, 3].any(): s = s[:-1]
+    if ancora == 'cabeca':
+        q = np.where(s[:s.shape[0]//5, :, 3] > 0)[1]; ax = (q.min()+q.max())/2
+    elif ancora: ax = (ancora-a)/passo
+    else: ax = s.shape[1]/2
+    return s, round(float(ax), 1)
+
+def dobrar(s):
+    """Dobra a resolução arredondando degraus (EPX), para as peças grossas combinarem com o Bento."""
+    k = (s.astype(np.int64)*[1, 256, 65536, 1 << 24]).sum(2); p = np.pad(k, 1, mode='edge')
+    P, A, B, C, D = k, p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2], p[2:, 1:-1]
+    o = np.zeros((k.shape[0]*2, k.shape[1]*2), np.int64)
+    o[::2, ::2] = np.where((C == A) & (C != D) & (A != B), A, P); o[::2, 1::2] = np.where((A == B) & (A != C) & (B != D), B, P)
+    o[1::2, ::2] = np.where((D == C) & (D != B) & (C != A), C, P); o[1::2, 1::2] = np.where((B == D) & (B != A) & (D != C), D, P)
+    return np.stack([(o >> n) & 255 for n in (0, 8, 16, 24)], 2).astype(np.uint8)
+
+def cores(sprites, n):
+    """Uma paleta só para o grupo, para a cor não piscar entre quadros."""
+    px = np.concatenate([s[s[..., 3] > 0][:, :3] for s in sprites])
+    raras = np.unique(px//12, axis=0)*12+6      # cores de pouca área (o dourado do sino) também contam
+    px = np.concatenate([px[::max(1, len(px)//20000)]]+[raras]*max(1, 20000//len(raras)))
+    pal = Image.fromarray(px[None].astype(np.uint8)).quantize(n, Image.Quantize.MEDIANCUT, kmeans=3)
+    for s in sprites:
+        m = s[..., 3] > 0; q = Image.fromarray(s[m][:, :3][None]).quantize(palette=pal, dither=0).convert('RGB'); s[m, :3] = np.asarray(q)[0]
+
+pecas = {}
+def grupo(arquivo, tipo, passo, itens, n, epx=False, apagar=()):
+    im = abrir(arquivo); bg = fundo(im, tipo)
+    for x0, y0, x1, y1 in apagar: bg[y0:y1, x0:x1] = True      # sobra de uma pose vizinha
+    r = {k: recortar(im, bg, cx, passo, a) for k, (cx, a) in itens.items()}
+    cores([s for s, _ in r.values()], n)
+    for k, (s, a) in r.items(): pecas[k] = (dobrar(s), a*2) if epx else (s, a)
+
+# ---------- personagens ----------
+fila = lambda pre, y=667: {f'{pre}{i}': ((i*500, 0, i*500+500, y), 'cabeca') for i in range(4)}
+cort = [0, 390, 740, 1060, 1400, 1774]
+grupo('08-bento-direcoes-v2', 'verde', 7.41, {f'p{i}': ((cort[i], 0, cort[i+1], 887), 'cabeca') for i in range(5)}, 28)
+grupo('09-andar-direita', 'verde', 7.41, fila('ad'), 28)
+grupo('09-andar-frente-v1', 'verde', 7.55, fila('af'), 28)
+grupo('09-andar-costas', 'verde', 7.65, fila('ac'), 28)
+grupo('09-andar-costas-diagonal', 'verde', 7.65, fila('ax'), 28)
+grupo('10-bento-ataque', 'verde', 5.8, {'g1': ((338, 0, 815, 667), 520)}, 40, apagar=[(770, 430, 830, 667)])
+grupo('10-bento-ataque', 'verde', 5.8, {'g0': ((0, 0, 338, 667), 190), 'g2': ((770, 0, 1230, 667), 950),
+      'rola': ((1240, 0, 1600, 667), 1410), 'dor': ((1620, 0, 2000, 667), 1840)}, 40, apagar=[(760, 200, 830, 430)])
+grupo('11-brasa-batalha', 'verde', 3.7, {'b0': ((0, 0, 470, 667), 245), 'b1': ((470, 0, 939, 667), 710), 'b2': ((939, 0, 1508, 667), 1240), 'b3': ((1508, 0, 2000, 667), 1745)}, 40)
+s, a = pecas['b3']; t = s.copy(); v = t[..., :3].astype(int)      # apagada, com o sino do peito ainda opaco
+m = (v[..., 0]-v[..., 2] > 60) & (np.arange(t.shape[0])[:, None] > t.shape[0]*.38); t[m, :3] = (v[m].mean(1, keepdims=True)*.45+[18, 12, 24]).astype(np.uint8)
+ys, xs = np.where(m); pecas['b3x'] = (t, a); nucleo = [round(float(xs.mean()-a), 1), round(float(s.shape[0]-ys.mean()), 1)]
+im = abrir('04-anselmo'); bg = fundo(im, 'cinza')
+for k, x in (('velho', 0), ('velhox', 822)):                       # a fogueira ao lado dele sai: o jogo usa a da vila
+    b = bg.copy(); b[:, :x+272] |= (np.arange(941) > 520)[:, None] & (np.arange(x+272) < x+268)[None]
+    b[520:, :x+268] = True; pecas[k] = recortar(im, b, (x+200, 100, x+800, 860), 7.6, x+520)
+cores([pecas['velho'][0], pecas['velhox'][0]], 32)
+
+# ---------- objetos ----------
+grupo('13b-objetos-vila', 'magenta', 6.4, {'casa': ((40, 60, 460, 440), None), 'pinheiro': ((540, 60, 800, 420), None), 'portao': ((900, 90, 1300, 400), None),
+      'muro': ((1350, 160, 1750, 360), None), 'fogo': ((100, 520, 350, 790), None), 'cinza': ((540, 620, 790, 790), None),
+      'pedra': ((970, 500, 1240, 800), None), 'pedrax': ((1420, 500, 1690, 800), None)}, 40, True)
+grupo('13a-objetos-arena', 'verde', 7.4, {'poca': ((30, 260, 450, 520), None)}, 40, True)
+grupo('13a-objetos-arena', 'verde', 7.4, {'pocax': ((470, 260, 890, 520), None), 'pilar': ((950, 50, 1200, 580), None),
+      'toco': ((1340, 290, 1600, 580), None), 'bola': ((1730, 290, 1930, 490), None)}, 32, True)
+grupo('12-chao-arena', 'verde', 4, {'arena': ((20, 110, 1650, 830), None)}, 24)
+s, _ = pecas['portao']; H, W = s.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; cx, rx = W/2, W*.205      # porta separada do arco
+vao = (np.abs(xx+.5-cx) < rx) & (yy > H*.275) & ((yy > H*.275+rx) | ((xx+.5-cx)**2+(yy-H*.275-rx)**2 < rx**2))
+p = s.copy(); p[~vao] = 0; s[vao] = 0; ys, xs = np.where(vao); pecas['porta'] = (p[ys.min():, xs.min():xs.max()+1], (xs.max()+1-xs.min())/2)
+
+# ---------- chão da vila: costura trechos limpos da cena de referência ----------
+ref = abrir('05-vila-referencia'); z = np.zeros(ref.shape[:2], bool)
+img = reduzir(ref, z, 4.49)[..., :3].astype(int); E = 4.49
+def tecido(caixas, W, H, n=16, o=6):
+    font = [img[int(b/E)+1:int(d/E), int(a/E)+1:int(c/E)] for a, b, c, d in caixas]; out = np.zeros((H+n, W+n, 3), int)
+    for y in range(0, H, n-o):
+        for x in range(0, W, n-o):
+            best = None
+            for _ in range(16):
+                f = font[rng.integers(len(font))]; i, j = rng.integers(f.shape[0]-n+1), rng.integers(f.shape[1]-n+1); q = f[i:i+n, j:j+n]
+                e = ((q-out[y:y+n, x:x+n])**2).sum(2); c = (e[:, :o].sum() if x else 0)+(e[:o].sum() if y else 0)
+                if best is None or c < best[0]: best = (c, q, e)
+            _, q, e = best; m = np.ones((n, n), bool)
+            for eixo, usa in ((0, x), (1, y)):                    # corte de menor diferença na sobreposição
+                if not usa: continue
+                w = (e if eixo == 0 else e.T)[:, :o].astype(float)
+                for r in range(1, n): w[r] += [w[r-1, max(0, k-1):k+2].min() for k in range(o)]
+                k = int(w[-1].argmin()); mm = np.ones((n, n), bool)
+                for r in range(n-1, -1, -1):
+                    mm[r, :k] = False
+                    if r: lo = max(0, k-1); k = lo+int(w[r-1, lo:k+2].argmin())
+                m &= mm if eixo == 0 else mm.T
+            out[y:y+n, x:x+n][m] = q[m]
+    return out[:H, :W]
+X0, Y0, X1, Y1, D = -11, 15, 37, 54, 17                             # área em unidades do jogo; D = pixels por unidade
+W, H = (X1-X0)*D, (Y1-Y0)*D
+pedra = tecido([(510, 490, 700, 690), (840, 650, 1000, 780), (812, 290, 900, 500)], W, H)
+terra = tecido([(1000, 500, 1150, 600), (1160, 495, 1290, 580), (920, 290, 1035, 400)], W, H)
+mato = tecido([(540, 5, 680, 95), (905, 5, 985, 160), (400, 870, 640, 938)], W, H, 13, 5)
+gx, gy = np.meshgrid(X0+(np.arange(W)+.5)/D, Y0+(np.arange(H)+.5)/D)
+ru = rng.random((H//5+3, W//5+3)); ru = np.asarray(Image.fromarray((ru*255).astype(np.uint8)).resize((W, H), Image.Resampling.BICUBIC))/255-.5
+ret = lambda a, b, c, d: np.maximum(np.maximum(a-gx, gx-c), np.maximum(b-gy, gy-d))        # distância até um retângulo
+trilha = np.minimum(np.abs(gx-13)-1.35, np.hypot((gx-13)/1.5, gy-34.6)-3.4)
+trilha = np.where((gy > 15), np.minimum(trilha, ret(5, 34.9, 21, 36.2)), trilha); trilha = np.where(gy > 40, np.abs(gx-13)-1.3, trilha)
+chao = np.where((np.minimum(ret(4, 27, 22, 39.6), np.minimum(ret(11, 15, 15, 27.5), ret(3, 22.4, 12, 25)))+ru*1.6 < 0)[..., None], terra, mato)
+chao = np.where((trilha+ru*.9 < 0)[..., None], pedra, chao).astype(float)
+for x, y, w, d in [(7, 29, 4.2, 2.4), (19.2, 32.8, 4.2, 2.4), (7, 35.6, 4.2, 2.4)]:          # mato no pé das casas
+    chao = np.where((ret(x-w/2-.3, y-d/2, x+w/2+.3, y+d/2+.5)+ru*1.2 < 0)[..., None], mato, chao)
+esc = np.clip((gy-16)/6+ru*.5, 0, 1)[..., None]; chao = chao*esc+np.array([33, 27, 40])*(1-esc)       # escurece rumo à arena
+beira = np.clip(1.2-np.maximum(np.maximum(3-gx, gx-23), gy-40.5)/12, 0, 1)[..., None]; chao = chao*beira+np.array([33, 27, 40])*(1-beira)
+chao = Image.fromarray(chao.clip(0, 255).astype(np.uint8)).quantize(64, dither=0)
+# muro visto de topo, para as laterais da vila (a referência é levemente inclinada; aqui fica reta)
+v = np.stack([ref[y, round(1521+(y-225)*.049):round(1521+(y-225)*.049)+37] for y in range(392, 562)])
+pecas['lado'] = (dobrar(reduzir(v, np.zeros(v.shape[:2], bool), 4.49)), 9.0)
+
+# ---------- pedras soltas em volta da arena ----------
+ref = abrir('06-arena-referencia'); bg = np.abs(ref-np.array([33, 27, 40])).max(2) < 9
+for k, cx in {'r0': (178, 24, 266, 80), 'r1': (1520, 194, 1610, 252), 'r2': (1500, 760, 1615, 830), 'r3': (100, 78, 208, 134), 'r4': (1482, 98, 1640, 156)}.items():
+    s, a = recortar(ref, bg, cx, 5.4); pecas[k] = (dobrar(s), a*2)
+
+# ---------- folha única ----------
+L = 640; x = y = alt = 0; pos = {}
+for k, (s, a) in sorted(pecas.items(), key=lambda q: -q[1][0].shape[0]):
+    h, w = s.shape[:2]
+    if x+w+2 > L: x, y, alt = 0, y+alt+2, 0
+    pos[k] = [x, y, w, h, round(a, 1)]; x += w+2; alt = max(alt, h)
+folha = np.zeros((y+alt, L, 4), np.uint8)
+for k, (a, b, w, h, _) in pos.items(): folha[b:b+h, a:a+w] = pecas[k][0]
+TRA.mkdir(exist_ok=True)
+Image.fromarray(folha).save(TRA/'folha.png', optimize=True); chao.save(TRA/'chao-vila.png', optimize=True)
+Image.open(ORI/'03-escala.webp').convert('RGB').resize((470, 836), Image.Resampling.LANCZOS).save(TRA/'capa.webp', quality=78, method=6)
+dados = {'pos': pos, 'nucleo': nucleo, 'chao': [X0, Y0, X1-X0, Y1-Y0]}
+(TRA/'folha.json').write_text(json.dumps(dados))
+uri = lambda n, t: f'data:image/{t};base64,'+base64.b64encode((TRA/n).read_bytes()).decode()
+bloco = 'const ARTE='+json.dumps({**dados, 'folha': uri('folha.png', 'png'), 'vila': uri('chao-vila.png', 'png'), 'capa': uri('capa.webp', 'webp')}, separators=(',', ':'))+';'
+html = JOGO.read_text(encoding='utf-8')
+novo, n = re.subn(r'(/\*ARTE:inicio\*/).*?(/\*ARTE:fim\*/)', lambda m: m[1]+bloco+m[2], html, flags=re.S)
+if n: JOGO.write_text(novo, encoding='utf-8')
+print(folha.shape, {f.name: f.stat().st_size//1024 for f in TRA.iterdir()}, 'embutido' if n else 'sem marcador no HTML', nucleo)

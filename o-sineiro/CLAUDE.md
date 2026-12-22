@@ -8,8 +8,9 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - `docs/prompts-imagem.md`: prompts do ChatGPT para toda a arte.
 - `prototipo/index.html`: protótipo jogável em um arquivo só, canvas 2D, sem dependências além das fontes.
 - `testes/jogar.py`: robô que joga o protótipo e salva capturas em `testes/capturas/`.
-- `arte/originais/`: PNGs que o Guilherme gera no ChatGPT. Nunca altere estes arquivos.
-- `arte/tratadas/`: sprites prontos para o jogo.
+- `arte/originais/`: imagens que o Guilherme gera no ChatGPT. Nunca altere estes arquivos. O número no nome é o do prompt em `docs/prompts-imagem.md`.
+- `arte/tratadas/`: sprites prontos para o jogo, gerados pelo script abaixo. Não edite à mão.
+- `ferramentas/tratar_arte.py`: recorta o fundo, ajusta à grade, reduz cores, monta a folha de sprites e o chão da vila e embute tudo em `prototipo/index.html`.
 
 ## Decidido pelo Guilherme
 
@@ -29,6 +30,8 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 
 ## Estado atual
 
+A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). Só a fita vermelha da lembrança ainda é um bloco.
+
 O protótipo vai do começo ao fim: vila, enigma das três pedras, troca de câmera, luta contra Brasa, derrota, vitória e volta à vila. Foi testado só com o robô, em telas simuladas de 844x390 e 390x844. Falta testar em celular de verdade e com pessoas.
 
 Mecânica central: tocar o sino provoca Brasa, que investe. Se ela atravessar uma poça, o fogo apaga e ela pode levar dano. Tocar o sino nessa janela revela o ponto fraco, que dobra o dano.
@@ -39,17 +42,16 @@ O robô vence em cerca de 30 segundos. O conceito prevê luta de 3 a 5 minutos, 
 
 - Uma projeção só (`pr`) serve às duas visões. O ângulo `A` vai de 0 (de cima) a 45 graus (isométrica).
 - Ajustes de equilíbrio ficam no objeto `T`, no começo do script.
-- Bento, Brasa e os objetos são desenhados em `draw()` com `body()` e `box()`. É ali que os sprites entram.
+- As imagens ficam embutidas entre `/*ARTE:inicio*/` e `/*ARTE:fim*/`, em uma linha enorme. Não leia nem edite essa linha: rode `python ferramentas/tratar_arte.py` (precisa de numpy e pillow).
+- `sp()` desenha um sprite; `bento()` e `gigante()` escolhem a pose. `walls` guarda só colisão e `deco` só o visual da vila, então mude os dois juntos.
+- Brasa só tem arte de frente: de costas ela aparece de frente, apenas espelhada. Bento só ataca de lado.
 - `window.jogo` existe para o robô de teste.
 
 ## Próximos passos
 
-1. O Guilherme gera Bento (prompt 1) e Bento andando para a direita (prompt 9) e salva os PNGs em `arte/originais/`.
-2. Tratar as imagens: recortar o fundo verde, ajustar à grade de pixels, reduzir cores, alinhar os pés e montar a folha de animação em `arte/tratadas/`.
-3. Conferir se rosto e roupa se mantêm nos quatro quadros. Se mudarem muito, usar um modelo 3D simples convertido em pixel art para as animações.
-4. Colocar a caminhada no protótipo no lugar dos blocos.
-5. Testar com cinco pessoas. Aprovado se três tentarem de novo depois de perder, sem ninguém pedir.
-6. Só depois escolher o motor do jogo final, pesando anúncios, publicação no Android e no iOS e facilidade de manutenção.
+1. Testar em celular de verdade.
+2. Testar com cinco pessoas. Aprovado se três tentarem de novo depois de perder, sem ninguém pedir.
+3. Só depois escolher o motor do jogo final, pesando anúncios, publicação no Android e no iOS e facilidade de manutenção.
 
 ## Como rodar
 
