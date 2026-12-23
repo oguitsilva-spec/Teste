@@ -6,17 +6,17 @@ from playwright.sync_api import sync_playwright
 BOT='''(cfg)=>{const j=jogo,log=[];const go=(x,y,lim=900,r=.35)=>{let n=0;while(j.dirTo(x,y)>r&&n++<lim){j.step(1/60);if(j.mode!='walk')break}j.joy.x=j.joy.y=0;return n<lim};
 const w=n=>{for(let i=0;i<n;i++)j.step(1/60)};window.go=go;window.w=w;
 log.push(['old',go(13,35.6)]);j.act();for(let i=0;i<8;i++)j.advance();
-log.push(['s1',go(17.5,35.3)&&go(18.6,35.6,900,.5)]);w(50);j.ringBell();
+log.push(['s1',go(16.8,35.6)&&go(17.6,35.9,900,.5)]);w(50);j.ringBell();
 log.push(['s2',go(15,36)&&go(12.4,36.6)]);w(50);j.ringBell();
 log.push(['s3',go(15.4,35.6)&&go(16,31.4)]);w(50);j.ringBell();w(120);log.push(['open',j.open]);
 log.push(['corr',go(13.6,29)&&go(13,26.5)&&go(13,23.7)&&go(10.4,23.3)&&go(9.6,24)&&go(8,24.1)&&go(4.8,23.8)]);for(let i=0;i<4;i++)j.advance();
 log.push(['back',go(8,24.1)&&go(9.6,24)&&go(10.4,23.3)&&go(13,23.5)]);return log}'''
 CASAS='''()=>{const j=jogo,{P}=j,log=[];const go=(x,y,r=.3)=>{let n=0;while(j.dirTo(x,y)>r&&n++<900)j.step(1/60);j.joy.x=j.joy.y=0;return n<900};
 const w=n=>{for(let i=0;i<n;i++)j.step(1/60)},fala=()=>{for(let i=0;i<6;i++)j.advance()};
-const rota=[[2,[[10.2,36.2],[9.6,36.9],[7.75,37.5]]],[0,[[9.6,36.9],[10.2,36],[10.2,33],[9.5,31.2],[7.75,30.9]]],[1,[[9.5,31.2],[13,32],[16,34.2],[19.6,34.7]]]];
+const rota=[[2,[[10.2,36.2],[9.6,36.9],[7.75,37.5]]],[0,[[9.6,36.9],[10.2,36],[10.2,33],[9.5,31.2],[7.75,30.9]]],[1,[[9.5,31.2],[13,32],[16,34.4],[20.6,35.8],[23.35,35.5]]]];
 for(const [i,ps] of rota){const c=j.CASAS[i],a=ps.every(p=>go(...p));w(2);j.act();const e=!!j.casa;const b=go(c.rx+5,c.ry+3.4)&&go(c.rx+7.6,c.ry+2);j.act();fala();
  const q=c.potes[0],v=go(c.rx+5,c.ry+3.4)&&go(c.rx+5,c.ry+5.5)&&go(c.rx+q[0]+(q[0]<5?1.1:-1.1),c.ry+5.5);w(30);j.act();w(40);const o=go(c.rx+5,c.ry+5.6)&&(()=>{let n=0;while(j.casa&&n++<200){j.dirTo(c.rx+5,c.ry+7);j.step(1/60)}j.joy.x=j.joy.y=0;return !j.casa})();log.push([c.n,a,e,b,v,o])}
-go(16,34.4);go(13,36.4);return{log,itens:Object.keys(j.G.eq).concat(Object.keys(j.G.am)),pocoes:j.G.pocoes,nivel:j.G.nivel}}'''
+go(20.6,35.9);go(16,34.6);go(13,36.4);return{log,itens:Object.keys(j.G.eq).concat(Object.keys(j.G.am)),pocoes:j.G.pocoes,nivel:j.G.nivel}}'''
 # atravessa a mata e a masmorra. tudo=True visita os baús; False vai direto ao gigante
 TRILHA='''(tudo)=>{const j=jogo,{P}=j,log=[];let quedas=0,passos=0;const fala=()=>{for(let i=0;i<8&&j.talk;i++)j.advance()};
 const w=n=>{for(let i=0;i<n;i++){j.step(1/60);passos++}},luta=()=>{const f=j.fags.find(f=>Math.hypot(f.x-P.x,f.y-P.y)<2.3);if(f)j.act()};

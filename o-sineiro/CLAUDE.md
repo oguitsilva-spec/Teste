@@ -51,6 +51,7 @@ O robô vence em 25 a 40 segundos e leva de 30 a 50 segundos entre a vila e a ar
 - `area` diz onde Bento está: `vila`, `mata` ou `gruta`. O traçado da mata e da masmorra fica em `MATA` e `GRUTA`, em `ferramentas/tratar_arte.py` (rode o script depois de mudar); o que há dentro delas fica em `LUGAR`, no HTML. `vai()` troca de lugar.
 - Abertura: textos em `HIST`, cenas em `cenaHist()`. Música: `TRILHA`, tocada por código. Bônus em `BONUS`, amuletos em `AMU`.
 - Moradores e pedidos em `GENTE`, objetos perdidos em `LUGAR[...].achados`, loja em `loja()`, forja em `forja()`, itens que caem em `solta()`. A chama guardiã fica em `chama()` e a vida dela em `T.vidaGuarda`: com 1100 e Bento sem itens, o robô que esquiva quase sempre vence e o que só ataca quase sempre perde.
+- Espaço para andar: ele achou a primeira versão apertada e com coisas escondidas. Trilhas têm pelo menos 4,6 unidades de largura, `COISAS` impede árvore na frente de objeto e `tapa()` deixa casa, árvore e pilar transparentes quando Bento ou inimigo passa atrás. Ao mudar o mapa, confira se todo objeto continua alcançável e visível.
 - Bento só tem arte de ataque de lado.
 - Níveis, itens e poder: valores em `T` e `ITENS`; casas, móveis e textos em `CASAS`. O progresso (`G`) é salvo no `localStorage` do aparelho.
 - `window.jogo` existe para o robô de teste.

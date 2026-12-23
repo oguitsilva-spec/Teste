@@ -136,7 +136,7 @@ def tecido(caixas, W, H, n=16, o=6):
                 m &= mm if eixo == 0 else mm.T
             out[y:y+n, x:x+n][m] = q[m]
     return out[:H, :W]
-X0, Y0, X1, Y1, D = -11, 15, 37, 54, 17                             # área em unidades do jogo; D = pixels por unidade
+X0, Y0, X1, Y1, D = -11, 15, 41, 54, 17                             # área em unidades do jogo; D = pixels por unidade
 W, H = (X1-X0)*D, (Y1-Y0)*D
 pedra = tecido([(510, 490, 700, 690), (840, 650, 1000, 780), (812, 290, 900, 500)], W, H)
 terra = tecido([(1000, 500, 1150, 600), (1160, 495, 1290, 580), (920, 290, 1035, 400)], W, H)
@@ -146,12 +146,12 @@ ru = rng.random((H//5+3, W//5+3)); ru = np.asarray(Image.fromarray((ru*255).asty
 ret = lambda a, b, c, d: np.maximum(np.maximum(a-gx, gx-c), np.maximum(b-gy, gy-d))        # distância até um retângulo
 trilha = np.minimum(np.abs(gx-13)-1.35, np.hypot((gx-13)/1.5, gy-34.6)-3.4)
 trilha = np.where((gy > 15), np.minimum(trilha, ret(5, 34.9, 21, 36.2)), trilha); trilha = np.where(gy > 40, np.abs(gx-13)-1.3, trilha)
-chao = np.where((np.minimum(ret(4, 27, 22, 39.6), np.minimum(ret(11, 15, 15, 27.5), ret(3, 22.4, 12, 25)))+ru*1.6 < 0)[..., None], terra, mato)
+chao = np.where((np.minimum(ret(4, 27, 26, 39.6), np.minimum(ret(11, 15, 15, 27.5), ret(3, 22.4, 12, 25)))+ru*1.6 < 0)[..., None], terra, mato)
 chao = np.where((trilha+ru*.9 < 0)[..., None], pedra, chao).astype(float)
-for x, y, w, d in [(7, 29, 4.2, 2.4), (19.2, 32.8, 4.2, 2.4), (7, 35.6, 4.2, 2.4)]:          # mato no pé das casas
+for x, y, w, d in [(7, 29, 4.2, 2.4), (22.6, 33.6, 4.2, 2.4), (7, 35.6, 4.2, 2.4)]:          # mato no pé das casas
     chao = np.where((ret(x-w/2-.3, y-d/2, x+w/2+.3, y+d/2+.5)+ru*1.2 < 0)[..., None], mato, chao)
 esc = np.clip((gy-16)/6+ru*.5, 0, 1)[..., None]; chao = chao*esc+np.array([33, 27, 40])*(1-esc)       # escurece rumo à arena
-beira = np.clip(1.2-np.maximum(np.maximum(3-gx, gx-23), gy-40.5)/12, 0, 1)[..., None]; chao = chao*beira+np.array([33, 27, 40])*(1-beira)
+beira = np.clip(1.2-np.maximum(np.maximum(3-gx, gx-27), gy-40.5)/12, 0, 1)[..., None]; chao = chao*beira+np.array([33, 27, 40])*(1-beira)
 chao = Image.fromarray(chao.clip(0, 255).astype(np.uint8)).quantize(64, dither=0)
 # muro visto de topo, para as laterais da vila (a referência é levemente inclinada; aqui fica reta)
 v = np.stack([ref[y, round(1521+(y-225)*.049):round(1521+(y-225)*.049)+37] for y in range(392, 562)])
@@ -215,11 +215,11 @@ pecas['moeda'] = (m, 6.0)
 
 # ---------- mapas da mata e da masmorra: o jogo usa estes mesmos números para saber onde dá para andar ----------
 # mata: caminhos [x1, y1, x2, y2, meia largura]; clareira = começo e fim no mesmo ponto. gruta: salas [x1, y1, x2, y2]
-MATA = [[22, 47.5, 22, 36, 1.7], [22, 36, 22, 36, 3.7], [22, 36, 11, 32, 1.5], [10, 32, 10, 32, 3.4], [22, 36, 32, 30, 1.5], [32, 30, 32, 30, 3.8],
-        [32, 30, 31, 22, 1.5], [31, 22, 22, 20, 1.5], [22, 19.5, 22, 19.5, 5], [10, 32, 8, 25, 1.4], [8, 25, 12, 20, 1.4], [12, 20, 22, 20, 1.5],
-        [12, 20, 9, 14, 1.4], [9, 13.5, 9, 13.5, 3.3], [22, 19.5, 24, 12, 1.4], [24, 12, 24, 8, 1.6], [24, 7.5, 24, 7.5, 3.8]]
-GRUTA = [[11.2, 43, 14.8, 49.5], [6.5, 36, 19.5, 44], [2, 38.6, 7.5, 41.2], [-4, 36.5, 3, 43], [11.2, 31, 14.8, 37], [5.5, 22.5, 20.5, 32],
-         [19.5, 26, 24.5, 28.6], [23.5, 23.5, 30, 31], [11.2, 17.5, 14.8, 23.5]]
+MATA = [[22, 47.5, 22, 36, 2.6], [22, 36, 22, 36, 5], [22, 36, 11, 32, 2.5], [10, 32, 10, 32, 4.6], [22, 36, 32, 30, 2.5], [32, 30, 32, 30, 4.8],
+        [32, 30, 31, 22, 2.5], [31, 22, 22, 20, 2.5], [22, 19.5, 22, 19.5, 6.2], [10, 32, 8, 25, 2.4], [8, 25, 12, 20, 2.4], [12, 20, 22, 20, 2.5],
+        [12, 20, 9, 14, 2.4], [9, 13.5, 9, 13.5, 4.4], [22, 19.5, 24, 12, 2.3], [24, 12, 24, 8, 2.5], [24, 7.5, 24, 7.5, 4.8]]
+GRUTA = [[10.4, 43, 15.6, 49.5], [5, 36, 21, 45], [1, 38, 6, 42.2], [-5, 36.5, 3, 44], [10.2, 31, 15.8, 37], [4, 22.5, 22, 33],
+         [21, 25, 25, 29.6], [23.5, 23.5, 32, 32], [11.2, 17.5, 14.8, 23.5]]
 def malha(x0, y0, x1, y1):
     W, H = (x1-x0)*D, (y1-y0)*D; r = rng.random((H//5+3, W//5+3))
     r = np.asarray(Image.fromarray((r*255).astype(np.uint8)).resize((W, H), Image.Resampling.BICUBIC))/255-.5
@@ -235,7 +235,7 @@ chao_mata = Image.fromarray(cm.clip(0, 255).astype(np.uint8)).quantize(40, dithe
 W, H, mx, my, mr = malha(*CG); d = np.full((H, W), 99.)
 for a, b, c, e in GRUTA: d = np.minimum(d, np.maximum(np.maximum(a-mx, mx-c), np.maximum(b-my, my-e)))
 piso = lado_a_lado(pedra, W, H)*[.56, .53, .62]; dentro = d < 0; tij = pecas['sala'][0][14:44, 68:132, :3]; h = 30
-cg = np.where(dentro[..., None], piso*np.clip(.62-d*.35, .62, 1)[..., None], escuro)
+cg = np.where(dentro[..., None], piso*np.clip(.74-d*.35, .74, 1)[..., None], escuro)
 perto = np.zeros_like(dentro)
 for k in range(-5, 6): perto |= np.roll(dentro, k, 0) | np.roll(dentro, k, 1)
 cg = np.where((perto & ~dentro)[..., None], np.array([92, 72, 92]), cg)                                   # beirada de pedra
