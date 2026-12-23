@@ -22,6 +22,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Abertura contando a história no estilo Final Fantasy antigo, mata e masmorra antes do gigante, itens fora das casas, segunda fase da Brasa, bônus à escolha por nível e amuletos.
 - Luta mais curta e mais fácil: ele achou que a vida da Brasa demorava a cair.
 - Chama guardiã atacável a qualquer momento, um pouco mais difícil e soltando itens; a água não pode ser obrigatória nela. Vila com moradores e loja de moedas. Capítulo 2 ainda não.
+- Lançar com três capítulos (Brasa, Raiz e Muralha) e soltar o 4 e o 5 como atualizações.
 - XP por dano, poder que tira uma porcentagem da vida do gigante e casas com armaduras que somam nas habilidades.
 
 ## Sugerido e ainda não confirmado por ele
