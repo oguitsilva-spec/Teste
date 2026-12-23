@@ -58,6 +58,8 @@ O robô vence em 25 a 40 segundos e leva de 30 a 50 segundos entre a vila e a ar
 
 ## Próximos passos
 
+O cronograma completo, com peso e porcentagem de cada etapa, está em `docs/cronograma.md`. Atualize as porcentagens quando uma etapa avançar.
+
 1. Testar em celular de verdade.
 2. Testar com cinco pessoas. Aprovado se três tentarem de novo depois de perder, sem ninguém pedir.
 3. Só depois escolher o motor do jogo final, pesando anúncios, publicação no Android e no iOS e facilidade de manutenção.
