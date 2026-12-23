@@ -35,7 +35,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 
 ## Estado atual
 
-A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). Ícones, itens, móveis, interiores, sino do poder, Bento de armadura e Brasa de costas também. Com as quatro peças, Bento aparece de armadura: parado é arte própria; andando é adaptada por código; atacando, só as luvas mudam. Faltam os prompts 15 e 22 a 28. Os moradores são o sprite do Bento recolorido até chegar o 28; até lá, a abertura, as fagulhas e a entrada da masmorra são montagens com a arte que já existe. As artes 24 a 28 (cenas da abertura, Clara, fagulhas e chama guardiã, objetos da mata e da masmorra, moradores e banca) entraram em 23/12/2026; faltam a 15, a 22 e a 23.
+A primeira versão da arte já está no jogo (vila, arena, Bento, Brasa, Anselmo e tela inicial). Ícones, itens, móveis, interiores, sino do poder, Bento de armadura e Brasa de costas também. Com as quatro peças, Bento aparece de armadura: parado é arte própria; andando é adaptada por código; atacando, só as luvas mudam. As artes 24 a 28 (cenas da abertura, Clara, fagulhas e chama guardiã, objetos da mata e da masmorra, moradores e banca) entraram em 23/12/2026; faltam a 15, a 22 e a 23.
 
 O protótipo vai do começo ao fim: abertura, vila, enigma das três pedras, mata, chama guardiã, masmorra, enigma dos três sinos, troca de câmera, luta contra Brasa, derrota, vitória e volta à vila. Bento entra em três casas, acha armaduras e amuletos, sobe de nível e escolhe bônus, atende três moradores, compra na loja, melhora o martelo, usa poções e solta a Grande Badalada. Foi testado só com o robô, em telas simuladas de 844x390 e 390x844. Falta testar em celular de verdade e com pessoas.
 
