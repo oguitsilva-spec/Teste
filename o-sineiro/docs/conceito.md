@@ -39,7 +39,7 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 **Sistemas de RPG no protótipo** (pedidos pelo Guilherme em dez/2026: XP, poder e armaduras nas casas)
 
 - **XP e nível:** cada dano dá XP. Cada nível soma 6% de dano e devolve um coração. O progresso continua depois de uma derrota.
-- **Grande Badalada:** o dano em qualquer inimigo enche o poder, e a carga acumulada vai junto para a luta do gigante. Também pode ser usada na mata e na masmorra: apaga as fagulhas em volta e tira da chama guardiã a mesma porcentagem. Cheio, ele tira 15% da vida total do gigante. Com o fogo aceso, os golpes comuns tiram só 20% do normal.
+- **Grande Badalada:** o dano em qualquer inimigo enche o poder, e a carga acumulada vai junto para a luta do gigante. Também pode ser usada na mata e na masmorra: apaga as fagulhas em volta e tira cerca de um quarto da vida da chama guardiã. Cheio, ele tira 15% da vida total do gigante. Com o fogo aceso, os golpes comuns tiram só 20% do normal.
 - **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). Luvas e casaco estão nas casas, e as botas, na mata. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
 - **Bônus de nível:** a cada nível, o jogo para e o jogador escolhe um de três bônus sorteados entre oito.
 - **Amuletos:** cinco, um por vez, cada um com ganho e custo. Um na vila, um baú na mata, um da chama guardiã, um na masmorra e um na loja.
