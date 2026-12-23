@@ -25,14 +25,14 @@ const abre=()=>{w(3);j.act();const t=!!j.talk;fala();return t};
 log.push(['sai da vila',go([13,23.5],[13,19]),j.area]);
 if(tudo){log.push(['gota',go([22,37],[20,35.8],[11,32],[10,31.2]),abre()]);log.push(['botas',go([10,32],[8,25],[12,20],[9,14],[9,13]),abre()]);log.push(['clareira',go([9,14],[12,20],[20,20])])}
 else log.push(['direto',go([22,37.5],[23.6,37],[31,31],[31,22],[24,20.2])]);
-log.push(['estela',go([20.4,18.6]),abre()]);go([21.7,21.4]);let k=0;while(!j.G.feito.guarda&&k++<6){for(let i=0;i<90&&!j.talk;i++){j.joy.x=j.joy.y=0;luta();j.step(1/60)}j.P.bc=0;j.ringBell();for(let i=0;i<150&&!j.talk;i++){luta();j.step(1/60)}fala();if(!j.G.feito.guarda)go([21.7,21.4])}
+log.push(['estela',go([20.3,22.3]),abre()]);go([21.7,21.6]);let k=0,g0=passos;while(!j.G.feito.guarda&&k++<60*150){const c=j.guarda,d=c?Math.hypot(P.x-c.x,P.y-c.y):9;if(j.talk){fala();continue}if(!c||!c.luta){j.dirTo(22.4,18.6);luta()}else if(tudo!=='burro'&&(c.st=='tremor'&&c.t<.12||c.st=='corre')&&d<4.5){j.dirTo(P.x-Math.sin(c.a)*3,P.y+Math.cos(c.a)*3);j.dodge()}else if(tudo!=='burro'&&c.st=='pulso'&&d<3.2)j.dirTo(P.x*2-c.x,P.y*2-c.y);else{if(d>2.4)j.dirTo(c.x,c.y);else j.joy.x=j.joy.y=0;if(d<2.9)j.act()}const hp=P.hp;j.step(1/60);passos++;if(c&&c.luta&&P.hp>hp+1&&Math.hypot(P.x-18.6,P.y-20)<.5)quedas++;if(P.hp<=2&&j.G.pocoes)j.pocao()}for(let i=0;i<260;i++){if(j.talk)fala();j.joy.x=j.joy.y=0;j.step(1/60)}k=((passos-g0)/60)|0;
 log.push(['guardia',!!j.G.feito.guarda,k]);log.push(['fogueira',go([23.6,12],[23.6,8.4],[22.6,7.6]),(w(2),j.act(),P.hp)]);log.push(['porta',go([24,6.4],[24,5.6]),(w(2),j.act(),j.area)]);
 log.push(['pedra',go([13,42],[10.6,37.6]),abre()]);
 if(tudo){log.push(['badalo',go([7,40],[-.6,39.9],[-.6,38.4]),abre()]);go([-.6,39.9],[7,40])}
 go([13,40],[13,30]);const toca=(x,y)=>{const a=go([x,y]);w(50);j.ringBell();return a};
 log.push(['sinos',toca(10,30),toca(10,26.6),go([13,26.8]),toca(16.4,26.8),j.G.feito.gruta]);
 if(tudo){log.push(['pocoes',go([22,27.3],[26.8,27],[26.8,25.6]),abre()]);go([26.8,27],[22,27.3],[16,27])}w(90);
-log.push(['arena',go([13,25],[13,21],[13,16]),j.mode]);j.joy.x=j.joy.y=0;w(200);return{log,quedas,seg:passos/60|0,hp:P.hp,nivel:j.G.nivel,itens:Object.keys(j.G.eq).concat(Object.keys(j.G.am)),mode:j.mode}}'''
+log.push(['arena',go([13,25],[13,21],[13,16]),j.mode]);j.joy.x=j.joy.y=0;w(200);return{log,quedas,seg:passos/60|0,hp:P.hp,nivel:j.G.nivel,moedas:j.G.moedas,brasa:j.G.brasa,itens:Object.keys(j.G.eq).concat(Object.keys(j.G.am)),mode:j.mode}}'''
 FIGHT='''(smart)=>{const j=jogo,{P,B,pools}=j;let n=0,c=0,wets=0,pw=0,usou=0;while(j.mode=='fight'&&n++<60*400){
  const d=Math.hypot(P.x-B.x,P.y-B.y);if(B.wet>0&&pw<=0)wets++;pw=B.wet;
  if(!smart){j.dirTo(B.x,B.y);if(n%20==0)j.act()}

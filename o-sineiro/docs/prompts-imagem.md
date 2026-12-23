@@ -174,7 +174,7 @@ Match the attached village scene. Pixel art, large clean square pixels, maximum 
 
 ## Segunda leva: interface, itens, casas e poder
 
-Os prompts 14 e 16 a 21 já foram gerados e estão no jogo. Faltam o 15 (molduras) e os 22 e 23 (Bento de armadura andando e atacando) e os 24 a 27 (abertura, Clara, fagulhas e objetos da mata e da masmorra).
+Os prompts 14 e 16 a 21 já foram gerados e estão no jogo. Faltam o 15 (molduras) e os 22 e 23 (Bento de armadura andando e atacando) e os 24 a 28 (abertura, Clara, fagulhas, objetos da mata e da masmorra e moradores).
 
 ### 14. Ícones dos botões e da vida
 
@@ -344,6 +344,20 @@ Create 10 separate objects in 2 rows of 5, evenly spaced, not touching, high top
 9. pile of old bones and burned wood
 10. closed iron gate between two short stone pillars
 Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
+```
+
+### 28. Moradores da vila
+
+Hoje os moradores são o Bento com outras cores. Anexe a folha do Bento (prompt 8).
+
+```
+Using the attached Bento sheet only as style, scale and pixel size reference, create 5 different villagers of a cold mountain village, in one single row, evenly spaced, full body, facing the viewer, feet on the same line, not touching:
+1. Tomé, a broad strong blacksmith about 45 years old, short black beard, leather apron, rolled-up sleeves, strong hands
+2. Rosa, a seamstress about 35 years old, red hair in a bun, wine-colored dress, blue thread and a needle in her hand
+3. Nico, a restless blond boy about 9 years old, green patched vest, short pants, big smile, 70% of the height of the adults
+4. Jacinta, a street vendor about 50 years old, dark hair under a yellow headscarf, colorful shawl, big shoulder bag
+5. a wooden market stall with a red and cream striped awning, potions and pots on the counter
+Each person must have a clearly different body shape and silhouette. Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
 ```
 
 ## Aprovar e corrigir

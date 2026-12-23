@@ -168,7 +168,7 @@ grupo('14-icones', 'verde', 8, {**lin(['i_martelo', 'i_bota', 'i_sino', 'i_poder
       **lin(['i_pocao', 'i_bolsa'], [40, 430, 890], 455, 887)}, 40)
 grupo('14-icones', 'verde', 21, lin(['i_vida', 'i_vazio'], [890, 1325, 1774], 455, 887), 12)
 grupo('16-itens', 'verde', 8, {**lin(['i_luvas', 'i_casaco', 'i_botas'], [0, 510, 1020, 1536], 0, 520), **lin(['i_capuz', 'i_fita', 'i_guizo'], [0, 520, 1040, 1536], 530, 1024)}, 48)
-for k, cor in (('i_badalo', (1.12, .84, .3)), ('i_dente', (1.15, .42, .3)), ('i_gota', (.42, .78, 1.2))):      # o amuleto de prata em outras cores
+for k, cor in (('i_badalo', (1.12, .84, .3)), ('i_dente', (1.15, .42, .3)), ('i_gota', (.42, .78, 1.2)), ('i_trevo', (.5, 1.05, .5))):      # o amuleto de prata em outras cores
     s, a = pecas['i_guizo']; s = s.copy(); v = s[..., :3].astype(int); m = (v.max(2)-v.min(2) < 26) & (v.max(2) > 60)
     s[m, :3] = (v[m].mean(1, keepdims=True)*np.array(cor)).clip(0, 255).astype(np.uint8); pecas[k] = (s, a)
 grupo('18-moveis', 'magenta', 7.5, {**lin(['bau', 'bauab', 'pote', 'cacos', 'cama'], [40, 410, 820, 1170, 1560, 1983], 0, 400),
@@ -196,10 +196,27 @@ for pre, base in (('ad', 'Ap2'), ('af', 'Ap0'), ('ac', 'Ap4'), ('ax', 'Ap3')):
         pecas[f'A{pre}{i}'] = (s, a)
 for k in ('g0', 'g1', 'g2', 'rola', 'dor'): s = pecas[k][0].copy(); luva(s); pecas['A'+k] = (s, pecas[k][1])
 
+# ---------- PROVISÓRIO: moradores feitos do Bento sem o martelo, em outras cores, até chegar a arte do prompt 28 ----------
+base, ab = pecas['p0']; H, W = base.shape[:2]
+corpo = base.copy(); corpo[:, :int(ab)-9] = 0; corpo[int(H*.27):int(H*.5), :int(ab)-8] = 0
+def morador(cabelo, roupa, barra, pele=1):
+    s = corpo.copy(); v = s[..., :3].astype(int); r, g, b = v[..., 0], v[..., 1], v[..., 2]; on = s[..., 3] > 0; yy = np.arange(H)[:, None]; lum = v.sum(2)
+    azul = on & (b > r+8) & (lum > 90); malva = on & (r > g+18) & (b > g+6) & (yy > H*.28) & (lum > 150); cab = on & (yy < H*.36) & (r > b+6) & (lum > 80) & (lum < 330)
+    for m, c in ((azul, roupa), (malva, barra), (cab, cabelo)):
+        q = lum[m][:, None]/max(1, np.median(lum[m])); s[m, :3] = (np.array(c)*q.clip(.45, 1.5)).clip(0, 255).astype(np.uint8)
+    ys, xs = np.where(s[..., 3] > 0); return s[ys.min():ys.max()+1, xs.min():xs.max()+1], float(ab-xs.min())
+pecas['n_tome'] = morador((70, 66, 72), (122, 78, 52), (70, 50, 46))
+pecas['n_rosa'] = morador((176, 92, 58), (150, 72, 104), (226, 190, 160))
+pecas['n_nico'] = morador((196, 150, 84), (84, 128, 92), (214, 178, 96))
+pecas['n_jacinta'] = morador((48, 40, 58), (196, 140, 62), (120, 60, 70))
+yy, xx = np.mgrid[0:14, 0:12]; d = np.hypot((xx-5.5)/5.6, (yy-6.5)/6.6); m = np.zeros((14, 12, 4), np.uint8)          # moeda
+m[d < 1] = [74, 44, 24, 255]; m[d < .82] = [242, 193, 78, 255]; m[(d < .82) & (xx+yy > 14)] = [201, 138, 44, 255]; m[4:10, 5:7] = [150, 96, 34, 255]; m[3:5, 3:5] = [255, 241, 196, 255]
+pecas['moeda'] = (m, 6.0)
+
 # ---------- mapas da mata e da masmorra: o jogo usa estes mesmos números para saber onde dá para andar ----------
 # mata: caminhos [x1, y1, x2, y2, meia largura]; clareira = começo e fim no mesmo ponto. gruta: salas [x1, y1, x2, y2]
 MATA = [[22, 47.5, 22, 36, 1.7], [22, 36, 22, 36, 3.7], [22, 36, 11, 32, 1.5], [10, 32, 10, 32, 3.4], [22, 36, 32, 30, 1.5], [32, 30, 32, 30, 3.8],
-        [32, 30, 31, 22, 1.5], [31, 22, 22, 20, 1.5], [22, 19.5, 22, 19.5, 3.9], [10, 32, 8, 25, 1.4], [8, 25, 12, 20, 1.4], [12, 20, 22, 20, 1.5],
+        [32, 30, 31, 22, 1.5], [31, 22, 22, 20, 1.5], [22, 19.5, 22, 19.5, 5], [10, 32, 8, 25, 1.4], [8, 25, 12, 20, 1.4], [12, 20, 22, 20, 1.5],
         [12, 20, 9, 14, 1.4], [9, 13.5, 9, 13.5, 3.3], [22, 19.5, 24, 12, 1.4], [24, 12, 24, 8, 1.6], [24, 7.5, 24, 7.5, 3.8]]
 GRUTA = [[11.2, 43, 14.8, 49.5], [6.5, 36, 19.5, 44], [2, 38.6, 7.5, 41.2], [-4, 36.5, 3, 43], [11.2, 31, 14.8, 37], [5.5, 22.5, 20.5, 32],
          [19.5, 26, 24.5, 28.6], [23.5, 23.5, 30, 31], [11.2, 17.5, 14.8, 23.5]]

@@ -42,9 +42,12 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 - **Grande Badalada:** o dano também enche o poder. Cheio, ele tira 15% da vida total do gigante. Com o fogo aceso, os golpes comuns tiram só 20% do normal.
 - **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). Luvas e casaco estão nas casas, e as botas, na mata. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
 - **Bônus de nível:** a cada nível, o jogo para e o jogador escolhe um de três bônus sorteados entre oito.
-- **Amuletos:** quatro, um por vez, cada um com ganho e custo. Um na vila, um baú na mata, um da chama guardiã e um na masmorra.
+- **Amuletos:** cinco, um por vez, cada um com ganho e custo. Um na vila, um baú na mata, um da chama guardiã, um na masmorra e um na loja.
+- **Moradores:** Tomé, Rosa e Nico perderam um objeto na mata ou na masmorra. Devolver rende forja, um coração ou moedas. Depois que Brasa cai, eles esquecem as histórias.
+- **Moedas, loja e forja:** potes, fagulhas, baús e a guardiã soltam moedas. Jacinta vende poção, óleo de sino, mapa e um amuleto. Tomé melhora o martelo três vezes; a última pede a Brasa viva da guardiã.
+- **Fogueiras:** também levam Bento de volta à vila, e a da vila leva à última usada.
 - **Abertura:** seis cenas com texto e música antes do capítulo 1, que podem ser puladas.
-- **Mata dos Sinos:** caminho em laço com baús, fagulhas, fogueiras de descanso e a chama guardiã, que ensina a regra de Brasa em pequeno: sino atrai, água apaga.
+- **Mata dos Sinos:** caminho em laço com baús, fagulhas, fogueiras de descanso e a chama guardiã, um chefe menor em tempo real. O martelo fere sempre; a água só a deixa tonta, com dano em dobro. Golpes: onda em volta, bolas de fogo e investida. Com metade da vida, chama duas fagulhas.
 - **Masmorra:** dois salões, duas salas laterais e um enigma de três sinos cuja ordem está escrita em uma pedra.
 - **Segunda fase de Brasa:** com metade da vida ela salta sobre o jogador, investe duas vezes e o chão pega fogo.
 - **Poções e potes:** potes quebráveis dão poção ou XP. A poção cura dois corações.
