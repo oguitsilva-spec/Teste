@@ -21,6 +21,11 @@ def fundo(im, tipo):
     if tipo == 'verde': return g - np.maximum(r, b) > 14
     if tipo == 'sino': return g-r > 90
     if tipo == 'magenta': return np.minimum(r, b) - g > 45
+    if tipo == 'rosa':                                          # magenta, mas preserva flores e panos roxos: a franja só sai se encostar no fundo
+        v = np.minimum(r, b) - g; m = v > 130
+        for _ in range(5):
+            n = m.copy(); n[1:] |= m[:-1]; n[:-1] |= m[1:]; n[:, 1:] |= m[:, :-1]; n[:, :-1] |= m[:, 1:]; m = n & (v > 45)
+        return m
     perto = im.max(2) < 14 if tipo == 'preto' else np.abs(im - np.array([192, 192, 194])).max(2) < 14   # cinza: só o que encosta na borda
     m = np.zeros_like(perto); m[0] = perto[0]; m[-1] = perto[-1]; m[:, 0] = perto[:, 0]; m[:, -1] = perto[:, -1]
     while True:
@@ -196,19 +201,14 @@ for pre, base in (('ad', 'Ap2'), ('af', 'Ap0'), ('ac', 'Ap4'), ('ax', 'Ap3')):
         pecas[f'A{pre}{i}'] = (s, a)
 for k in ('g0', 'g1', 'g2', 'rola', 'dor'): s = pecas[k][0].copy(); luva(s); pecas['A'+k] = (s, pecas[k][1])
 
-# ---------- PROVISÓRIO: moradores feitos do Bento sem o martelo, em outras cores, até chegar a arte do prompt 28 ----------
-base, ab = pecas['p0']; H, W = base.shape[:2]
-corpo = base.copy(); corpo[:, :int(ab)-9] = 0; corpo[int(H*.27):int(H*.5), :int(ab)-8] = 0
-def morador(cabelo, roupa, barra, pele=1):
-    s = corpo.copy(); v = s[..., :3].astype(int); r, g, b = v[..., 0], v[..., 1], v[..., 2]; on = s[..., 3] > 0; yy = np.arange(H)[:, None]; lum = v.sum(2)
-    azul = on & (b > r+8) & (lum > 90); malva = on & (r > g+18) & (b > g+6) & (yy > H*.28) & (lum > 150); cab = on & (yy < H*.36) & (r > b+6) & (lum > 80) & (lum < 330)
-    for m, c in ((azul, roupa), (malva, barra), (cab, cabelo)):
-        q = lum[m][:, None]/max(1, np.median(lum[m])); s[m, :3] = (np.array(c)*q.clip(.45, 1.5)).clip(0, 255).astype(np.uint8)
-    ys, xs = np.where(s[..., 3] > 0); return s[ys.min():ys.max()+1, xs.min():xs.max()+1], float(ab-xs.min())
-pecas['n_tome'] = morador((70, 66, 72), (122, 78, 52), (70, 50, 46))
-pecas['n_rosa'] = morador((176, 92, 58), (150, 72, 104), (226, 190, 160))
-pecas['n_nico'] = morador((196, 150, 84), (84, 128, 92), (214, 178, 96))
-pecas['n_jacinta'] = morador((48, 40, 58), (196, 140, 62), (120, 60, 70))
+# ---------- moradores, Clara, fagulhas, chama guardiã e objetos da mata ----------
+grupo('28-moradores', 'rosa', 6.5, {'n_tome': ((40, 60, 400, 640), 'cabeca'), 'n_rosa': ((460, 60, 730, 640), 'cabeca'), 'n_nico': ((820, 180, 1050, 640), 'cabeca'), 'n_jacinta': ((1120, 90, 1470, 640), 'cabeca')}, 56)
+grupo('28-moradores', 'rosa', 6.5, {'banca': ((1520, 100, 1980, 640), None)}, 40)
+grupo('25-clara', 'verde', 7.41, {f'cl{i}': (((100, 430, 760, 1040, 1450, 1774)[i], 200, (330, 660, 1000, 1370, 1774)[i], 780), None) for i in range(5)}, 28)
+grupo('26-fagulhas-guardia', 'verde', 8.4, {**{f'fg{i}': ((a, 400, b, 640), None) for i, (a, b) in enumerate([(20, 200), (230, 400), (440, 610), (660, 850)])},
+      'gu0': ((860, 120, 1262, 640), None), 'gu1': ((1264, 120, 1650, 640), None), 'gux': ((1655, 120, 1990, 640), None)}, 24, True)
+grupo('27-objetos-mata', 'rosa', 6.4, {'caverna': ((0, 60, 430, 410), None), 'estela': ((440, 60, 690, 410), None), 'seca': ((705, 50, 1085, 410), None), 'tronco': ((1090, 180, 1410, 400), None),
+      'arbusto': ((1440, 180, 1730, 390), None), 'placa': ((80, 540, 310, 810), None), 'estatua': ((715, 460, 1020, 830), None), 'ossos': ((1060, 610, 1370, 810), None), 'grade': ((1395, 540, 1750, 810), None)}, 48, True)
 yy, xx = np.mgrid[0:14, 0:12]; d = np.hypot((xx-5.5)/5.6, (yy-6.5)/6.6); m = np.zeros((14, 12, 4), np.uint8)          # moeda
 m[d < 1] = [74, 44, 24, 255]; m[d < .82] = [242, 193, 78, 255]; m[(d < .82) & (xx+yy > 14)] = [201, 138, 44, 255]; m[4:10, 5:7] = [150, 96, 34, 255]; m[3:5, 3:5] = [255, 241, 196, 255]
 pecas['moeda'] = (m, 6.0)
@@ -259,11 +259,13 @@ TRA.mkdir(exist_ok=True)
 Image.fromarray(folha).save(TRA/'folha.png', optimize=True); chao.save(TRA/'chao-vila.png', optimize=True)
 chao_mata.save(TRA/'chao-mata.png', optimize=True); chao_gruta.save(TRA/'chao-gruta.png', optimize=True)
 Image.open(ORI/'03-escala.webp').convert('RGB').resize((470, 836), Image.Resampling.LANCZOS).save(TRA/'capa.webp', quality=78, method=6)
+for i, c in enumerate('abcdef'):                                                                         # cenas da abertura
+    arq = next(ORI.glob(f'24{c}-*.webp')); Image.open(arq).convert('RGB').resize((836, 470), Image.Resampling.LANCZOS).save(TRA/f'cena-{i}.webp', quality=80, method=6)
 dados = {'pos': pos, 'nucleo': nucleo, 'chao': [X0, Y0, X1-X0, Y1-Y0],
          'mapas': {'mata': MATA, 'gruta': GRUTA}, 'cmata': [CM[0], CM[1], CM[2]-CM[0], CM[3]-CM[1]], 'cgruta': [CG[0], CG[1], CG[2]-CG[0], CG[3]-CG[1]]}
 (TRA/'folha.json').write_text(json.dumps(dados))
 uri = lambda n, t: f'data:image/{t};base64,'+base64.b64encode((TRA/n).read_bytes()).decode()
-bloco = 'const ARTE='+json.dumps({**dados, 'folha': uri('folha.png', 'png'), 'vila': uri('chao-vila.png', 'png'), 'mata': uri('chao-mata.png', 'png'), 'gruta': uri('chao-gruta.png', 'png'), 'capa': uri('capa.webp', 'webp')}, separators=(',', ':'))+';'
+bloco = 'const ARTE='+json.dumps({**dados, 'folha': uri('folha.png', 'png'), 'vila': uri('chao-vila.png', 'png'), 'mata': uri('chao-mata.png', 'png'), 'gruta': uri('chao-gruta.png', 'png'), 'capa': uri('capa.webp', 'webp'), 'cenas': [uri(f'cena-{i}.webp', 'webp') for i in range(6)]}, separators=(',', ':'))+';'
 html = JOGO.read_text(encoding='utf-8')
 novo, n = re.subn(r'(/\*ARTE:inicio\*/).*?(/\*ARTE:fim\*/)', lambda m: m[1]+bloco+m[2], html, flags=re.S)
 if n: JOGO.write_text(novo, encoding='utf-8')
