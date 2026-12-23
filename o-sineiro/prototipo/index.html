@@ -94,7 +94,7 @@ const {PI,sin,cos,hypot,atan2,min,max,abs,random}=Math,TAU=PI*2;
 /* ---------- ajustes de equilíbrio: mexa aqui ---------- */
 const T={vida:5,vel:4.6,esquiva:.34,esquivaEspera:.75,sinoEspera:3.5,golpe:[10,10,20],vidaBrasa:1900,apagado:6.5,fraco:3.2,investida:13,aguaVolta:9,vidaGuarda:1100,/* chama guardiã */ forja:.1,/* dano a mais por melhoria do martelo */ acesa:.2,/* parte do golpe que fere Brasa com o fogo aceso */ folga:1.4,/* segundos sem levar dano depois de um golpe */
  poder:.15,poderConjunto:.2,/* parte da vida total de Brasa que o poder tira */ cargaPorDano:.13,cargaPerfeita:14,/* a barra de poder vai até 100 */
- xpNivel:n=>60+45*(n-1),danoNivel:.06,nivelMax:10,pocoes:1,pocoesMax:3,pocaoCura:2};
+ xpNivel:n=>110+80*(n-1),danoNivel:.06,nivelMax:10,pocoes:1,pocoesMax:3,pocaoCura:2};
 const ITENS={luvas:['Luvas do ferreiro','+25% de dano'],casaco:['Casaco reforçado','+2 corações'],botas:['Botas de vento','Anda 12% mais rápido e esquiva com mais frequência'],capuz:['Capuz do sineiro','Sino volta 30% mais rápido e o poder enche 25% mais']};
 /* progresso do jogador: é isto que fica salvo */
 /* amuletos: um por vez, sempre com ganho e custo */
@@ -102,7 +102,7 @@ const AMU={guizo:['Guizo de Clara','Cura 1 coração quando Brasa se apaga. 10% 
 /* bônus ao subir de nível: [nome, texto, ícone, quantas vezes pode repetir] */
 const BONUS={forca:['Martelo pesado','+12% de dano','i_martelo',9],vida:['Coração da serra','+1 coração','i_vida',3],agil:['Passo leve','Anda 6% mais rápido e esquiva mais vezes','i_bota',3],sino:['Eco longo','O ponto fraco fica aberto por mais tempo','i_sino',3],poder:['Voz do sino','A Grande Badalada tira mais 3% da vida do gigante','i_poder',3],sede:['Sangue quente','O poder enche 20% mais rápido','bola',3],erva:['Ervas da serra','Poções curam mais 1 coração e cabe mais uma na mochila','i_pocao',2],teima:['Teimosia','Uma vez por luta, você se levanta com 2 corações','i_fita',1]};
 const novoG=()=>({nivel:1,xp:0,eq:{},pocoes:T.pocoes,potes:{},am:{},usa:'',bonus:{},pend:0,feito:{},pouso:null,moedas:0,forja:0,brasa:0,oleo:0,mapa:0,extra:0,ped:{}});
-let G=novoG(),carga=0,pod=0,lento=0,bolsa=false,casa=null,pocIni=T.pocoes;
+let G=novoG(),carga=0,cargaIni=0,pod=0,lento=0,bolsa=false,casa=null,pocIni=T.pocoes;
 const bo=k=>G.bonus[k]||0,usa=k=>G.usa==k,tem=k=>G.eq[k]||G.am[k];
 const vidaMax=()=>T.vida+(G.eq.casaco?2:0)+bo('vida')+G.extra-(usa('dente')?2:0)-(usa('trevo')?1:0),tPoc=()=>T.pocoesMax+bo('erva'),tCura=()=>usa('badalo')?1:T.pocaoCura+bo('erva'),nItens=()=>Object.keys(G.eq).length,conjunto=()=>nItens()==4;
 const forca=()=>(1+(G.nivel-1)*T.danoNivel)*(G.eq.luvas?1.25:1)*(1+.12*bo('forca'))*(1+T.forja*G.forja)*(usa('dente')?1.4:usa('guizo')?.9:1),tPoder=()=>(conjunto()?T.poderConjunto:T.poder)+.03*bo('poder');
@@ -190,7 +190,7 @@ function fechaPainel(){som('fecha');painel=null;bolsa=false;$('painel').hidden=t
 const paga=(v,f)=>{if(G.moedas<v)return;G.moedas-=v;som('compra');f();salva()};
 function loja(){abrePainel('Banca da Jacinta',()=>`Você tem ${G.moedas} moedas.`,()=>[
  ['i_pocao','Poção',`Cura ${tCura()} corações. Você tem ${G.pocoes} de ${tPoc()}`,'12 moedas',G.moedas>=12&&G.pocoes<tPoc(),()=>paga(12,()=>G.pocoes++)],
- ['i_poder','Óleo de sino',G.oleo?'Guardado para a próxima luta de gigante':'A próxima luta de gigante começa com meio poder','25 moedas',!G.oleo&&G.moedas>=25,()=>paga(25,()=>G.oleo=1)],
+ ['i_poder','Óleo de sino',G.oleo?'Guardado para a próxima luta de gigante':'Soma meia barra de poder na próxima luta de gigante','25 moedas',!G.oleo&&G.moedas>=25,()=>paga(25,()=>G.oleo=1)],
  ['i_bolsa','Mapa rabiscado',G.mapa?'Você já tem. Setas douradas apontam o que falta achar':'Setas douradas apontam baús e objetos perdidos','20 moedas',!G.mapa&&G.moedas>=20,()=>paga(20,()=>G.mapa=1)],
  ['i_trevo','Trevo de lata',G.am.trevo?'Você já tem. Troque de amuleto na mochila':'Amuleto. '+AMU.trevo[1],'45 moedas',!G.am.trevo&&G.moedas>=45,()=>paga(45,()=>G.am.trevo=1)]])}
 const FORJA=[0,30,60,90];
@@ -430,12 +430,15 @@ function abreEscolha(){const l=Object.keys(BONUS).filter(k=>bo(k)<BONUS[k][3]);f
 function escolhe(i){const k=escolha[i];G.bonus[k]=bo(k)+1;G.pend--;escolha=null;$('sobe').hidden=true;if(k=='vida')P.hp++;P.inv=max(P.inv,.8);som('item');if(mode=='walk')salva()}
 function pocao(){if(talk||bolsa||mode!='fight'&&mode!='walk'||pod>0)return;if(!G.pocoes)return tip('Sem poções. Quebre potes para achar mais.',2);if(P.hp>=vidaMax())return tip('Você já está com a vida cheia',1.5);G.pocoes--;P.hp=min(vidaMax(),P.hp+tCura());puff(P.x,P.y,1,'#ff8f9a',12,1.5);som('pocao');if(mode=='walk')salva()}
 /* poder: tira uma parte fixa da vida total, mesmo com o fogo aceso */
-function poder(){if(talk||bolsa||escolha||pod>0||mode!='fight'||P.hp<=0)return;if(carga<100)return tip('O poder enche quando você causa dano',1.8);carga=0;pod=1.5;shots=[];P.inv=2;P.dod=0;P.ac=0;P.f=atan2(B.y-P.y,B.x-P.x);som('carrega');tip('Grande Badalada!',1.4)}
+function poder(){if(talk||bolsa||escolha||pod>0||mode!='fight'&&mode!='walk'||P.hp<=0)return;if(carga<100)return tip('O poder enche quando você causa dano',1.8);const l=mode=='fight'?[B]:casa?[]:[guarda,...fags].filter(c=>c&&dist(c.x,c.y)<7);if(!l.length)return tip('Poder pronto! Chegue perto de um inimigo para usar.',2);alvo=l[0]==guarda||l[0]==B?l[0]:l.sort((a,b)=>dist(a.x,a.y)-dist(b.x,b.y))[0];carga=0;pod=1.5;shots=[];P.inv=2;P.dod=0;P.ac=0;P.f=atan2(alvo.y-P.y,alvo.x-P.x);som('carrega');tip('Grande Badalada!',1.4)}
+let alvo=B;
+/* o poder na mata e na masmorra: apaga as fagulhas em volta e tira da guardiã a mesma porcentagem que tira de um gigante */
+function badaladaMata(){const {x,y}=alvo;quake(.9);som('badalada');puff(x,y,1.5,'#f2c14e',40,4,1);for(const v of [7,11,15])rings.push({x,y,r:1,v,m:7,c:'#f2c14e'});for(const f of [...fags])if(hypot(f.x-x,f.y-y)<7)apagaFag(f);const c=guarda;if(!c||hypot(c.x-x,c.y-y)>7)return;const v=Math.round(c.mx*tPoder());c.hp-=v;c.fl=.2;num(c.x,c.y,v,'#f2c14e');ganhaXP(v/12);if(c.hp<=0)return apagaGuarda();if(c.st!='tonta'){c.st='descansa';c.t=1.4}}
 function badalada(){const v=Math.round(T.vidaBrasa*tPoder());B.hp-=v;B.flash=.2;num(B.x,B.y,v,'#f2c14e');ganhaXP(v/10);quake(.9);som('badalada');puff(B.x,B.y,1.5,'#f2c14e',40,4,1);for(const v of [7,11,15])rings.push({x:B.x,y:B.y,r:1,v,m:9,c:'#f2c14e'});if(B.hp<=0)return die();if(B.wet<=0){B.st='rest';B.t=1.4;B.call=0}}
 /* esquiva no último instante: câmera lenta e carga de poder */
 function perfeita(){if(P.dod<=0||P.perf)return;P.perf=1;lento=.45;enche(T.cargaPerfeita);nums.push({x:P.x,y:P.y,z:2.2,t:'Perfeita!',c:'#8fd6ff',l:.9});som('perfeita')}
 /* ---------- salvamento no próprio aparelho ---------- */
-const estado=()=>({G,won,got,falls,tries,metOld,open:open>0,onde:[area,...(casa?[casa.px,casa.py+.35]:mode=='walk'?[P.x,P.y]:area=='gruta'?[13,23.4]:[ENTRA[area][0],ENTRA[area][1]])]});
+const estado=()=>({G,carga:mode=='fight'||mode=='menu'?cargaIni:carga,won,got,falls,tries,metOld,open:open>0,onde:[area,...(casa?[casa.px,casa.py+.35]:mode=='walk'?[P.x,P.y]:area=='gruta'?[13,23.4]:[ENTRA[area][0],ENTRA[area][1]])]});
 const CH='o-sineiro-1';let podeSalvar=true;
 function salva(){if(podeSalvar)try{localStorage.setItem(CH,JSON.stringify(estado()))}catch(e){}}
 const salvo=()=>{try{return JSON.parse(localStorage.getItem(CH))}catch(e){return null}};
@@ -444,7 +447,7 @@ const comeca=()=>{snd();$('menu').hidden=true;mode='walk';P.hp=vidaMax();povoa()
 const abre=()=>{snd();$('menu').hidden=true;hq={i:0,t:0,n:0};mode='hist';$('hist').hidden=false;$('cap').hidden=true;$('htx').hidden=false;ui()};let hq={i:0,t:0,n:0};
 $('go').onclick=abre;
 {const d=salvo();if(d&&d.G){$('go').textContent='Continuar';const b=document.createElement('button');b.className='alt';b.textContent='Novo jogo';b.onclick=()=>{try{localStorage.removeItem(CH)}catch(e){}abre()};$('mB').append(b);$('go').onclick=()=>{G={...novoG(),...d.G};volta(d);comeca()}}}
-function volta(d){won=!!d.won;got=!!d.got;falls=d.falls||0;tries=d.tries||0;metOld=!!d.metOld;if(d.open){open=1;next=3;stones.forEach(s=>s.on=1)}if(won)B.st='gone';if(G.feito.gruta){openG=1;nextG=3;sinosG.forEach(s=>s.on=1)}if(G.feito.guarda&&!G.am.dente)G.am.dente=1;if(d.onde&&!won){[area,P.x,P.y]=d.onde;if(area=='gruta'&&P.y<19)P.y=23.4}povoa()}
+function volta(d){carga=d.carga||0;won=!!d.won;got=!!d.got;falls=d.falls||0;tries=d.tries||0;metOld=!!d.metOld;if(d.open){open=1;next=3;stones.forEach(s=>s.on=1)}if(won)B.st='gone';if(G.feito.gruta){openG=1;nextG=3;sinosG.forEach(s=>s.on=1)}if(G.feito.guarda&&!G.am.dente)G.am.dente=1;if(d.onde&&!won){[area,P.x,P.y]=d.onde;if(area=='gruta'&&P.y<19)P.y=23.4}povoa()}
 /* ---------- abertura: a história antes do jogo ---------- */
 const HIST=['Quando o mundo era jovem, cinco gigantes nasceram. Um para cada era.','No alto da serra ficou uma vila. Toda noite, Bento tocava o sino, e todos sabiam que estava tudo bem.','Bento tinha uma irmã, Clara. Ela corria na frente e ria mais alto que o sino.','Uma manhã, a cama dela estava vazia. E ninguém na vila lembrava que Clara tinha existido.','Naquela noite, uma voz falou de dentro do sino: “Silencie os cinco gigantes, e eu devolvo sua irmã.”','Bento não perguntou quem eram os gigantes. Devia ter perguntado.'];
 function avancaHist(){if(mode!='hist')return;if(hq.i>=HIST.length)return fimHist();const l=HIST[hq.i].length;if(hq.n<l){hq.n=l;return}hq.i++;hq.t=hq.n=0;if(hq.i>=HIST.length){$('cap').hidden=false;$('htx').hidden=true;bell(.7)}else if(hq.i==4)bell(.5)}
@@ -462,8 +465,8 @@ function cenaHist(){const i=hq.i,t=hq.t,ret=H>W;g.fillStyle='#0c0a12';g.fillRect
 /* ---------- fagulhas: pedaços de fogo soltos pela mata e pela masmorra ---------- */
 function fere(dx,dy){hurt(dx,dy)}
 function apagaFag(f,agua){if(!f.tmp)G.feito[f.id]=1;solta(f.x,f.y,f.tmp?1:3+random()*3|0);fags=fags.filter(o=>o!=f);puff(f.x,f.y,.6,agua?'#dfe9f2':'#ff9b3d',14,2.4);som(agua?'chia':'apaga');nums.push({x:f.x,y:f.y,z:1.4,t:'+15 XP',c:'#8fd6ff',l:1.2});ganhaXP(15);salva()}
-function bate(){let m=null,d=2.5;for(const f of fags){const k=dist(f.x,f.y);if(k<d){d=k;m=f}}if(guarda&&dist(guarda.x,guarda.y)<3){const c=guarda,b=c.st=='tonta',v=Math.round(T.golpe[P.combo]*forca()*(b?2:1));P.f=atan2(c.y-P.y,c.x-P.x);c.hp-=v;c.fl=.1;num(c.x,c.y-.4,v,b?'#f2c14e':'#fff');puff((c.x+P.x)/2,(c.y+P.y)/2,1,b?'#f2c14e':'#ffb04a',6,2.4);som(b?'critico':'acerta');quake(P.combo==2?.2:.08);ganhaXP(v/12);if(c.hp<=0)apagaGuarda();return 1}
- if(!m)return;P.f=atan2(m.y-P.y,m.x-P.x);const v=Math.round(T.golpe[P.combo]*forca());m.hp-=v;m.fl=.1;m.x+=cos(P.f)*.9;m.y+=sin(P.f)*.9;nums.push({x:m.x,y:m.y,z:1.3,t:v,c:'#fff',l:.7});som('acerta');if(m.hp<=0)apagaFag(m);return 1}
+function bate(){let m=null,d=2.5;for(const f of fags){const k=dist(f.x,f.y);if(k<d){d=k;m=f}}if(guarda&&dist(guarda.x,guarda.y)<3){const c=guarda,b=c.st=='tonta',v=Math.round(T.golpe[P.combo]*forca()*(b?2:1));P.f=atan2(c.y-P.y,c.x-P.x);c.hp-=v;c.fl=.1;num(c.x,c.y-.4,v,b?'#f2c14e':'#fff');puff((c.x+P.x)/2,(c.y+P.y)/2,1,b?'#f2c14e':'#ffb04a',6,2.4);som(b?'critico':'acerta');quake(P.combo==2?.2:.08);ganhaXP(v/12);enche(v*T.cargaPorDano);if(c.hp<=0)apagaGuarda();return 1}
+ if(!m)return;P.f=atan2(m.y-P.y,m.x-P.x);const v=Math.round(T.golpe[P.combo]*forca());m.hp-=v;m.fl=.1;m.x+=cos(P.f)*.9;m.y+=sin(P.f)*.9;nums.push({x:m.x,y:m.y,z:1.3,t:v,c:'#fff',l:.7});som('acerta');enche(v*T.cargaPorDano);if(m.hp<=0)apagaFag(m);return 1}
 function fagulhas(dt){const po=LUGAR[area].pocas;for(const f of [...fags]){f.a+=dt;f.fl-=dt;f.ch-=dt;const d=dist(f.x,f.y),longe=hypot(P.x-f.hx,P.y-f.hy);let tx=f.hx+cos(f.a*.9)*1.1,ty=f.hy+sin(f.a*1.3)*.8,v=1.4;if(d<4.6&&longe<7||f.ch>0){tx=P.x;ty=P.y;v=f.ch>0?4.6:2.3}if(f.t>0){f.t-=dt;v=-1.8;tx=P.x;ty=P.y}const l=hypot(tx-f.x,ty-f.y)||1;if(l>.1){f.x+=(tx-f.x)/l*v*dt;f.y+=(ty-f.y)/l*v*dt}
   if(po.some(p=>hypot(p[0]-f.x,p[1]-f.y)<1.3)){apagaFag(f,1);continue}if(d<.75&&f.t<=0){f.t=.9;hurt((P.x-f.x)/(d||1)*.6,(P.y-f.y)/(d||1)*.6)}}
  if(guarda)chama(dt)}
@@ -508,7 +511,7 @@ function chat(){old.f=atan2(P.y-old.y,P.x-old.x);
 function hurt(kx,ky){if(mode!='fight'&&mode!='walk'||pod>0)return;if(P.dod>0)return perfeita();if(P.inv>0)return;P.hp--;P.inv=T.folga;P.hit=.25;P.vx+=kx*11;P.vy+=ky*11;quake(.35);som('dano');puff(P.x,P.y,1,'#e8485a',8);if(P.hp<=0&&mode=='walk')return som('caiu'),desmaia();if(P.hp<=0&&bo('teima')&&!teimou){teimou=true;P.hp=2;P.inv=2.5;bell(.8);nums.push({x:P.x,y:P.y,z:2.4,t:'Teimosia!',c:'#f2c14e',l:1.5});return}if(P.hp<=0){falls++;const bebeu=G.pocoes;G.pocoes=max(G.pocoes,min(pocIni,1));salva();G.pocoes=bebeu;fightEnd=time;som('caiu');
   const first=!ad;menu('Bento caiu',B.hp<T.vidaBrasa*.5?'Brasa já estava pela metade. Ela também sente.':'Brasa volta a dormir. O sino ainda está na sua mão.','Queda número '+falls+'. Seu XP e seus itens continuam com você. '+(first?'No jogo final, continuar custaria um vídeo opcional. Aqui é de graça.':''),[['Tentar de novo',()=>{$('menu').hidden=true;startFight()}],...(first?[['Continuar com 2 corações',()=>{ad=true;P.hp=2;P.inv=2.5;pod=0;$('menu').hidden=true;shots=[];mode='fight';ui()},1]]:[])])}}
 let fightEnd=0,teimou=false,fogos=[];
-function startFight(){if(tries&&!G.pocoes)G.pocoes=min(1,pocIni);pocIni=G.pocoes;tries++;casa=null;area='gruta';teimou=false;fogos=[];fags=[];guarda=null;recolhe();carga=G.oleo?50:0;G.oleo=0;pod=lento=0;Object.assign(P,{x:13,y:16.8,hp:vidaMax(),inv:1,dod:0,dc:0,bc:0,ac:0,ct:0,vx:0,vy:0,f:-PI/2});Object.assign(B,{x:13,y:7,hp:T.vidaBrasa,st:'idle',t:1.2,wet:0,weak:0,call:0,f:PI/2,f2:0,z:0,duas:0,ft:3});pools.forEach(p=>p.t=0);shots=[];rings=[];fightT=0;ad=false;bumps=0;mode='fight';ui();som('rugido')}
+function startFight(){if(tries&&!G.pocoes)G.pocoes=min(1,pocIni);pocIni=G.pocoes;tries++;casa=null;area='gruta';teimou=false;fogos=[];fags=[];guarda=null;recolhe();if(mode!='menu')cargaIni=min(100,carga+(G.oleo?50:0));carga=cargaIni;G.oleo=0;pod=lento=0;Object.assign(P,{x:13,y:16.8,hp:vidaMax(),inv:1,dod:0,dc:0,bc:0,ac:0,ct:0,vx:0,vy:0,f:-PI/2});Object.assign(B,{x:13,y:7,hp:T.vidaBrasa,st:'idle',t:1.2,wet:0,weak:0,call:0,f:PI/2,f2:0,z:0,duas:0,ft:3});pools.forEach(p=>p.t=0);shots=[];rings=[];fightT=0;ad=false;bumps=0;mode='fight';ui();som('rugido')}
 function die(){B.hp=0;B.st='dead';B.t=0;B.weak=0;B.z=0;mode='win';tm=0;shots=[];fogos=[];ui();quake(.8);som('vitoria')}
 function finish(){const m=fightT|0,t=(m/60|0)+' min '+String(m%60).padStart(2,'0')+' s',txt=`O Sineiro, protótipo: venci Brasa em ${t}, com ${falls} queda(s) e ${tries} tentativa(s). Lembrança escondida: ${got?'encontrada':'não encontrada'}.`;
  menu('Um gigante a menos','A voz no sino agradece. Faltam quatro. Bento não percebe o que sumiu da vila.',`Luta vencida em ${t}. Quedas: ${falls}. Tentativas: ${tries}. Lembrança escondida: ${got?'encontrada':'não encontrada'}.`,[['Lutar de novo',()=>{$('menu').hidden=true;falls=tries=0;won=false;A=PI/4;startFight()}],['Copiar resultado',b=>{navigator.clipboard?.writeText(txt).then(()=>b.textContent='Copiado',()=>b.textContent='Não foi possível copiar')},1]])}
@@ -556,7 +559,8 @@ function incendio(dt){for(const f of fogos){f.t+=dt;if(f.t>0&&f.t<3&&dist(f.x,f.
 function step(dt){if(bolsa||escolha)return;if(G.pend>0&&!talk&&pod<=0&&P.hp>0&&(mode=='walk'||mode=='fight'))return abreEscolha();if(lento>0){lento-=dt;dt*=.35}time+=dt;P.mv=0;if(tipT>0&&(tipT-=dt)<=0)$('tip').style.opacity=0;shake=max(0,shake-dt*1.1);
  const iso=mode=='fight'||mode=='win'||mode=='shift'||(mode=='menu'&&!won&&tries>0);
  if(!talk&&pod<=0&&(mode=='walk'||mode=='fight'||mode=='win'&&tm<1))walk(dt);
- if(mode=='walk'){if(open&&open<1)open=min(1,open+dt*.7);
+ if(mode=='walk'&&pod>0){const a=pod;pod-=dt;P.inv=max(P.inv,.6);if(a>.85&&pod<=.85)badaladaMata()}
+ else if(mode=='walk'){if(open&&open<1)open=min(1,open+dt*.7);
   if(openG&&openG<1)openG=min(1,openG+dt*.7);if(!talk)caidos(dt);if(!talk&&!casa){if(area!='vila'){fagulhas(dt);tiros(dt)}if(area=='vila'&&open>=1&&P.y<20.3)vai('mata');else if(area=='mata'&&P.y>46.4)vai('vila');else if(area=='gruta'&&P.y>48.9)vai('mata',24,6.6,PI/2)}
   if(area=='vila'&&!got&&hypot(P.x-mem.x,P.y-mem.y)<1){got=true;bell(1.5);say('Lembrança',['Uma fita vermelha, presa num galho. Era de Clara.','Bento a guarda. Por um instante, lembra da risada dela.','Talvez o velho Anselmo queira ver isto.'],()=>{clara=time;som('lembranca')},'i_fita');salva()}
   {const p=perto();acao(p?p[0]:'Atacar')}if(casa&&P.y>casa.ry+6.02&&abs(P.x-casa.rx-5)<1)sai();
@@ -617,7 +621,7 @@ function draw(){if(!F)return;if(mode=='hist')return cenaHist();ox=(random()-.5)*
 
  /* mapa da Jacinta: setas na borda para o que falta achar */
  if(G.mapa&&mode=='walk'&&!talk&&area!='vila'&&!(guarda&&guarda.luta)){const l=LUGAR[area];for(const [x,y] of [...l.baus.filter(b=>!aberto(b)).map(b=>[b[1],b[2]]),...l.achados.filter(a=>!G.feito[a[0]]).map(a=>[a[1],a[2]])]){const q=pr(x,y),r=min(W,H)*.34,d=hypot(q[0]-W/2,q[1]-H*mid);if(d<r*1.15)continue;const a=atan2(q[1]-H*mid,q[0]-W/2),X=W/2+cos(a)*r,Y=H*mid+sin(a)*r,z=S*.3;poly([[X+cos(a)*z,Y+sin(a)*z],[X+cos(a+2.4)*z,Y+sin(a+2.4)*z],[X+cos(a-2.4)*z,Y+sin(a-2.4)*z]],'#f2c14ecc')}}
- if(pod>0){const k=pod>.85?1-(pod-.85)/.65:1,fr=pod>.85?'sino0':pod>.25?(pod*9|0)%2?'sino1':'sino2':'sino3';g.save();g.globalAlpha=min(1,pod*3)*.55;g.fillStyle='#17102a';g.fillRect(0,0,W,H);g.restore();g.globalAlpha=pod<.3?pod/.3:1;brilho(pr(B.x,B.y,3+9*(1-k*k)),S*6,'#f2c14e',.7);sp(fr,B.x,B.y,5.4/ARTE.pos.sino0[3],0,{z:9*(1-k*k)});g.globalAlpha=1}
+ if(pod>0){const k=pod>.85?1-(pod-.85)/.65:1,fr=pod>.85?'sino0':pod>.25?(pod*9|0)%2?'sino1':'sino2':'sino3';g.save();g.globalAlpha=min(1,pod*3)*.55;g.fillStyle='#17102a';g.fillRect(0,0,W,H);g.restore();g.globalAlpha=pod<.3?pod/.3:1;brilho(pr(alvo.x,alvo.y,3+9*(1-k*k)),S*6,'#f2c14e',.7);sp(fr,alvo.x,alvo.y,5.4/ARTE.pos.sino0[3],0,{z:9*(1-k*k)});g.globalAlpha=1}
  if(mode=='shift'||mode=='win'){const h=min(1,tm*2)*H*.09;g.fillStyle='#0c0b10';g.fillRect(0,0,W,h);g.fillRect(0,H-h,W,h)}}
 /* o que se vê na mata e na masmorra */
 function lugar(na){const l=LUGAR[area];for(const n of DECO[area])na(n[2],n[1],()=>tapa(n));

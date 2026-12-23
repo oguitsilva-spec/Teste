@@ -24,6 +24,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Chama guardiã atacável a qualquer momento, um pouco mais difícil e soltando itens; a água não pode ser obrigatória nela. Vila com moradores e loja de moedas. Capítulo 2 ainda não.
 - Lançar com três capítulos (Brasa, Raiz e Muralha) e soltar o 4 e o 5 como atualizações.
 - XP por dano, poder que tira uma porcentagem da vida do gigante e casas com armaduras que somam nas habilidades.
+- XP mais devagar (`T.xpNivel`) e dano em qualquer monstro enchendo o poder (pedido em 23/12/2026). O poder pode ser usado fora da luta do gigante, se houver inimigo perto.
 
 ## Sugerido e ainda não confirmado por ele
 
