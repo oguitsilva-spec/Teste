@@ -1,0 +1,177 @@
+// Top Clean Botucatu. Troque aqui o número e as listas para atualizar o site.
+const ZAP = '5514997446971';
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const zap = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+const icone = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+const PECAS = [
+  { classe: 'colchao', nome: 'Colchão', img: 'colchao', frase: 'meu colchão', alt: 'Colchão branco limpo' },
+  { classe: 'sofa-p', nome: 'Sofá', img: 'cenario', frase: 'meu sofá', alt: 'Sofá creme limpo' },
+  { classe: 'cadeira', nome: 'Cadeiras', img: 'cadeira', frase: 'minhas cadeiras', alt: 'Cadeira de jantar com assento de tecido' },
+  { classe: 'poltrona', nome: 'Poltrona', img: 'poltrona', frase: 'minha poltrona', alt: 'Poltrona azul-marinho' },
+  { classe: 'tapete', nome: 'Tapete', img: 'tapete', frase: 'meu tapete', alt: 'Tapete claro meio enrolado' },
+  { classe: 'carro', nome: 'Banco de carro', img: 'carro', frase: 'os bancos do meu carro', alt: 'Bancos de tecido de um carro' }
+];
+const TRABALHOS = [
+  { img: 't-caneta', id: 'DhLuX51Ruao', titulo: 'Tinta de caneta', texto: 'Dois sofás claros, mais de 5 metros. Saiu mais de 90% da mancha.', alt: 'Assento de sofá claro com manchas de tinta' },
+  { img: 't-oleo', id: 'DhRFeYei6Rl', titulo: 'Oleosidade alta', texto: 'Retrátil de 3 lugares, na casa do Cookie, o cachorro da família.', alt: 'Sofá retrátil marrom' },
+  { img: 't-colchao', id: 'DhGYJDKB68i', titulo: 'Colchão queen', texto: 'Quase novo, mas manchado. Tratamento completo com germicida.', alt: 'Colchão claro com partes amareladas' },
+  { img: 't-cadeiras', id: 'DhQCgloxovO', titulo: 'Seis cadeiras', texto: 'Assento, encosto e braços. Todos os pontos de mancha saíram.', alt: 'Cadeira de jantar de tecido claro e madeira' },
+  { img: 't-sitio', id: 'DhLoFNMR5EA', titulo: 'Veio do sítio', texto: 'Três metros de tecido claro com terra vermelha e poeira.', alt: 'Sofá retrátil de tecido claro' },
+  { img: 't-anos80', id: 'Dg1S6FpxWGo', titulo: 'Clássico dos anos 80', texto: 'De família, reformado e com marcas de patinhas.', alt: 'Sofá antigo com encosto capitonê' }
+];
+const ITENS = ['Sofá', 'Colchão', 'Cadeira', 'Poltrona', 'Tapete', 'Banco de carro'];
+const PLURAL = { 'Sofá': 'sofás', 'Colchão': 'colchões', 'Cadeira': 'cadeiras', 'Poltrona': 'poltronas', 'Tapete': 'tapetes', 'Banco de carro': 'bancos de carro' };
+
+$('.estrelas').innerHTML = icone('star').repeat(5);
+$('#pecas').innerHTML = PECAS.map(p => `<a class="${p.classe}" href="${zap(`Olá, Sidinei! Vi o site da Top Clean e quero um orçamento para higienizar ${p.frase}.`)}" aria-label="Pedir preço no WhatsApp: ${p.nome}"><img src="assets/img/${p.img}.webp" alt="${p.alt}" loading="lazy"><span>${p.nome}</span><i>${icone('wa')}</i></a>`).join('');
+$('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.com/reel/${t.id}/"><div class="q"><img src="assets/img/${t.img}.webp" width="360" height="450" alt="${t.alt}" loading="lazy"></div><h3>${t.titulo}</h3><p>${t.texto}</p><b>Ver o vídeo ${icone('arr')}</b></a></li>`).join('');
+
+// Trilho de trabalhos
+{
+  const tr = $('#trilho');
+  const anda = d => tr.scrollBy({ left: d * (tr.firstElementChild.offsetWidth + 22) * 2, behavior: calmo ? 'auto' : 'smooth' });
+  document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => anda(+b.dataset.ir));
+  tr.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); anda(d); }
+  });
+}
+
+// Orçamento: monta a mensagem conforme a pessoa marca as peças
+{
+  const qtd = Object.fromEntries(ITENS.map(i => [i, 0]));
+  const lista = $('#contas'), msg = $('#msg'), local = $('#local'), obs = $('#obs');
+  lista.innerHTML = ITENS.map(i => `<li data-i="${i}"><span>${i}</span><button type="button" data-d="-1" aria-label="Tirar ${i}">${icone('menos')}</button><output>0</output><button type="button" data-d="1" aria-label="Somar ${i}">${icone('mais')}</button></li>`).join('');
+  const atualiza = () => {
+    for (const li of lista.children) {
+      const n = qtd[li.dataset.i];
+      li.classList.toggle('on', n > 0);
+      $('output', li).textContent = n;
+      $('[data-d="-1"]', li).disabled = n === 0;
+    }
+    const pecas = ITENS.filter(i => qtd[i]).map(i => `${qtd[i]} ${qtd[i] > 1 ? PLURAL[i] : i.toLowerCase()}`);
+    const linhas = ['Olá, Sidinei! Vi o site da Top Clean e quero um orçamento.'];
+    if (pecas.length) linhas.push('Peças: ' + pecas.join(', '));
+    if (local.value.trim()) linhas.push('Local: ' + local.value.trim());
+    if (obs.value.trim()) linhas.push('Detalhes: ' + obs.value.trim());
+    msg.textContent = linhas.join('\n');
+    $('#enviar').href = zap(linhas.join('\n'));
+  };
+  lista.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const i = b.closest('li').dataset.i;
+    qtd[i] = Math.min(20, Math.max(0, qtd[i] + +b.dataset.d));
+    atualiza();
+  });
+  local.oninput = obs.oninput = atualiza;
+  atualiza();
+}
+
+// Sofá: a sujeira é um canvas por cima da foto limpa; o bico apaga por onde passa
+{
+  const area = $('#sofa'), cv = $('#sujeira'), bico = $('#bico'), botao = $('#limpar');
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const suja = new Image();
+  const COLS = 30, LINS = 12;
+  let feitas = new Set(), ant = null, quadro = 0, limpo = false, pronto = false;
+
+  const raio = () => innerWidth < 760 ? 105 : 78;
+  const poeBico = (x, y) => {
+    const k = area.clientWidth / W, l = bico.offsetWidth;
+    bico.style.transform = `translate(${x * k - l / 2}px,${y * k - l * .22}px) rotate(-8deg)`;
+    bico.style.opacity = 1;
+  };
+  const passa = (x, y) => {
+    const r = raio(), de = ant || [x, y];
+    const passos = Math.max(1, Math.ceil(Math.hypot(x - de[0], y - de[1]) / (r / 5)));
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= passos; i++) {
+      const px = de[0] + (x - de[0]) * i / passos, py = de[1] + (y - de[1]) * i / passos;
+      const d = g.createRadialGradient(px, py, r * .45, px, py, r);
+      d.addColorStop(0, 'rgba(0,0,0,.75)');
+      d.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = d;
+      g.fillRect(px - r, py - r, 2 * r, 2 * r);
+      const cx = W / COLS, cy = H / LINS, rr = r * .75;
+      for (let c = Math.max(0, Math.floor((px - rr) / cx)); c <= Math.min(COLS - 1, (px + rr) / cx); c++)
+        for (let l = Math.max(0, Math.floor((py - rr) / cy)); l <= Math.min(LINS - 1, (py + rr) / cy); l++)
+          feitas.add(c + l * COLS);
+    }
+    ant = [x, y];
+    if (!limpo && feitas.size > COLS * LINS * .72) termina();
+  };
+  const rotulo = () => botao.textContent = limpo ? 'Sujar de novo' : 'Limpar tudo';
+  const termina = () => {
+    limpo = true;
+    cv.style.transition = calmo ? 'none' : 'opacity .7s';
+    cv.style.opacity = 0;
+    bico.style.opacity = 0;
+    rotulo();
+  };
+  const suja_ = () => {
+    cancelAnimationFrame(quadro);
+    limpo = false; feitas = new Set(); ant = null;
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+    g.drawImage(suja, 0, 0, W, H);
+    cv.style.transition = 'none';
+    cv.style.opacity = 1;
+    rotulo();
+  };
+  // Passada de demonstração: mostra o que dá para fazer, sem precisar de instrução
+  const percorre = (pontos, ms) => {
+    const t0 = performance.now();
+    ant = null;
+    const anda = t => {
+      const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      const f = e * (pontos.length - 1), i = Math.min(pontos.length - 2, Math.floor(f)), r = f - i;
+      const x = pontos[i][0] + (pontos[i + 1][0] - pontos[i][0]) * r;
+      const y = pontos[i][1] + (pontos[i + 1][1] - pontos[i][1]) * r;
+      passa(x, y);
+      if (limpo) return;
+      poeBico(x, y);
+      if (p < 1) quadro = requestAnimationFrame(anda); else ant = null;
+    };
+    quadro = requestAnimationFrame(anda);
+  };
+  const ponto = e => {
+    const b = area.getBoundingClientRect();
+    return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H];
+  };
+  area.addEventListener('pointermove', e => {
+    if (!pronto || limpo || (e.pointerType !== 'mouse' && !e.pressure)) return;
+    cancelAnimationFrame(quadro);
+    const p = ponto(e);
+    passa(...p);
+    if (!limpo) poeBico(...p);
+  });
+  area.addEventListener('pointerdown', e => {
+    if (!pronto || limpo) return;
+    cancelAnimationFrame(quadro);
+    ant = null;
+    const p = ponto(e);
+    passa(...p);
+    poeBico(...p);
+  });
+  area.addEventListener('pointerleave', () => ant = null);
+  botao.addEventListener('click', () => {
+    if (!pronto) return;
+    if (limpo) return suja_();
+    if (calmo) return termina();
+    cancelAnimationFrame(quadro);
+    const z = [];
+    for (let l = 0; l < 5; l++) z.push([l % 2 ? W - 40 : 40, 60 + l * 108], [l % 2 ? 40 : W - 40, 60 + l * 108]);
+    percorre(z, 2600);
+  });
+  suja.onload = () => {
+    pronto = true;
+    suja_();
+    const demo = [[720, 60], [760, 150], [700, 250], [560, 330], [760, 340], [900, 300]];
+    if (calmo) { demo.forEach(p => passa(...p)); poeBico(...demo.at(-1)); }
+    else setTimeout(() => { if (!feitas.size) percorre(demo, 2200); }, 1300);
+  };
+  suja.src = 'assets/img/sofa-sujo.webp';
+}
