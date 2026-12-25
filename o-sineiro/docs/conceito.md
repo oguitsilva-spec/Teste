@@ -18,6 +18,14 @@ A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O joga
 - **Poupar o último gigante:** o que restou do mundo permanece, e Bento segue como o único que se lembra dela.
 - **Final secreto:** quem encontrou as cinco lembranças escondidas toca o sino para devolver tudo. Bento é esquecido no lugar de Clara.
 
+**Caminhos** (pedido pelo Guilherme em 25/12/2026: escolhas que mudam o próximo vilão e o final). Proposta, ainda não aprovada por ele:
+
+- **Brasa é sempre o primeiro.** Depois dela, Bento decide o que fazer com a última brasa: devolver à mata leva a Raiz; dar à vila leva a Muralha.
+- **Cada partida enfrenta um dos dois.** Para ver o outro, é preciso jogar de novo. O caminho muda moradores, falas e a habilidade ganha.
+- **Os caminhos se juntam em Engrenagem e Eco**, que mudam conforme as escolhas.
+- **Seis finais:** cada um dos três finais acima tem uma versão por caminho.
+- **O final secreto pede as cinco lembranças,** que ficam guardadas de uma partida para a outra. Só chega lá quem jogou os dois caminhos.
+
 ## Como se joga
 
 Cada capítulo dura de 6 a 10 minutos, metade busca e metade luta, com salvamento automático.
@@ -70,7 +78,10 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 - **ChatGPT:** estilo, cenários, retratos e conceito dos gigantes.
 - **Modelos 3D simples convertidos em pixel art:** Bento e os gigantes em batalha, para manter o mesmo desenho em todas as direções.
 
-**Receita:** o jogo é gratuito e pode ser terminado sem pagar.
+**Receita:** o jogo é gratuito no celular e pode ser terminado sem pagar.
+
+- **Loja com dinheiro real** (pedido pelo Guilherme em 25/12/2026): armas, habilidades e outros itens que deixam o jogador mais forte. Sugestão, ainda não aprovada: arma e habilidade novas mudam o jeito de jogar, tudo mostra o que é antes da compra, nada sorteado, e nenhum gigante exige compra.
+- **Steam:** sem anúncios, porque a Steam não permite. Em aberto: pago sem loja ou grátis com loja.
 
 - **Vídeo opcional com recompensa:** continuar a luta depois de uma derrota ou receber uma pista na exploração.
 - **Compra única:** remove os anúncios e mantém as recompensas.
@@ -91,6 +102,8 @@ Se não passar, a luta muda antes de qualquer gasto com visual.
 
 ## Decisões em aberto
 
+- [ ] Steam: pago sem loja ou grátis com loja
+- [ ] Aprovar os caminhos e os seis finais
 - [ ] Título definitivo e checagem de nome nas lojas
 - [ ] Nomes de Bento e Clara
 - [ ] Pixel art de 8 ou 16 bits (16 dá mais expressão aos gigantes)

@@ -1,8 +1,8 @@
 # O Sineiro: cronograma
 
-Atualizado em 23 de dezembro de 2026. Decidido pelo Guilherme: lançar com três capítulos e soltar o 4 e o 5 como atualizações.
+Atualizado em 25 de dezembro de 2026. Decidido pelo Guilherme: lançar no celular com três capítulos, soltar o 4 e o 5 como atualizações, publicar também na Steam, ter loja com dinheiro real e escolhas que levam a vilões e finais diferentes.
 
-**Até o lançamento: 37%.** Até o jogo completo, com os cinco capítulos: 29%.
+**Até o lançamento no celular: 32%.** Até o jogo completo, com a Steam: 24%. Antes eram 37% e 29%: nada andou para trás, o jogo é que ficou maior.
 
 As porcentagens são estimativas. O total soma o avanço de cada etapa multiplicado pelo peso dela. As datas supõem cerca de 5 horas do Guilherme por semana. O que mais pesa no prazo é gerar arte, testar com pessoas e a aprovação das lojas, não a programação.
 
@@ -12,16 +12,19 @@ As porcentagens são estimativas. O total soma o avanço de cada etapa multiplic
 | 2 | Sistemas do jogo | 15 | 90% | até 17/01/2027 |
 | 3 | Capítulo 1 com arte e som finais | 12 | 90% | até 17/01/2027 |
 | 4 | Teste com cinco pessoas | 5 | 0% | 18/01 a 31/01 |
-| 5 | Virar aplicativo de celular | 10 | 10% | 01/02 a 21/02 |
-| 6 | Capítulo 2, Raiz | 10 | 0% | 22/02 a 21/03 |
-| 7 | Capítulo 3, Muralha | 10 | 0% | 22/03 a 18/04 |
-| 8 | Anúncios, compra única e desafio diário | 5 | 0% | 19/04 a 02/05 |
-| 9 | Teste geral e ajustes | 5 | 0% | 03/05 a 23/05 |
-| 10 | **Lançamento nas lojas** | 3 | 0% | 24/05 a 13/06 |
-| 11 | Atualização: capítulo 4, Engrenagem | 10 | 0% | 14/06 a 11/07 |
-| 12 | Atualização: capítulo 5, Eco, e os três finais | 10 | 0% | 12/07 a 15/08 |
+| 5 | Virar aplicativo de celular, em um motor que também gere a versão de computador | 10 | 10% | 01/02 a 21/02 |
+| 6 | Página na Steam e demonstração grátis (capítulo 1) | 3 | 0% | 22/02 a 07/03 |
+| 7 | Capítulo 2, Raiz | 10 | 0% | 08/03 a 04/04 |
+| 8 | Capítulo 3, Muralha | 10 | 0% | 05/04 a 02/05 |
+| 9 | Escolhas e caminhos | 6 | 0% | 03/05 a 16/05 |
+| 10 | Loja com dinheiro real, anúncios e desafio diário | 8 | 0% | 17/05 a 13/06 |
+| 11 | Teste geral e ajustes | 5 | 0% | 14/06 a 04/07 |
+| 12 | **Lançamento no celular** | 3 | 0% | 05/07 a 25/07 |
+| 13 | Atualização: capítulo 4, Engrenagem | 10 | 0% | 26/07 a 22/08 |
+| 14 | Atualização: capítulo 5, Eco, e os finais | 14 | 0% | 23/08 a 03/10 |
+| 15 | **Lançamento na Steam**, com os cinco capítulos | 6 | 0% | 04/10 a 31/10 |
 
-O avanço até o lançamento usa só as etapas 1 a 10, que somam peso 80.
+O avanço até o lançamento no celular usa só as etapas 1 a 12, que somam peso 92.
 
 ## O que falta em cada etapa
 
@@ -29,10 +32,13 @@ O avanço até o lançamento usa só as etapas 1 a 10, que somam peso 80.
 2. **Sistemas:** acertar preços, dificuldade e tamanho das coisas na tela, jogando no celular.
 3. **Capítulo 1:** artes 15, 22 e 23 (as de 24 a 28 já entraram), ajuste do som depois de o Guilherme ouvir (a primeira versão completa entrou em 23/12/2026), revisão dos textos.
 4. **Teste com pessoas:** aprovado se três de cinco tentarem de novo depois de perder, sem ninguém pedir. Se não passar, a luta muda antes de seguir.
-5. **Aplicativo:** escolher o motor, passar o jogo para ele, medir desempenho em celular simples, salvar com segurança, menu de opções. Pronto até aqui: salvamento e telas nos dois formatos, só no navegador.
-6. **Capítulo 2:** região, masmorra, chefe menor, gigante com duas fases, lembrança escondida, mudança na vila, habilidade nova, arte e som.
-7. **Capítulo 3:** o mesmo do 2, mais um fecho provisório: o jogador do lançamento precisa terminar satisfeito e querendo o capítulo 4.
-8. **Receita:** vídeo opcional com recompensa, compra que remove anúncios, desafio diário com os três gigantes.
-9. **Teste geral:** os três capítulos em vários celulares, dificuldade do começo ao fim, correções e o teste fechado que o Google pode exigir de contas novas.
-10. **Lançamento:** contas nas lojas, página com imagens e vídeo, política de privacidade, classificação de idade, envio e aprovação.
-11. e 12. **Atualizações:** capítulos completos como os anteriores; o 5 traz os três finais. O progresso de quem já joga precisa continuar valendo.
+5. **Aplicativo:** escolher um motor que gere celular e computador, passar o jogo para ele, medir desempenho em celular simples, salvar com segurança, menu de opções. Pronto até aqui: salvamento e telas nos dois formatos, só no navegador.
+6. **Página na Steam:** conta e taxa de US$ 100, nome definitivo, imagens, vídeo curto, textos em português e inglês, declaração do uso de IA na arte e demonstração para computador. A divulgação começa aqui, levando para a lista de desejos.
+7. **Capítulo 2:** região, masmorra, chefe menor, gigante com duas fases, lembrança escondida, mudança na vila, habilidade nova, arte e som.
+8. **Capítulo 3:** o mesmo do 2. Os dois precisam funcionar logo depois de Brasa, com a mesma dificuldade, porque a escolha do jogador decide qual vem.
+9. **Escolhas e caminhos:** momentos de decisão, memória das escolhas, falas que mudam, um fecho provisório para cada caminho e a opção de jogar de novo mantendo as lembranças.
+10. **Loja e receita:** itens e preços, compra pelo sistema de cada loja, restaurar compras, vídeo opcional, compra que remove anúncios e desafio diário. Conferir com um contador como receber e declarar.
+11. **Teste geral:** os dois caminhos em vários celulares, terminar o jogo sem comprar nada, dificuldade do começo ao fim e o teste fechado que o Google pode exigir de contas novas.
+12. **Lançamento no celular:** contas nas lojas, página com imagens e vídeo, política de privacidade, classificação de idade, envio e aprovação.
+13. e 14. **Atualizações:** capítulos completos como os anteriores; o 5 traz os finais. O progresso e as compras de quem já joga precisam continuar valendo.
+15. **Steam:** tirar os anúncios (a Steam não permite), controle, tela cheia, menus sem toque, inglês, conquistas e duração suficiente para o preço. Falta decidir: pago sem loja ou grátis com loja.

@@ -25,6 +25,9 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Lançar com três capítulos (Brasa, Raiz e Muralha) e soltar o 4 e o 5 como atualizações.
 - XP por dano, poder que tira uma porcentagem da vida do gigante e casas com armaduras que somam nas habilidades.
 - XP mais devagar (`T.xpNivel`) e dano em qualquer monstro enchendo o poder (pedido em 23/12/2026). O poder pode ser usado fora da luta do gigante, se houver inimigo perto.
+- Publicar também na Steam, com divulgação, depois do celular (25/12/2026).
+- Loja com dinheiro real no celular e na Steam, vendendo armas, habilidades e itens que dão vantagem ("meio pay to win"). Os limites sugeridos estão em `docs/conceito.md`.
+- Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. A proposta de caminhos está em `docs/conceito.md` e ainda não foi aprovada.
 
 ## Sugerido e ainda não confirmado por ele
 
