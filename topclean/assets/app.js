@@ -28,15 +28,65 @@ $('.estrelas').innerHTML = icone('star').repeat(5);
 $('#pecas').innerHTML = PECAS.map(p => `<a class="${p.classe}" href="${zap(`Olá, Sidinei! Vi o site da Top Clean e quero um orçamento para higienizar ${p.frase}.`)}" aria-label="Pedir preço no WhatsApp: ${p.nome}"><img src="assets/img/${p.img}.webp" alt="${p.alt}" loading="lazy"><span>${p.nome}</span><i>${icone('wa')}</i></a>`).join('');
 $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.com/reel/${t.id}/"><div class="q"><img src="assets/img/${t.img}.webp" width="360" height="450" alt="${t.alt}" loading="lazy"></div><h3>${t.titulo}</h3><p>${t.texto}</p><b>Ver o vídeo ${icone('arr')}</b></a></li>`).join('');
 
-// Trilho de trabalhos
+// Trabalhos: a dobra prende na tela e a rolagem da página passa os vídeos de lado.
+// Só solta para a próxima dobra depois do último.
 {
-  const tr = $('#trilho');
-  const anda = d => tr.scrollBy({ left: d * (tr.firstElementChild.offsetWidth + 22) * 2, behavior: calmo ? 'auto' : 'smooth' });
-  document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => anda(+b.dataset.ir));
+  const sec = $('#trabalhos'), prende = $('.prende', sec), tr = $('#trilho'), barra = $('#avanco');
+  const cards = [...tr.children];
+  const RITMO = 1.25; // quanto rolar para cada pixel de lado; maior = passa mais devagar
+  const PAUSA = .35;  // no fim, segura o último vídeo por esta fração da altura da tela
+  let preso = false, curso = 0;
+
+  const topo = () => parseFloat(getComputedStyle(prende).top) || 0;
+  const mede = () => {
+    preso = !calmo && innerHeight >= 520;
+    sec.classList.toggle('preso', preso);
+    sec.style.height = tr.style.transform = '';
+    if (!preso) return;
+    const borda = parseFloat(getComputedStyle(sec).paddingLeft);
+    curso = Math.max(0, tr.getBoundingClientRect().right - (sec.clientWidth - borda));
+    sec.style.height = prende.offsetHeight + curso * RITMO + (curso && innerHeight * PAUSA) + 'px';
+    move();
+  };
+  const move = () => {
+    if (!preso) return;
+    const p = curso ? Math.min(1, Math.max(0, (topo() - sec.getBoundingClientRect().top) / (curso * RITMO))) : 1;
+    tr.style.transform = `translate3d(${-p * curso}px,0,0)`;
+    barra.style.transform = `scaleX(${p})`;
+  };
+  const passo = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const vaiPara = x => {
+    const y = scrollY + sec.getBoundingClientRect().top - topo() + Math.min(curso, Math.max(0, x)) * RITMO;
+    scrollTo({ top: y, behavior: 'smooth' });
+  };
+  const anda = d => {
+    if (!preso) return tr.scrollBy({ left: d * passo(), behavior: calmo ? 'auto' : 'smooth' });
+    const x = -new DOMMatrix(getComputedStyle(tr).transform).m41;
+    vaiPara((Math.round(x / passo()) + d) * passo());
+  };
+  addEventListener('scroll', move, { passive: true });
+  new ResizeObserver(mede).observe(document.documentElement);
+  addEventListener('resize', mede);
+  document.fonts?.ready.then(mede);
+
+  sec.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => anda(+b.dataset.ir));
   tr.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (d) { e.preventDefault(); anda(d); }
   });
+  // Tab nos links leva o vídeo focado para a tela
+  tr.addEventListener('focusin', e => {
+    const li = e.target.closest('li');
+    if (preso && li && e.target.matches(':focus-visible')) vaiPara(li.offsetLeft - cards[0].offsetLeft);
+  });
+  // No celular, arrastar de lado também passa
+  let x0 = 0, y0 = 0;
+  tr.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  tr.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (preso && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) anda(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  mede();
 }
 
 // Orçamento: monta a mensagem conforme a pessoa marca as peças

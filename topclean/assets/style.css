@@ -125,6 +125,27 @@ section.servicos{padding-top:0}
 .trilho b{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:560px){.setas{display:none}}
 
+/* Modo preso (classe posta pelo app.js): a dobra fica parada e a rolagem passa os vídeos de lado.
+   Sem a classe (tela muito baixa ou movimento reduzido) vale o trilho comum acima. */
+.avanco{display:none}
+section.trabalhos.preso{padding-block:0}
+.preso .prende{margin-left:calc(var(--gut)*-1);padding-left:var(--gut);position:sticky;top:var(--topo);height:calc(100svh - var(--topo));overflow:clip;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,72px);align-items:center}
+/* o título fica por cima; os vídeos somem por trás dele */
+.preso .cab{position:relative;z-index:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;margin-left:calc(var(--gut)*-1);padding:0 0 0 var(--gut);background:var(--marinho);box-shadow:0 0 28px 22px var(--marinho)}
+.preso .cab h2{font-size:clamp(34px,4vw,60px)}
+.preso .setas{margin-top:28px}
+.preso .avanco{display:block;width:100%;height:4px;margin-top:32px;max-width:260px;border-radius:4px;background:var(--marinho-2);overflow:hidden}
+.avanco i{display:block;height:100%;background:var(--creme);transform:scaleX(0);transform-origin:left}
+.preso .trilho{--card:clamp(150px,calc((100svh - var(--topo) - 250px)*.8),380px);margin:0;padding:0;overflow:visible;width:max-content;will-change:transform;touch-action:pan-y}
+.preso .trilho li{flex-basis:var(--card)}
+@media(max-width:860px){
+  .preso .prende{grid-template-columns:minmax(0,1fr);gap:26px;align-content:center}
+  .preso .trilho{--card:clamp(150px,min(76vw,calc((100svh - var(--topo) - 350px)*.8)),340px)}
+  .preso .cab{align-self:auto;box-shadow:none}
+  .preso .setas{display:none}
+  .preso .avanco{margin-top:20px}
+}
+
 /* Processo */
 .processo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding-block:0!important}
 .foto{position:relative;background:var(--creme-2);margin-left:calc(var(--gut)*-1);overflow:hidden;display:grid;place-items:center;min-height:420px}
