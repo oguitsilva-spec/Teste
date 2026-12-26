@@ -89,6 +89,57 @@ $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.
   mede();
 }
 
+// Antes e depois: fotos do Instagram, já alinhadas uma sobre a outra
+{
+  const PARES = [
+    { img: 'papai', classe: 'alto', titulo: 'Poltrona do papai', texto: 'Crosta de sujeira e cheiro de cigarro. Precisou de duas etapas.' },
+    { img: 'marrom', titulo: 'Sofá com anos de uso', texto: 'Nunca tinha passado por uma higienização.' },
+    { img: 'vermelho', titulo: 'Sofá vermelho', texto: 'O tecido estava opaco. A cor voltou a aparecer.' },
+    { img: 'puff', classe: 'alto dir', titulo: 'Puff amarelo', texto: 'Slime, manchas e sujeira do dia a dia.' },
+    { img: 'cadeiras', titulo: 'Cadeiras de jantar', texto: 'Manchas de gordura e de líquido no assento.' },
+    { img: 'colchao', titulo: 'Colchão queen', texto: 'Manchas, odor e bolinhas no tecido.' }
+  ];
+  const caixa = $('#pares');
+  caixa.innerHTML = PARES.map(p => `<figure class="${p.classe || ''}"><div class="par">
+    <div class="depois"><img src="assets/img/ad-${p.img}-d.webp" alt="${p.titulo} depois da limpeza" loading="lazy"><span>Depois</span></div>
+    <div class="antes"><img src="assets/img/ad-${p.img}-a.webp" alt="${p.titulo} antes da limpeza" loading="lazy"><span>Antes</span></div>
+    <i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: ${p.titulo}"></div>
+    <figcaption><h3>${p.titulo}</h3><p>${p.texto}</p></figcaption></figure>`).join('');
+
+  // Ao entrar na tela, a linha corre uma vez até o meio e mostra que dá para arrastar
+  const olho = calmo ? null : new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('espera'); olho.unobserve(e.target); }
+  }), { threshold: .5 });
+
+  caixa.querySelectorAll('.par').forEach(par => {
+    const faixa = $('input', par);
+    const poe = v => { faixa.value = v; par.style.setProperty('--p', v + '%'); };
+    const segue = e => {
+      const r = par.getBoundingClientRect();
+      par.classList.remove('espera');
+      par.classList.add('arrasta');
+      poe(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+    };
+    let ativo = false, x0 = 0, y0 = 0;
+    par.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      ativo = e.pointerType === 'mouse';
+      x0 = e.clientX; y0 = e.clientY;
+      par.setPointerCapture(e.pointerId);
+      if (ativo) segue(e);
+    });
+    par.addEventListener('pointermove', e => {
+      // No toque, só segue depois de um gesto claramente de lado: o vertical é rolagem da página
+      if (e.pointerType !== 'mouse' && Math.abs(e.clientX - x0) > 6 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0)) ativo = true;
+      if (ativo) segue(e);
+    });
+    par.addEventListener('click', e => e.target !== faixa && segue(e));
+    ['pointerup', 'pointercancel'].forEach(t => par.addEventListener(t, () => { ativo = false; }));
+    faixa.addEventListener('input', () => { par.classList.remove('espera'); par.classList.add('arrasta'); poe(faixa.value); });
+    if (olho) { par.classList.add('espera'); olho.observe(par); }
+  });
+}
+
 // Orçamento: monta a mensagem conforme a pessoa marca as peças
 {
   const qtd = Object.fromEntries(ITENS.map(i => [i, 0]));

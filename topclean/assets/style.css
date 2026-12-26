@@ -146,6 +146,38 @@ section.trabalhos.preso{padding-block:0}
   .preso .avanco{margin-top:20px}
 }
 
+/* Antes e depois: a foto do antes fica por cima e é cortada em --p */
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.pares{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:32px 22px;margin:clamp(28px,4vw,52px) 0 28px}
+.pares figure{margin:0;display:flex;flex-direction:column}
+/* bloco 1: alta à esquerda e duas largas; bloco 2: o espelho */
+.pares figure{grid-column:4/9}
+.pares .alto{grid-area:1/1/3/4}
+.pares .dir{grid-area:3/6/5/9}
+.pares .dir~figure{grid-column:1/6}
+.par{position:relative;flex:1;aspect-ratio:5/2;border-radius:var(--r);overflow:hidden;background:var(--creme-2);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:50%;transition:--p 1.3s var(--ease)}
+.alto .par{aspect-ratio:auto;min-height:0}
+.par.espera{--p:92%}
+.par.arrasta{transition:none}
+.par>div{position:absolute;inset:0}
+.par .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.par img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.par span{position:absolute;bottom:12px;padding:7px 14px;border-radius:99px;font:700 15px/1 Figtree,sans-serif;background:var(--marinho);color:var(--creme)}
+.par .antes span{left:12px}
+.par .depois span{right:12px;background:var(--creme);color:var(--marinho)}
+.par i{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:var(--creme);pointer-events:none}
+.par i::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322244A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.par input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.par:has(input:focus-visible){outline:3px solid var(--marinho);outline-offset:3px}
+.pares h3{font:800 24px/1.1 Gabarito,sans-serif;letter-spacing:-.01em;margin:14px 0 4px}
+.pares figcaption p{font-size:16px;line-height:1.45}
+@media(max-width:860px){
+  .pares{grid-template-columns:minmax(0,1fr);gap:30px}
+  .pares figure,.pares .alto,.pares .dir,.pares .dir~figure{grid-area:auto}
+  .par{aspect-ratio:2/1}
+  .alto .par{aspect-ratio:4/5}
+}
+
 /* Processo */
 .processo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding-block:0!important}
 .foto{position:relative;background:var(--creme-2);margin-left:calc(var(--gut)*-1);overflow:hidden;display:grid;place-items:center;min-height:420px}
