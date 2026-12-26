@@ -1,0 +1,33 @@
+/* Páginas de serviço. Usa as cores e os botões de style.css. */
+.pag h1{position:static;font-size:clamp(40px,5.6vw,84px);line-height:.95;text-align:left;letter-spacing:-.035em;text-wrap:balance}
+.pag section:not(.hero){padding-block:clamp(56px,7vw,104px)}
+.pag section.capa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--teal);color:var(--creme);padding-block:clamp(32px,4vw,60px)}
+.capa>img{width:100%;height:clamp(340px,42vw,600px);object-fit:cover;border-radius:var(--r)}
+.capa>img[src*=cenario],.capa>img[src*=carro]{height:auto;aspect-ratio:3/2}
+.capa p{margin-top:22px;font-size:19px;max-width:56ch}
+.capa .acoes{margin-top:28px;flex-wrap:wrap}
+.capa .selo{font-size:17px;font-weight:600;margin-top:14px}
+.selo a,.trilha a{display:inline-block;padding:10px 0;text-underline-offset:4px}
+.trilha{font-size:16px;margin-bottom:10px}
+.tratar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
+.pag dl{margin:0;display:grid;gap:28px}
+.pag dl div{display:block}
+.pag dt{font-size:clamp(23px,2vw,29px);line-height:1.1;margin-bottom:6px}
+.pag section.lado{padding-top:0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(24px,3vw,40px)}
+.dupla figure{margin:0;position:relative}
+.dupla img{width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:var(--r)}
+.dupla figcaption{position:absolute;left:12px;bottom:12px;padding:7px 14px;border-radius:99px;font:700 15px/1 Figtree,sans-serif;background:var(--marinho);color:var(--creme)}
+.etapas{background:var(--marinho);color:var(--creme)}
+.etapas ol{list-style:none;margin:clamp(28px,4vw,52px) 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}
+.etapas ol svg{font-size:38px}
+.pag h3{font:800 24px/1.12 Gabarito,sans-serif;letter-spacing:-.01em;margin:12px 0 6px}
+.casos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px)}
+.casos blockquote{margin-top:28px;font-size:21px;line-height:1.4;font-weight:500;max-width:34ch}
+.casos ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,3vw,48px)}
+.casos h3{margin-top:0}
+.outros ul{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.outros li a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--marinho);border-radius:99px;font-weight:700;text-decoration:none}
+@media(hover:hover){.outros li a:hover{background:var(--marinho);color:var(--creme)}}
+@media(max-width:860px){.pag section.capa,.tratar,.casos{grid-template-columns:minmax(0,1fr)}.capa>img{height:clamp(220px,60vw,420px)}.etapas ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dupla,.casos ul,.etapas ol{grid-template-columns:minmax(0,1fr)}.capa .btn{flex:1 1 100%}}

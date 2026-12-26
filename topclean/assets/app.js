@@ -1,32 +1,13 @@
-// Top Clean Botucatu. Troque aqui o número e as listas para atualizar o site.
+// Top Clean Botucatu. Serviços, trabalhos e antes e depois são editados no index.html.
 const ZAP = '5514997446971';
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const zap = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
 const icone = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
-const PECAS = [
-  { classe: 'colchao', ic: 'cama', desc: 'Tira manchas, odor de xixi e bolinhas. Leva germicida para o que não se vê.', nome: 'Colchão', img: 'colchao', frase: 'meu colchão', alt: 'Colchão branco limpo' },
-  { classe: 'sofa-p', ic: 'sofa', desc: 'Retrátil, fixo ou de canto. Cuidamos da oleosidade, das manchas e do cheiro de pet.', nome: 'Sofá', img: 'cenario', frase: 'meu sofá', alt: 'Sofá creme limpo' },
-  { classe: 'cadeira', ic: 'cad', desc: 'Assento, encosto e verso, com gordura e respingo de comida.', nome: 'Cadeiras', img: 'cadeira', frase: 'minhas cadeiras', alt: 'Cadeira de jantar com assento de tecido' },
-  { classe: 'poltrona', ic: 'polt', desc: 'Do papai, da sala ou do consultório.', nome: 'Poltrona', img: 'poltrona', frase: 'minha poltrona', alt: 'Poltrona azul-marinho' },
-  { classe: 'tapete', ic: 'tap', desc: 'Extraímos a terra e a poeira presas na trama.', nome: 'Tapete', img: 'tapete', frase: 'meu tapete', alt: 'Tapete claro meio enrolado' },
-  { classe: 'carro', ic: 'car', desc: 'Bancos, teto, portas e carpete, até depois de chuva.', nome: 'Banco de carro', img: 'carro', frase: 'os bancos do meu carro', alt: 'Bancos de tecido de um carro' }
-];
-const TRABALHOS = [
-  { img: 't-caneta', id: 'DhLuX51Ruao', titulo: 'Tinta de caneta', texto: 'Dois sofás claros, mais de 5 metros. Saiu mais de 90% da mancha.', alt: 'Assento de sofá claro com manchas de tinta' },
-  { img: 't-oleo', id: 'DhRFeYei6Rl', titulo: 'Oleosidade alta', texto: 'Retrátil de 3 lugares, na casa do Cookie, o cachorro da família.', alt: 'Sofá retrátil marrom' },
-  { img: 't-colchao', id: 'DhGYJDKB68i', titulo: 'Colchão queen', texto: 'Quase novo, mas manchado. Tratamento completo com germicida.', alt: 'Colchão claro com partes amareladas' },
-  { img: 't-cadeiras', id: 'DhQCgloxovO', titulo: 'Seis cadeiras', texto: 'Assento, encosto e braços. Todos os pontos de mancha saíram.', alt: 'Cadeira de jantar de tecido claro e madeira' },
-  { img: 't-sitio', id: 'DhLoFNMR5EA', titulo: 'Veio do sítio', texto: 'Três metros de tecido claro com terra vermelha e poeira.', alt: 'Sofá retrátil de tecido claro' },
-  { img: 't-anos80', id: 'Dg1S6FpxWGo', titulo: 'Clássico dos anos 80', texto: 'De família, reformado e com marcas de patinhas.', alt: 'Sofá antigo com encosto capitonê' }
-];
 const ITENS = ['Sofá', 'Colchão', 'Cadeira', 'Poltrona', 'Tapete', 'Banco de carro'];
 const PLURAL = { 'Sofá': 'sofás', 'Colchão': 'colchões', 'Cadeira': 'cadeiras', 'Poltrona': 'poltronas', 'Tapete': 'tapetes', 'Banco de carro': 'bancos de carro' };
 
-$('.estrelas').innerHTML = icone('star').repeat(5);
-$('#pecas').innerHTML = PECAS.map(p => `<a class="${p.classe}" href="${zap(`Olá, Sidinei! Vi o site da Top Clean e quero um orçamento para higienizar ${p.frase}.`)}" aria-label="Pedir preço no WhatsApp: ${p.nome}"><img src="assets/img/${p.img}.webp" alt="${p.alt}" loading="lazy"><span><b>${icone(p.ic)}</b>${p.nome}</span><p>${p.desc}</p><i>${icone('wa')}</i></a>`).join('');
-$('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.com/reel/${t.id}/"><div class="q"><img src="assets/img/${t.img}.webp" width="360" height="450" alt="${t.alt}" loading="lazy"></div><h3>${t.titulo}</h3><p>${t.texto}</p><b>Ver o vídeo ${icone('arr')}</b></a></li>`).join('');
 
 // Trabalhos: a dobra prende na tela e a rolagem da página passa os vídeos de lado.
 // Só solta para a próxima dobra depois do último.
@@ -91,20 +72,7 @@ $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.
 
 // Antes e depois: fotos do Instagram, já alinhadas uma sobre a outra
 {
-  const PARES = [
-    { img: 'papai', classe: 'alto', titulo: 'Poltrona do papai', texto: 'Crosta de sujeira e cheiro de cigarro. Precisou de duas etapas.' },
-    { img: 'marrom', titulo: 'Sofá com anos de uso', texto: 'Nunca tinha passado por uma higienização.' },
-    { img: 'vermelho', titulo: 'Sofá vermelho', texto: 'O tecido estava opaco. A cor voltou a aparecer.' },
-    { img: 'puff', classe: 'alto dir', titulo: 'Puff amarelo', texto: 'Slime, manchas e sujeira do dia a dia.' },
-    { img: 'cadeiras', titulo: 'Cadeiras de jantar', texto: 'Manchas de gordura e de líquido no assento.' },
-    { img: 'colchao', titulo: 'Colchão queen', texto: 'Manchas, odor e bolinhas no tecido.' }
-  ];
   const caixa = $('#pares');
-  caixa.innerHTML = PARES.map(p => `<figure class="${p.classe || ''}"><div class="par">
-    <div class="depois"><img src="assets/img/ad-${p.img}-d.webp" alt="${p.titulo} depois da limpeza" loading="lazy"><span>Depois</span></div>
-    <div class="antes"><img src="assets/img/ad-${p.img}-a.webp" alt="${p.titulo} antes da limpeza" loading="lazy"><span>Antes</span></div>
-    <i></i><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: ${p.titulo}"></div>
-    <figcaption><h3>${p.titulo}</h3><p>${p.texto}</p></figcaption></figure>`).join('');
 
   // Ao entrar na tela, a linha corre uma vez até o meio e mostra que dá para arrastar
   const olho = calmo ? null : new IntersectionObserver(es => es.forEach(e => {
@@ -180,7 +148,7 @@ $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.
     if (!e.isIntersecting) return;
     o.disconnect();
     const s = document.createElement('script');
-    s.src = 'assets/cena3d.js'; s.onload = liga;
+    s.src = 'assets/cena3d.js?v=3'; s.onload = liga;
     document.head.append(s);
   }, { rootMargin: '1200px' }).observe(caixa);
 

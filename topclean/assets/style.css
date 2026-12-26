@@ -99,6 +99,8 @@ section.servicos{padding-top:0}
 .pecas span{position:absolute;left:20px;top:16px;right:20px;font-weight:800;font-size:clamp(24px,2.3vw,34px);line-height:1;letter-spacing:-.02em}
 .pecas span b{display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:50%;background:var(--creme);color:var(--marinho);font-size:25px}
 .pecas p{position:absolute;left:20px;right:76px;bottom:16px;font-size:16px;line-height:1.35;font-weight:600}
+.saiba{margin-top:24px;font-size:18px;max-width:70ch}
+.saiba a{font-weight:700;text-underline-offset:4px}
 .pecas a::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(4 52 53/.86) 78%)}
 .pecas .colchao::after,.pecas .carro::after{background:linear-gradient(transparent,rgb(20 21 48/.92) 78%)}
 .pecas .cadeira::after{background:linear-gradient(transparent,rgb(251 231 176/.94) 78%)}
