@@ -6,12 +6,12 @@ const zap = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
 const icone = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
 const PECAS = [
-  { classe: 'colchao', nome: 'Colchão', img: 'colchao', frase: 'meu colchão', alt: 'Colchão branco limpo' },
-  { classe: 'sofa-p', nome: 'Sofá', img: 'cenario', frase: 'meu sofá', alt: 'Sofá creme limpo' },
-  { classe: 'cadeira', nome: 'Cadeiras', img: 'cadeira', frase: 'minhas cadeiras', alt: 'Cadeira de jantar com assento de tecido' },
-  { classe: 'poltrona', nome: 'Poltrona', img: 'poltrona', frase: 'minha poltrona', alt: 'Poltrona azul-marinho' },
-  { classe: 'tapete', nome: 'Tapete', img: 'tapete', frase: 'meu tapete', alt: 'Tapete claro meio enrolado' },
-  { classe: 'carro', nome: 'Banco de carro', img: 'carro', frase: 'os bancos do meu carro', alt: 'Bancos de tecido de um carro' }
+  { classe: 'colchao', ic: 'cama', desc: 'Tira manchas, odor de xixi e bolinhas. Leva germicida para o que não se vê.', nome: 'Colchão', img: 'colchao', frase: 'meu colchão', alt: 'Colchão branco limpo' },
+  { classe: 'sofa-p', ic: 'sofa', desc: 'Retrátil, fixo ou de canto. Cuidamos da oleosidade, das manchas e do cheiro de pet.', nome: 'Sofá', img: 'cenario', frase: 'meu sofá', alt: 'Sofá creme limpo' },
+  { classe: 'cadeira', ic: 'cad', desc: 'Assento, encosto e verso, com gordura e respingo de comida.', nome: 'Cadeiras', img: 'cadeira', frase: 'minhas cadeiras', alt: 'Cadeira de jantar com assento de tecido' },
+  { classe: 'poltrona', ic: 'polt', desc: 'Do papai, da sala ou do consultório.', nome: 'Poltrona', img: 'poltrona', frase: 'minha poltrona', alt: 'Poltrona azul-marinho' },
+  { classe: 'tapete', ic: 'tap', desc: 'Extraímos a terra e a poeira presas na trama.', nome: 'Tapete', img: 'tapete', frase: 'meu tapete', alt: 'Tapete claro meio enrolado' },
+  { classe: 'carro', ic: 'car', desc: 'Bancos, teto, portas e carpete, até depois de chuva.', nome: 'Banco de carro', img: 'carro', frase: 'os bancos do meu carro', alt: 'Bancos de tecido de um carro' }
 ];
 const TRABALHOS = [
   { img: 't-caneta', id: 'DhLuX51Ruao', titulo: 'Tinta de caneta', texto: 'Dois sofás claros, mais de 5 metros. Saiu mais de 90% da mancha.', alt: 'Assento de sofá claro com manchas de tinta' },
@@ -25,7 +25,7 @@ const ITENS = ['Sofá', 'Colchão', 'Cadeira', 'Poltrona', 'Tapete', 'Banco de c
 const PLURAL = { 'Sofá': 'sofás', 'Colchão': 'colchões', 'Cadeira': 'cadeiras', 'Poltrona': 'poltronas', 'Tapete': 'tapetes', 'Banco de carro': 'bancos de carro' };
 
 $('.estrelas').innerHTML = icone('star').repeat(5);
-$('#pecas').innerHTML = PECAS.map(p => `<a class="${p.classe}" href="${zap(`Olá, Sidinei! Vi o site da Top Clean e quero um orçamento para higienizar ${p.frase}.`)}" aria-label="Pedir preço no WhatsApp: ${p.nome}"><img src="assets/img/${p.img}.webp" alt="${p.alt}" loading="lazy"><span>${p.nome}</span><i>${icone('wa')}</i></a>`).join('');
+$('#pecas').innerHTML = PECAS.map(p => `<a class="${p.classe}" href="${zap(`Olá, Sidinei! Vi o site da Top Clean e quero um orçamento para higienizar ${p.frase}.`)}" aria-label="Pedir preço no WhatsApp: ${p.nome}"><img src="assets/img/${p.img}.webp" alt="${p.alt}" loading="lazy"><span><b>${icone(p.ic)}</b>${p.nome}</span><p>${p.desc}</p><i>${icone('wa')}</i></a>`).join('');
 $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.com/reel/${t.id}/"><div class="q"><img src="assets/img/${t.img}.webp" width="360" height="450" alt="${t.alt}" loading="lazy"></div><h3>${t.titulo}</h3><p>${t.texto}</p><b>Ver o vídeo ${icone('arr')}</b></a></li>`).join('');
 
 // Trabalhos: a dobra prende na tela e a rolagem da página passa os vídeos de lado.
@@ -138,6 +138,63 @@ $('#trilho').innerHTML = TRABALHOS.map(t => `<li><a href="https://www.instagram.
     faixa.addEventListener('input', () => { par.classList.remove('espera'); par.classList.add('arrasta'); poe(faixa.value); });
     if (olho) { par.classList.add('espera'); olho.observe(par); }
   });
+}
+
+// Como funciona em 3D: a rolagem leva a peça pelas quatro etapas.
+// assets/cena3d.js só é baixado perto da dobra; sem WebGL fica a foto do bico.
+{
+  const caixa = $('#cena'), tela = $('canvas', caixa), etapas = [...document.querySelectorAll('.texto dl > div')];
+  const estreita = matchMedia('(max-width:860px)');
+  const solta = matchMedia('(max-width:860px) and (max-height:620px)'); // celular deitado: a peça não fica presa
+  let cena, peca = 'poltrona', roda = 0, visivel = false;
+
+  // Etapa contínua (0 a 4): onde a linha de leitura cruza a lista
+  const onde = () => {
+    if (solta.matches) return 4 * (innerHeight + caixa.offsetHeight - caixa.getBoundingClientRect().bottom) / (caixa.offsetHeight + innerHeight * .25);
+    const y = innerHeight * (estreita.matches ? .8 : .66);
+    const t = etapas.map(e => e.getBoundingClientRect().top);
+    t.push(t[3] + Math.max(t[3] - t[2], 1));
+    if (y <= t[0]) return 0;
+    for (let i = 0; i < 4; i++) if (y < t[i + 1]) return i + (y - t[i]) / (t[i + 1] - t[i]);
+    return 4;
+  };
+  const marca = v => etapas.forEach((e, i) => e.classList.toggle('ativa', i === Math.min(3, Math.floor(v))));
+  const mede = () => cena?.tamanho(caixa.clientWidth, caixa.clientHeight);
+  const laco = ms => {
+    if (!visivel) { roda = 0; return; }
+    const v = onde(); caixa.closest('.processo').classList.toggle('viva', !solta.matches); marca(v); cena.vai(v); cena.anima(ms);
+    roda = requestAnimationFrame(laco);
+  };
+  const liga = () => {
+    try { cena = Cena3D(tela); } catch { return; }
+    cena.peca(peca); mede();
+    caixa.classList.add('pronta');
+    new ResizeObserver(mede).observe(caixa);
+    if (calmo) { cena.vai(3.5); cena.ja(); return; } // parado no meio da limpeza
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if (visivel && !roda) roda = requestAnimationFrame(laco);
+    }).observe(caixa);
+  };
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    const s = document.createElement('script');
+    s.src = 'assets/cena3d.js'; s.onload = liga;
+    document.head.append(s);
+  }, { rootMargin: '1200px' }).observe(caixa);
+
+  caixa.querySelectorAll('[data-peca]').forEach(b => b.onclick = () => {
+    peca = b.dataset.peca;
+    caixa.querySelectorAll('[data-peca]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    cena.peca(peca);
+    if (calmo) cena.ja();
+  });
+  // Arrastar gira a peça; ela volta sozinha
+  let px = null;
+  tela.addEventListener('pointerdown', e => { if (cena && !calmo) { px = e.clientX; cena.segura = true; tela.setPointerCapture(e.pointerId); } });
+  tela.addEventListener('pointermove', e => { if (px !== null) { cena.gira((e.clientX - px) * .008); px = e.clientX; } });
+  ['pointerup', 'pointercancel'].forEach(t => tela.addEventListener(t, () => { px = null; if (cena) cena.segura = false; }));
 }
 
 // Orçamento: monta a mensagem conforme a pessoa marca as peças
