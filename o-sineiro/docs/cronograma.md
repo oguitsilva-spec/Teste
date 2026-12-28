@@ -1,6 +1,6 @@
 # O Sineiro: cronograma
 
-Atualizado em 25 de dezembro de 2026. Decidido pelo Guilherme: lançar no celular com três capítulos, soltar o 4 e o 5 como atualizações, publicar também na Steam, ter loja com dinheiro real e escolhas que levam a vilões e finais diferentes.
+Atualizado em 28 de dezembro de 2026. Decidido pelo Guilherme: lançar no celular com três capítulos, soltar o 4 e o 5 como atualizações, publicar também na Steam (pago, sem loja), ter loja com dinheiro real e escolhas que levam a vilões e finais diferentes.
 
 **Até o lançamento no celular: 32%.** Até o jogo completo, com a Steam: 24%. Antes eram 37% e 29%: nada andou para trás, o jogo é que ficou maior.
 
@@ -41,4 +41,4 @@ O avanço até o lançamento no celular usa só as etapas 1 a 12, que somam peso
 11. **Teste geral:** os dois caminhos em vários celulares, terminar o jogo sem comprar nada, dificuldade do começo ao fim e o teste fechado que o Google pode exigir de contas novas.
 12. **Lançamento no celular:** contas nas lojas, página com imagens e vídeo, política de privacidade, classificação de idade, envio e aprovação.
 13. e 14. **Atualizações:** capítulos completos como os anteriores; o 5 traz os finais. O progresso e as compras de quem já joga precisam continuar valendo.
-15. **Steam:** tirar os anúncios (a Steam não permite), controle, tela cheia, menus sem toque, inglês, conquistas e duração suficiente para o preço. Falta decidir: pago sem loja ou grátis com loja.
+15. **Steam:** tirar os anúncios (a Steam não permite), controle, tela cheia, menus sem toque, inglês, conquistas e retirada da loja com dinheiro real (o que ela vende vira item achado no jogo). Falta decidir a duração: hoje cada capítulo tem de 6 a 10 minutos, pouco para cobrar de US$ 7,99 a 9,99.

@@ -81,7 +81,7 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 **Receita:** o jogo é gratuito no celular e pode ser terminado sem pagar.
 
 - **Loja com dinheiro real** (pedido pelo Guilherme em 25/12/2026): armas, habilidades e outros itens que deixam o jogador mais forte. Sugestão, ainda não aprovada: arma e habilidade novas mudam o jeito de jogar, tudo mostra o que é antes da compra, nada sorteado, e nenhum gigante exige compra.
-- **Steam:** sem anúncios, porque a Steam não permite. Em aberto: pago sem loja ou grátis com loja.
+- **Steam:** sem anúncios, porque a Steam não permite. Decidido pelo Guilherme em 28/12/2026: pago, sem loja com dinheiro real. Preço em estudo, de US$ 7,99 a 9,99.
 
 - **Vídeo opcional com recompensa:** continuar a luta depois de uma derrota ou receber uma pista na exploração.
 - **Compra única:** remove os anúncios e mantém as recompensas.
@@ -102,7 +102,7 @@ Se não passar, a luta muda antes de qualquer gasto com visual.
 
 ## Decisões em aberto
 
-- [ ] Steam: pago sem loja ou grátis com loja
+- [ ] Duração dos capítulos para justificar o preço na Steam
 - [ ] Aprovar os caminhos e os seis finais
 - [ ] Título definitivo e checagem de nome nas lojas
 - [ ] Nomes de Bento e Clara
