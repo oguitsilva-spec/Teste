@@ -27,14 +27,14 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - XP mais devagar (`T.xpNivel`) e dano em qualquer monstro enchendo o poder (pedido em 23/12/2026). O poder pode ser usado fora da luta do gigante, se houver inimigo perto.
 - Publicar também na Steam, com divulgação, depois do celular. Lá o jogo é pago e sem loja com dinheiro real (28/12/2026).
 - Loja com dinheiro real só no celular, vendendo armas, habilidades e itens que dão vantagem ("meio pay to win"). Os limites sugeridos estão em `docs/conceito.md`.
-- Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. A proposta de caminhos está em `docs/conceito.md` e ainda não foi aprovada.
+- Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. Caminhos e seis finais aprovados em 28/12/2026, descritos em `docs/conceito.md`. No protótipo, a escolha fica em `CAMINHO`, `MUDOU` e `G.caminho`.
 
 ## Sugerido e ainda não confirmado por ele
 
 - Nomes Bento, Clara, Anselmo e Brasa.
 - Pixel art de 16 bits (ele tinha pedido algo retrô 8 bits).
 - Celular deitado.
-- Cinco gigantes, três finais, compra única para remover anúncios.
+- Cinco gigantes, compra única para remover anúncios.
 - Motor do jogo final: nada escolhido.
 
 ## Estado atual

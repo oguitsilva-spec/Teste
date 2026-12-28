@@ -18,7 +18,7 @@ A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O joga
 - **Poupar o último gigante:** o que restou do mundo permanece, e Bento segue como o único que se lembra dela.
 - **Final secreto:** quem encontrou as cinco lembranças escondidas toca o sino para devolver tudo. Bento é esquecido no lugar de Clara.
 
-**Caminhos** (pedido pelo Guilherme em 25/12/2026: escolhas que mudam o próximo vilão e o final). Proposta, ainda não aprovada por ele:
+**Caminhos** (pedido pelo Guilherme em 25/12/2026: escolhas que mudam o próximo vilão e o final; proposta aprovada em 28/12/2026). A escolha depois de Brasa já está no protótipo, com a vila e as falas mudando; os capítulos seguintes ainda não:
 
 - **Brasa é sempre o primeiro.** Depois dela, Bento decide o que fazer com a última brasa: devolver à mata leva a Raiz; dar à vila leva a Muralha.
 - **Cada partida enfrenta um dos dois.** Para ver o outro, é preciso jogar de novo. O caminho muda moradores, falas e a habilidade ganha.
@@ -103,7 +103,6 @@ Se não passar, a luta muda antes de qualquer gasto com visual.
 ## Decisões em aberto
 
 - [ ] Duração dos capítulos para justificar o preço na Steam
-- [ ] Aprovar os caminhos e os seis finais
 - [ ] Título definitivo e checagem de nome nas lojas
 - [ ] Nomes de Bento e Clara
 - [ ] Pixel art de 8 ou 16 bits (16 dá mais expressão aos gigantes)
