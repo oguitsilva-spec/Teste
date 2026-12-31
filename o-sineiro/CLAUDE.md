@@ -7,6 +7,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - `docs/conceito.md`: história, gigantes, combate, receita e decisões em aberto. Leia antes de mudar o jogo.
 - `docs/prompts-imagem.md`: prompts do ChatGPT para toda a arte.
 - `prototipo/index.html`: protótipo jogável em um arquivo só, canvas 2D, sem dependências além das fontes.
+- `testes/computador.js`: confere teclado, mouse, controle e o celular (`node testes/computador.js`). No jogo, `usaModo()` troca entre toque, tecla e controle conforme o que o jogador usa.
 - `testes/jogar.py`: robô que joga o protótipo e salva capturas em `testes/capturas/`.
 - `arte/originais/`: imagens que o Guilherme gera no ChatGPT. Nunca altere estes arquivos. O número no nome é o do prompt em `docs/prompts-imagem.md`.
 - `arte/tratadas/`: sprites prontos para o jogo, gerados pelo script abaixo. Não edite à mão.
