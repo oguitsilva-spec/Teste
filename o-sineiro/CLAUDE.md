@@ -7,6 +7,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - `docs/conceito.md`: história, gigantes, combate, receita e decisões em aberto. Leia antes de mudar o jogo.
 - `docs/prompts-imagem.md`: prompts do ChatGPT para toda a arte.
 - `prototipo/index.html`: protótipo jogável em um arquivo só, canvas 2D, sem dependências além das fontes.
+- `testes/capela.js`: confere a capela, a medalha, o terço e se dá para chegar a todo lugar da vila.
 - `testes/computador.js`: confere teclado, mouse, controle e o celular (`node testes/computador.js`). No jogo, `usaModo()` troca entre toque, tecla e controle conforme o que o jogador usa.
 - `testes/jogar.py`: robô que joga o protótipo e salva capturas em `testes/capturas/`.
 - `arte/originais/`: imagens que o Guilherme gera no ChatGPT. Nunca altere estes arquivos. O número no nome é o do prompt em `docs/prompts-imagem.md`.
@@ -23,19 +24,21 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Abertura contando a história no estilo Final Fantasy antigo, mata e masmorra antes do gigante, itens fora das casas, segunda fase da Brasa, bônus à escolha por nível e amuletos.
 - Luta mais curta e mais fácil: ele achou que a vida da Brasa demorava a cair.
 - Chama guardiã atacável a qualquer momento, um pouco mais difícil e soltando itens; a água não pode ser obrigatória nela. Vila com moradores e loja de moedas. Capítulo 2 ainda não.
-- Lançar com três capítulos (Brasa, Raiz e Muralha) e soltar o 4 e o 5 como atualizações.
+- Lançar no celular com três capítulos (Brasa, Raiz e Muralha) e soltar os outros como atualizações.
 - XP por dano, poder que tira uma porcentagem da vida do gigante e casas com armaduras que somam nas habilidades.
 - XP mais devagar (`T.xpNivel`) e dano em qualquer monstro enchendo o poder (pedido em 23/12/2026). O poder pode ser usado fora da luta do gigante, se houver inimigo perto.
 - Publicar também na Steam, com divulgação, depois do celular. Lá o jogo é pago e sem loja com dinheiro real (28/12/2026).
 - Loja com dinheiro real só no celular, vendendo armas, habilidades e itens que dão vantagem ("meio pay to win"). Os limites sugeridos estão em `docs/conceito.md`.
 - Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. Caminhos e seis finais aprovados em 28/12/2026, descritos em `docs/conceito.md`. No protótipo, a escolha fica em `CAMINHO`, `MUDOU` e `G.caminho`.
+- Fé católica dentro da história, sem ser um jogo só para católicos (31/12/2026): a voz no sino como tentação, capela, medalha de São Bento e terço de Clara em sete partes. A capela, a medalha e a primeira parte já estão no protótipo.
+- Sete vilões inspirados nos pecados capitais, de forma subjetiva: o jogo nunca nomeia o pecado. Na Steam, anjos caídos como chefes extras e cerca de 2 horas de jogo. Ajudantes (pets) ao longo da história. Ele ainda tem mais ideias. As propostas de detalhe estão em `docs/conceito.md` e ainda não foram aprovadas.
 
 ## Sugerido e ainda não confirmado por ele
 
 - Nomes Bento, Clara, Anselmo e Brasa.
 - Pixel art de 16 bits (ele tinha pedido algo retrô 8 bits).
 - Celular deitado.
-- Cinco gigantes, compra única para remover anúncios.
+- Compra única para remover anúncios.
 - Motor do jogo final: nada escolhido.
 
 ## Estado atual

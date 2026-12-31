@@ -360,6 +360,27 @@ Using the attached Bento sheet only as style, scale and pixel size reference, cr
 Each person must have a clearly different body shape and silhouette. Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
 ```
 
+### 29. Capela da vila
+
+Substitui o desenho provisório da capela. Anexe a cena da vila (prompt 5) e a folha de objetos (prompt 13b).
+
+```
+Using the attached images only as style, scale and pixel size reference, create one small old stone village chapel for a cold mountain village, seen from the front with the same camera angle as the attached house: terracotta tiled roof, a tall narrow stone facade with a simple golden cross on top, an EMPTY arched opening where the bell should hang, a small stained glass window in blue and red, a wooden door with two stone steps on the right side. Humble, silent, well cared for. Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Square format.
+```
+
+### 30. Altar, medalha e terço
+
+```
+Using the attached image only as style and pixel size reference, create 6 separate objects in two rows of three, evenly spaced, not touching:
+1. a small stone altar with a white cloth, a simple wooden cross and two lit candles
+2. exactly the same altar with the two candles burned out and no flame
+3. a simple wooden church bench seen from behind
+4. a round golden Saint Benedict medal with a plain cross in the center and a small ring on top
+5. a rosary with dark red beads and a golden cross
+6. a short broken piece of the same rosary, with ten beads
+Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no letters, no text. Landscape format.
+```
+
 ## Aprovar e corrigir
 
 Aprove uma imagem quando Bento ou Brasa forem reconhecíveis com ela reduzida ao tamanho em que aparece no celular.

@@ -2,13 +2,13 @@
 
 Dec 22, 2026 · @Guilherme
 
-RPG de ação para Android e iOS, gratuito com anúncios. Um sineiro silencia cinco gigantes para trazer a irmã de volta, e descobre que eles eram a memória do mundo. O título é provisório.
+RPG de ação para Android e iOS, gratuito com anúncios. Um sineiro enfrenta sete vilões para trazer a irmã de volta, e descobre que eles eram a memória do mundo. O título é provisório.
 
 ## História
 
 Bento toca o sino de uma vila no alto da serra. Um dia a irmã, Clara, some, e só ele se lembra de que ela existiu.
 
-Uma voz dentro do sino oferece um acordo: silenciar os cinco gigantes, um em cada era, e Clara volta. Bento aceita sem perguntar o que eles são.
+Uma voz dentro do sino oferece um acordo: silenciar os gigantes, um em cada era, e Clara volta. Bento aceita sem perguntar o que eles são.
 
 A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O jogador percebe antes de Bento que os gigantes guardavam a memória do mundo. O último guarda a lembrança de Clara.
 
@@ -16,7 +16,7 @@ A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O joga
 
 - **Silenciar o último gigante:** Clara volta, mas não sabe quem é Bento, e a vila está vazia.
 - **Poupar o último gigante:** o que restou do mundo permanece, e Bento segue como o único que se lembra dela.
-- **Final secreto:** quem encontrou as cinco lembranças escondidas toca o sino para devolver tudo. Bento é esquecido no lugar de Clara.
+- **Final secreto:** quem encontrou as sete partes do terço de Clara toca o sino para devolver tudo. Bento é esquecido no lugar de Clara.
 
 **Caminhos** (pedido pelo Guilherme em 25/12/2026: escolhas que mudam o próximo vilão e o final; proposta aprovada em 28/12/2026). A escolha depois de Brasa já está no protótipo, com a vila e as falas mudando; os capítulos seguintes ainda não:
 
@@ -24,7 +24,16 @@ A cada vitória, algo desaparece da vila: uma música, uma rua, um amigo. O joga
 - **Cada partida enfrenta um dos dois.** Para ver o outro, é preciso jogar de novo. O caminho muda moradores, falas e a habilidade ganha.
 - **Os caminhos se juntam em Engrenagem e Eco**, que mudam conforme as escolhas.
 - **Seis finais:** cada um dos três finais acima tem uma versão por caminho.
-- **O final secreto pede as cinco lembranças,** que ficam guardadas de uma partida para a outra. Só chega lá quem jogou os dois caminhos.
+- **O final secreto pede as sete partes do terço,** que ficam guardadas de uma partida para a outra. Só chega lá quem jogou os dois caminhos.
+
+**Fé católica na história** (pedido e aprovado pelo Guilherme em 31/12/2026). O jogo não é só para católicos: nada é explicado nem pregado, e quem reconhece, reconhece.
+
+- **A voz no sino é a tentação.** Promete Clara de volta em troca de um mal. É ela o último vilão.
+- **Capela da vila**, de onde saiu o sino de Bento. Perde algo a cada vitória.
+- **Medalha de São Bento:** amuleto, protege do primeiro golpe de cada luta. É a primeira pista sobre a voz.
+- **Terço de Clara:** em sete partes, uma por vilão, no modelo da Coroa das Sete Dores. É a lembrança escondida de cada capítulo.
+- **Final secreto:** com o terço inteiro, Bento devolve tudo e aceita ser esquecido no lugar da irmã.
+- **Limites sugeridos:** medalha, terço e bênção nunca são vendidos; missa, hóstia e sacramentos não viram poder; ninguém é obrigado a rezar para avançar. Um padre ou catequista deve ler os textos antes do lançamento.
 
 ## Como se joga
 
@@ -50,7 +59,7 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 - **Grande Badalada:** o dano em qualquer inimigo enche o poder, e a carga acumulada vai junto para a luta do gigante. Também pode ser usada na mata e na masmorra: apaga as fagulhas em volta e tira cerca de um quarto da vida da chama guardiã. Cheio, ele tira 15% da vida total do gigante. Com o fogo aceso, os golpes comuns tiram só 20% do normal.
 - **Armaduras:** luvas (+25% de dano), casaco (+2 corações), botas (mais velocidade e esquiva) e capuz (sino mais rápido e poder que enche mais). Luvas e casaco estão nas casas, e as botas, na mata. O capuz vem de Anselmo, para quem mostrar a fita de Clara. Com as quatro, o poder tira 20%.
 - **Bônus de nível:** a cada nível, o jogo para e o jogador escolhe um de três bônus sorteados entre oito.
-- **Amuletos:** cinco, um por vez, cada um com ganho e custo. Um na vila, um baú na mata, um da chama guardiã, um na masmorra e um na loja.
+- **Amuletos:** seis, um por vez, cada um com ganho e custo. Um na vila, a medalha na capela, um baú na mata, um da chama guardiã, um na masmorra e um na loja.
 - **Moradores:** Tomé, Rosa e Nico perderam um objeto na mata ou na masmorra. Devolver rende forja, um coração ou moedas. Depois que Brasa cai, eles esquecem as histórias.
 - **Moedas, loja e forja:** potes, fagulhas, baús e a guardiã soltam moedas. Jacinta vende poção, óleo de sino, mapa e um amuleto. Tomé melhora o martelo três vezes; a última pede a Brasa viva da guardiã.
 - **Fogueiras:** também levam Bento de volta à vila, e a da vila leva à última usada.
@@ -61,15 +70,33 @@ Cada vitória libera uma habilidade nova. O nível sobe só com o dano causado n
 - **Poções e potes:** potes quebráveis dão poção ou XP. A poção cura dois corações.
 - **Esquiva perfeita:** esquivar no último instante deixa a cena lenta e enche o poder.
 
-## Os cinco gigantes
+## Os sete vilões
 
-| Gigante | Era | Como vencer | O que some da vila |
-| --- | --- | --- | --- |
-| Brasa | Primeira fogueira | Atrair o gigante até a água para apagar a armadura de fogo | As histórias contadas à noite |
-| Raiz | Floresta antiga | Fazer os braços prenderem no chão e cortar as raízes | A praça e sua árvore |
-| Muralha | Reino de pedra | Usar as investidas dele para quebrar a própria couraça | A rua onde Bento cresceu |
-| Engrenagem | Cidade a vapor | Tocar o sino no ritmo das máquinas para travá-las | A música e o melhor amigo |
-| Eco | Fim do tempo | Enfrentar os golpes do próprio Bento, repetidos com atraso | A lembrança de Clara |
+Pedido do Guilherme em 31/12/2026: sete, como os pecados capitais, de forma subjetiva. **O jogo nunca diz a palavra.** O mal aparece no jeito de lutar, no cenário e nas falas. Cada gigante guarda uma lembrança do mundo e adoeceu de um mal dos homens. Os cinco primeiros nomes já existiam; Véu, a Voz como vilã e a coluna "mal por trás" são proposta, ainda não aprovada.
+
+| Vilão | Mal por trás (só para nós) | Como se percebe | Como vencer | O que some da vila |
+| --- | --- | --- | --- | --- |
+| Brasa | Ira | Quanto mais apanha, mais rápida e descuidada fica | Atrair até a água para apagar o fogo | As histórias contadas à noite |
+| Raiz | Preguiça | Tudo em volta dorme; parar perto dela deixa Bento lento | Fazer os braços prenderem no chão e cortar as raízes | A praça e sua árvore |
+| Muralha | Avareza | Guarda atrás de si tudo o que os outros perderam | Usar as investidas dela para quebrar a couraça | A rua onde Bento cresceu |
+| Engrenagem | Gula | Engole o cenário para crescer | Tocar o sino no ritmo para travá-la | A música e o melhor amigo |
+| Véu | Luxúria, tratada como desejo que engana | Mostra a Bento o que ele mais quer ver, e é falso | Achar a verdadeira entre as ilusões, pelo som do sino | Os rostos nos retratos |
+| Eco | Inveja | Copia Bento e quer o lugar dele | Enfrentar os próprios golpes, com atraso | A lembrança de Clara |
+| A Voz | Soberba | Nunca aceita um não | Recusar o acordo: calar o próprio sino | Depende do final |
+
+Raiz e Muralha continuam sendo escolha: cada partida enfrenta seis dos sete. O terço completo pede os dois caminhos.
+
+**Anjos caídos, só na Steam** (pedido do Guilherme). Proposta: três chefes opcionais, servos da Voz, belos e educados. Cada um oferece um atalho antes da luta; aceitar dá força e fecha o final secreto. Nomes inventados, não os da Bíblia.
+
+**Ajudantes** (pedido do Guilherme: pets que acompanham o herói). Proposta: um por vez, achados na história e não comprados, cada um com uma ajuda pequena.
+
+- **Cão da serra:** late quando há segredo perto e distrai inimigos.
+- **Pomba:** mostra o caminho e, uma vez por luta, traz uma poção.
+- **Corvo:** pega moedas longe e revela pontos fracos. Lembra o corvo que, na tradição, ajudou São Bento.
+- **Burrinho:** leva mais poções e guarda uma vida extra.
+- Na loja do celular entram só aparências diferentes para eles.
+
+**Duração na Steam:** meta do Guilherme de cerca de 2 horas. Uma partida com seis vilões de 15 minutos e três anjos caídos de 10 dá esse total; o segundo caminho aumenta para quem quiser ver tudo.
 
 ## Visual e receita
 
@@ -102,7 +129,9 @@ Se não passar, a luta muda antes de qualquer gasto com visual.
 
 ## Decisões em aberto
 
-- [ ] Duração dos capítulos para justificar o preço na Steam
+- [ ] Preço na Steam para cerca de 2 horas de jogo
+- [ ] Aprovar a tabela dos sete vilões, os anjos caídos e os ajudantes
+- [ ] Revisão dos textos de fé por um padre ou catequista
 - [ ] Título definitivo e checagem de nome nas lojas
 - [ ] Nomes de Bento e Clara
 - [ ] Pixel art de 8 ou 16 bits (16 dá mais expressão aos gigantes)

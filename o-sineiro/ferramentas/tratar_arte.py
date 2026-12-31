@@ -247,6 +247,50 @@ for y in range(H-1):                                                            
 cg *= np.clip((my-17.5)/2, 0, 1)[..., None]*1; cg += escuro*(1-np.clip((my-17.5)/2, 0, 1))[..., None]
 chao_gruta = Image.fromarray(cg.clip(0, 255).astype(np.uint8)).quantize(40, dither=0)
 
+# ---------- capela, medalha, terço e altar: provisórios, desenhados aqui até chegar a arte dos prompts 29 e 30 ----------
+ESC = [23, 14, 33]
+def tela(h, w): return np.zeros((h, w, 4), np.uint8)
+def pinte(s, y0, x0, y1, x1, c): s[y0:y1, x0:x1] = [*c, 255]
+def contorno(s):
+    m = s[..., 3] > 0; v = np.zeros_like(m); v[1:] |= m[:-1]; v[:-1] |= m[1:]; v[:, 1:] |= m[:, :-1]; v[:, :-1] |= m[:, 1:]; s[v & ~m] = [*ESC, 255]
+def cruz(s, y, x, h, c, e=2):                                    # (y, x) é o topo; e = grossura
+    pinte(s, y, x, y+h, x+e, c); pinte(s, y+h//4, x-h//4, y+h//4+e, x+e+h//4, c)
+casa = pecas['casa'][0]; TOPO = 42; s = tela(casa.shape[0]+TOPO, casa.shape[1]); q = casa.copy()
+q[10:28, 19:41] = casa[10:28, 60:82]; q[:10] = 0                   # sai a chaminé
+v = q[..., :3].astype(int); telha = (v[..., 2] > v[..., 0]+14) & (np.arange(q.shape[0])[:, None] < 50) & (q[..., 3] > 0)
+q[telha, :3] = np.stack([v[..., 2]*.98, v[..., 0]*.82, v[..., 0]*.72], 2)[telha].clip(0, 255).astype(np.uint8)
+v = q[..., :3].astype(int); luz = (v[..., 0] > 200) & (v[..., 2] < 110); luz[:, :28] = False; yy, xx = np.mgrid[0:q.shape[0], 0:q.shape[1]]
+for c, m in (([92, 140, 206], (xx < 37) == (yy < 63)), ([206, 78, 86], (xx < 37) != (yy < 63))): q[luz & m, :3] = c      # vitral
+s[TOPO:] = q
+par = casa[56:88, 10:26]; fr = tela(TOPO+50, 34); fr[:] = np.tile(par, (3, 3, 1))[:fr.shape[0], :34]                      # frente alta, de pedra
+yy, xx = np.mgrid[0:fr.shape[0], 0:34]; d = np.abs(xx-16.5); fr[yy < 14+(d-3)*1.05] = 0
+vao = (d < 7.5) & (yy > 32) & (yy < 56) & ((yy > 40) | (np.hypot(d, yy-40) < 7.5)); borda = (d < 10) & (yy > 29) & (yy < 59) & ((yy > 40) | (np.hypot(d, yy-40) < 10.2))
+fr[borda] = [176, 141, 155, 255]; fr[vao] = [31, 24, 48, 255]                                                            # o lugar do sino, vazio
+pinte(fr, 34, 15, 38, 19, [92, 54, 42]); contorno(fr); fr[14:, 0] = fr[14:, 33] = [*ESC, 255]; fr[:28, 0] = fr[:28, 33] = 0
+m = fr[..., 3] > 0; s[:TOPO+50, 55:89][m] = fr[m]; c = tela(20, 16); cruz(c, 2, 7, 15, [242, 209, 120]); contorno(c); m = c[..., 3] > 0; s[:20, 64:80][m] = c[m]
+pecas['capela'] = (s, pecas['casa'][1])
+yy, xx = np.mgrid[0:46, 0:42]; s = tela(46, 42); d = np.hypot(xx-20.5, yy-26.5)                                            # medalha
+s[d < 18] = [*ESC, 255]; s[d < 16.5] = [201, 138, 44, 255]; s[d < 14] = [242, 193, 78, 255]; s[d < 12.6] = [214, 158, 60, 255]
+s[(d < 16.5) & (d > 14) & (xx+yy < 40)] = [255, 232, 160, 255]; pinte(s, 17, 19, 37, 23, [122, 74, 30]); pinte(s, 25, 11, 29, 31, [122, 74, 30])
+for y, x in ((20, 13), (20, 27), (32, 13), (32, 27)): pinte(s, y, x, y+2, x+2, [122, 74, 30])
+o = np.hypot(xx-20.5, yy-6); s[(o < 6) & (yy < 10)] = [*ESC, 255]; s[(o < 4.6) & (yy < 10)] = [201, 138, 44, 255]; s[o < 2.2] = 0; pecas['i_medalha'] = (s, 21.0)
+s = tela(48, 42)                                                                                                         # terço
+for i in range(17):
+    a = i/17*2*np.pi+np.pi/2; y, x = 15+np.sin(a)*12, 20.5+np.cos(a)*16; b = np.hypot(np.mgrid[0:48, 0:42][1]-x, np.mgrid[0:48, 0:42][0]-y); r = 3.1 if i else 3.8
+    s[b < r+1] = np.where(s[b < r+1][:, 3:] > 0, s[b < r+1], [*ESC, 255]); s[b < r] = [196, 62, 74, 255] if i else [242, 193, 78, 255]; s[b < 1.2] = [240, 150, 150, 255]
+c = tela(20, 16); cruz(c, 2, 7, 16, [242, 209, 120], 3); contorno(c); m = c[..., 3] > 0; s[28:48, 13:29][m] = c[m]; pecas['i_terco'] = (s, 21.0)
+for k, acesa in (('altar', True), ('altarx', False)):                                                                    # altar, com e sem as velas
+    s = tela(66, 72); pinte(s, 34, 6, 64, 66, [124, 98, 116]); pinte(s, 38, 10, 62, 62, [98, 74, 96]); pinte(s, 30, 2, 36, 70, [168, 134, 150])
+    pinte(s, 29, 6, 34, 66, [236, 226, 214]); pinte(s, 34, 26, 54, 46, [236, 226, 214]); pinte(s, 51, 26, 53, 46, [214, 158, 60]); cruz(s, 38, 35, 11, [176, 62, 70])
+    cruz(s, 3, 34, 27, [122, 74, 42] if acesa else [84, 66, 64], 4)
+    for x in (12, 56):
+        pinte(s, 26, x-2, 29, x+6, [201, 138, 44]); pinte(s, 14 if acesa else 19, x, 26, x+4, [240, 228, 200])
+        if acesa: pinte(s, 7, x+1, 13, x+3, [255, 160, 60]); pinte(s, 9, x, 13, x+4, [255, 208, 96])
+    contorno(s); pecas[k] = (s, 36.0)
+s = tela(26, 60); pinte(s, 4, 2, 10, 58, [122, 70, 58]); pinte(s, 4, 2, 6, 58, [156, 94, 72]); pinte(s, 13, 2, 18, 58, [140, 82, 64])                 # banco
+for x in (4, 51): pinte(s, 2, x, 25, x+5, [92, 54, 52])
+contorno(s); pecas['banco'] = (s, 30.0)
+
 # ---------- folha única ----------
 L = 800; x = y = alt = 0; pos = {}
 for k, (s, a) in sorted(pecas.items(), key=lambda q: -q[1][0].shape[0]):
