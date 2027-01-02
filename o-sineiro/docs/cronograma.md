@@ -1,8 +1,8 @@
 # O Sineiro: cronograma
 
-Atualizado em 31 de dezembro de 2026. Decidido pelo Guilherme: lançar no celular com três capítulos, soltar os outros quatro como atualizações, publicar também na Steam (pago, sem loja), ter loja com dinheiro real e escolhas que levam a vilões e finais diferentes, sete vilões, anjos caídos na Steam e ajudantes.
+Atualizado em 2 de janeiro de 2027. Decidido pelo Guilherme: lançar no celular com três capítulos, soltar os outros quatro como atualizações, publicar também na Steam (pago, sem loja), ter loja com dinheiro real e escolhas que levam a vilões e finais diferentes, sete vilões, anjos caídos na Steam e ajudantes.
 
-**Até o lançamento no celular: 31%.** Até o jogo completo, com a Steam: 19%. Com cinco vilões eram 33% e 25%: nada andou para trás, o jogo é que ficou maior.
+**Até o lançamento no celular: 32%.** Até o jogo completo, com a Steam: 20%. Com cinco vilões eram 33% e 25%: nada andou para trás, o jogo é que ficou maior.
 
 As porcentagens são estimativas. O total soma o avanço de cada etapa multiplicado pelo peso dela. As datas supõem cerca de 5 horas do Guilherme por semana. O que mais pesa no prazo é gerar arte, testar com pessoas e a aprovação das lojas, não a programação.
 
@@ -17,7 +17,7 @@ As porcentagens são estimativas. O total soma o avanço de cada etapa multiplic
 | 7 | Capítulo 2, Raiz | 10 | 0% | 08/03 a 04/04 |
 | 8 | Capítulo 3, Muralha | 10 | 0% | 05/04 a 02/05 |
 | 9 | Escolhas e caminhos | 6 | 15% | 03/05 a 16/05 |
-| 10 | Ajudantes (pets) | 5 | 0% | 17/05 a 30/05 |
+| 10 | Ajudantes (pets) | 5 | 25% | 17/05 a 30/05 |
 | 11 | Loja com dinheiro real, anúncios e desafio diário | 8 | 0% | 31/05 a 27/06 |
 | 12 | Teste geral e ajustes | 5 | 0% | 28/06 a 18/07 |
 | 13 | **Lançamento no celular**, com três capítulos | 3 | 0% | 19/07 a 08/08 |
@@ -41,7 +41,7 @@ O avanço até o lançamento no celular usa só as etapas 1 a 13, que somam peso
 7. **Capítulo 2:** região, masmorra, chefe menor, gigante com duas fases, lembrança escondida, mudança na vila, habilidade nova, arte e som.
 8. **Capítulo 3:** o mesmo do 2. Os dois precisam funcionar logo depois de Brasa, com a mesma dificuldade, porque a escolha do jogador decide qual vem.
 9. **Escolhas e caminhos:** a primeira escolha, depois de Brasa, já funciona no protótipo. Faltam os outros momentos de decisão, memória das escolhas, falas que mudam, um fecho provisório para cada caminho e a opção de jogar de novo mantendo as lembranças.
-10. **Ajudantes:** o primeiro, o cão, pode entrar já no protótipo; depois os outros, com arte, som e o que cada um faz.
+10. **Ajudantes:** o cão Fubá já está no protótipo, com desenho provisório (arte 31); faltam os outros três, com arte, som e o que cada um faz.
 11. **Loja e receita:** itens e preços, compra pelo sistema de cada loja, restaurar compras, vídeo opcional, compra que remove anúncios e desafio diário. Conferir com um contador como receber e declarar.
 12. **Teste geral:** os dois caminhos em vários celulares, terminar o jogo sem comprar nada, dificuldade do começo ao fim e o teste fechado que o Google pode exigir de contas novas.
 13. **Lançamento no celular:** contas nas lojas, página com imagens e vídeo, política de privacidade, classificação de idade, envio e aprovação.

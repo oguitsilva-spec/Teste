@@ -90,7 +90,7 @@ Raiz e Muralha continuam sendo escolha: cada partida enfrenta seis dos sete. O t
 
 **Ajudantes** (pedido do Guilherme: pets que acompanham o herói). Proposta: um por vez, achados na história e não comprados, cada um com uma ajuda pequena.
 
-- **Cão da serra:** late quando há segredo perto e distrai inimigos.
+- **Fubá, o cão (já no protótipo, aprovado em 02/01/2027):** vira-lata caramelo que era de Clara e o único que não a esqueceu. Dorme perto da fogueira da vila até ser chamado. Fareja baús, objetos perdidos, casas e a fita; late e distrai um inimigo por cerca de 2 segundos (a cada 14 na guardiã e em Brasa, a cada 6 nas fagulhas). Nunca se machuca. Na vila, dá para fazer carinho. Nome sugerido, falta confirmar.
 - **Pomba:** mostra o caminho e, uma vez por luta, traz uma poção.
 - **Corvo:** pega moedas longe e revela pontos fracos. Lembra o corvo que, na tradição, ajudou São Bento.
 - **Burrinho:** leva mais poções e guarda uma vida extra.

@@ -8,6 +8,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - `docs/prompts-imagem.md`: prompts do ChatGPT para toda a arte.
 - `prototipo/index.html`: protótipo jogável em um arquivo só, canvas 2D, sem dependências além das fontes.
 - `testes/capela.js`: confere a capela, a medalha, o terço e se dá para chegar a todo lugar da vila.
+- `testes/cao.js`: confere o Fubá (chamar, seguir, farejar, distrair, carinho e salvamento). O comportamento dele está em `passoCao` e os números em `CAO`.
 - `testes/computador.js`: confere teclado, mouse, controle e o celular (`node testes/computador.js`). No jogo, `usaModo()` troca entre toque, tecla e controle conforme o que o jogador usa.
 - `testes/jogar.py`: robô que joga o protótipo e salva capturas em `testes/capturas/`.
 - `arte/originais/`: imagens que o Guilherme gera no ChatGPT. Nunca altere estes arquivos. O número no nome é o do prompt em `docs/prompts-imagem.md`.
@@ -31,7 +32,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Loja com dinheiro real só no celular, vendendo armas, habilidades e itens que dão vantagem ("meio pay to win"). Os limites sugeridos estão em `docs/conceito.md`.
 - Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. Caminhos e seis finais aprovados em 28/12/2026, descritos em `docs/conceito.md`. No protótipo, a escolha fica em `CAMINHO`, `MUDOU` e `G.caminho`.
 - Fé católica dentro da história, sem ser um jogo só para católicos (31/12/2026): a voz no sino como tentação, capela, medalha de São Bento e terço de Clara em sete partes. A capela, a medalha e a primeira parte já estão no protótipo.
-- Sete vilões inspirados nos pecados capitais, de forma subjetiva: o jogo nunca nomeia o pecado. Na Steam, anjos caídos como chefes extras e cerca de 2 horas de jogo. Ajudantes (pets) ao longo da história. Ele ainda tem mais ideias. As propostas de detalhe estão em `docs/conceito.md` e ainda não foram aprovadas.
+- Sete vilões inspirados nos pecados capitais, de forma subjetiva: o jogo nunca nomeia o pecado. Na Steam, anjos caídos como chefes extras e cerca de 2 horas de jogo. Ajudantes (pets) ao longo da história; o primeiro, o cão Fubá, já está no protótipo (02/01/2027). Ele ainda tem mais ideias. As propostas de detalhe estão em `docs/conceito.md` e ainda não foram aprovadas.
 
 ## Sugerido e ainda não confirmado por ele
 

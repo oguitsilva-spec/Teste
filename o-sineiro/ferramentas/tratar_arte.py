@@ -291,6 +291,41 @@ s = tela(26, 60); pinte(s, 4, 2, 10, 58, [122, 70, 58]); pinte(s, 4, 2, 6, 58, [
 for x in (4, 51): pinte(s, 2, x, 25, x+5, [92, 54, 52])
 contorno(s); pecas['banco'] = (s, 30.0)
 
+# ---------- Fubá, o cão: provisório, até chegar a arte do prompt 31 ----------
+def elip(s, cy, cx, ry, rx, c, sob=None):                        # elipse; sob = só pinta em cima do que já existe
+    yy, xx = np.mgrid[0:s.shape[0], 0:s.shape[1]]; m = ((yy-cy)/ry)**2+((xx-cx)/rx)**2 <= 1
+    if sob is not None: m &= s[..., 3] > 0
+    s[m] = [*c, 255]
+CAR, CLA, ESU, BRA = [204, 134, 70], [232, 172, 104], [158, 94, 52], [240, 214, 170]
+def perna(s, y0, x, y1, x1, c):                                   # do ombro (y0, x) até o pé (y1, x1)
+    for y in range(y0, y1+1):
+        k = (y-y0)/max(1, y1-y0); a = round(x+(x1-x)*k); pinte(s, y, a, y+1, a+5, c)
+    pinte(s, y1-1, x1, y1+1, x1+6, BRA)
+def cabeca(s, y, x, dorme=False):                                 # (y, x) é o centro da cabeça, olhando para a direita
+    elip(s, y, x, 8.5, 9, CAR); elip(s, y-3.5, x+.5, 4, 6.5, CLA); elip(s, y+3, x+8, 4.3, 6.5, BRA); elip(s, y-.5, x+6, 3, 5, CAR)
+    pinte(s, y, x+12, y+3, x+16, ESC); pinte(s, y+5, x+6, y+6, x+12, ESU)
+    if dorme: pinte(s, y-1, x+3, y, x+7, ESC)
+    else: pinte(s, y-3, x+3, y+1, x+6, ESC); pinte(s, y-3, x+3, y-2, x+4, [255, 255, 255])
+    elip(s, y+1, x-6, 8, 4, ESU); elip(s, y-2, x-6.5, 4, 2.4, [180, 112, 60])
+def coleira(s, y, x):
+    for i in range(9): pinte(s, y+i, x+(i+1)//3, y+i+1, x+(i+1)//3+4, [196, 52, 62])
+    elip(s, y+10.5, x+5, 2.9, 2.9, [242, 193, 78]); pinte(s, y+10, x+5, y+12, x+6, [122, 74, 30])
+for k, (a, b, c, d, r) in {'cao0': (0, 0, 0, 0, 0), 'cao1': (7, -6, -7, 6, 1), 'cao2': (-6, 5, 6, -5, -1)}.items():      # em pé e dois passos
+    s = tela(48, 66); q = 1 if r > 0 else 0
+    for i in range(13): elip(s, 21-i*1.05-q, 11-i*.55-(i*r*.12), 2.6, 2.6, ESU if i < 4 else CAR if i < 10 else BRA)     # rabo
+    perna(s, 30, 15, 45, 15+c, ESU); perna(s, 30, 36, 45, 36+d, ESU)
+    elip(s, 26-q, 27, 8.5, 18, CAR); elip(s, 22-q, 26, 4, 15, CLA); elip(s, 32-q, 29, 3, 11, BRA); elip(s, 23-q, 41, 9, 7, CAR)
+    perna(s, 28, 11, 46, 11+a, CAR); perna(s, 28, 40, 46, 40+b, CAR); cabeca(s, 14-q, 47); coleira(s, 18-q, 38); contorno(s); pecas[k] = (s, 30.0)
+s = tela(48, 54)                                                  # sentado
+for i in range(12): elip(s, 43-i*.5, 13-i*.9, 2.5, 2.5, CAR if i < 8 else BRA)
+elip(s, 36, 19, 10, 10, CAR); elip(s, 27, 25, 13, 8, CAR); elip(s, 24, 21, 9, 4, CLA); elip(s, 30, 30, 9, 4, BRA)
+perna(s, 28, 25, 45, 25, ESU); perna(s, 28, 29, 46, 30, CAR); elip(s, 38, 17, 7, 7.5, CLA); elip(s, 39, 18, 6.5, 7, CAR); pinte(s, 44, 14, 47, 26, BRA)
+cabeca(s, 13, 33); coleira(s, 19, 25); contorno(s); pecas['caos'] = (s, 23.0)
+s = tela(32, 60)                                                  # dormindo, enrolado
+elip(s, 19, 25, 11, 22, CAR); elip(s, 13, 23, 5.5, 16, CLA); elip(s, 25, 12, 5, 9, ESU); cabeca(s, 21, 41, True)
+for i in range(20): elip(s, 27.5, 9+i*1.25, 2.3, 2.3, CAR if i < 15 else BRA)
+coleira(s, 17, 31); contorno(s); pecas['caod'] = (s, 28.0)
+
 # ---------- folha única ----------
 L = 800; x = y = alt = 0; pos = {}
 for k, (s, a) in sorted(pecas.items(), key=lambda q: -q[1][0].shape[0]):

@@ -381,6 +381,17 @@ Using the attached image only as style and pixel size reference, create 6 separa
 Pixel art, large clean square pixels, dark outline, maximum 40 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no letters, no text. Landscape format.
 ```
 
+### 31. Fubá, o cão
+
+Substitui o desenho provisório. Anexe a captura do jogo com o cão e a folha do Bento (para o tamanho do pixel).
+
+```
+Using the attached images only as style, scale and pixel size reference, create a sprite sheet of ONE small Brazilian caramel mutt dog: short golden-brown fur, cream muzzle, belly and tail tip, darker floppy ears, thin but friendly, red collar with one small golden bell. The same dog in every pose, always seen from the side and facing right. Two rows of four, evenly spaced, not touching:
+row 1: standing; walking step 1; walking step 2; walking step 3
+row 2: sitting and looking up; barking with front legs low; sleeping curled up; sniffing the ground
+Pixel art, large clean square pixels, dark outline, maximum 24 colors, no anti-aliasing. Solid flat magenta #FF00FF background, no shadow, no text. Landscape format.
+```
+
 ## Aprovar e corrigir
 
 Aprove uma imagem quando Bento ou Brasa forem reconhecíveis com ela reduzida ao tamanho em que aparece no celular.
