@@ -7,4 +7,4 @@ xcrun simctl boot "$S"; xcrun simctl bootstatus "$S" -b
 xcrun simctl install "$S" ios/saida/Build/Products/Debug-iphonesimulator/App.app
 xcrun simctl launch "$S" $ID; sleep 20
 xcrun simctl io "$S" screenshot saida/iphone-inicio.png
-xcrun simctl spawn "$S" launchctl list | grep $ID
+xcrun simctl spawn "$S" launchctl list | grep $ID && echo "iphone certo"
