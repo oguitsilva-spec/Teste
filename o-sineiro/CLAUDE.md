@@ -7,6 +7,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - `docs/conceito.md`: história, gigantes, combate, receita e decisões em aberto. Leia antes de mudar o jogo.
 - `docs/prompts-imagem.md`: prompts do ChatGPT para toda a arte.
 - `prototipo/index.html`: protótipo jogável em um arquivo só, canvas 2D, sem dependências além das fontes.
+- `app/`: aplicativos da demo. Electron no computador (`computador.js`), Capacitor no Android e no iPhone. `monta.js` copia o protótipo para `www/`; as pastas `android/` e `ios/` são geradas e não vão para o git. O GitHub Actions monta e abre os três a cada envio. Precisa de Node 24.
 - `testes/capela.js`: confere a capela, a medalha, o terço e se dá para chegar a todo lugar da vila.
 - `testes/cao.js`: confere o Fubá (chamar, seguir, farejar, distrair, carinho e salvamento). O comportamento dele está em `passoCao` e os números em `CAO`.
 - `testes/computador.js`: confere teclado, mouse, controle e o celular (`node testes/computador.js`). No jogo, `usaModo()` troca entre toque, tecla e controle conforme o que o jogador usa.
@@ -33,6 +34,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. Caminhos e seis finais aprovados em 28/12/2026, descritos em `docs/conceito.md`. No protótipo, a escolha fica em `CAMINHO`, `MUDOU` e `G.caminho`.
 - Fé católica dentro da história, sem ser um jogo só para católicos (31/12/2026): a voz no sino como tentação, capela, medalha de São Bento e terço de Clara em sete partes. A capela, a medalha e a primeira parte já estão no protótipo.
 - Sete vilões inspirados nos pecados capitais, de forma subjetiva: o jogo nunca nomeia o pecado. Na Steam, anjos caídos como chefes extras e cerca de 2 horas de jogo. Ajudantes (pets) ao longo da história; o primeiro, o cão Fubá, já está no protótipo (02/01/2027). Ele ainda tem mais ideias. As propostas de detalhe estão em `docs/conceito.md` e ainda não foram aprovadas.
+- Contas nas lojas no CPF dele (02/01/2027).
 - Demo do capítulo 1 na Steam, no Android e no iPhone até o fim de janeiro de 2027 (pedido em 02/01/2027). Plano, prazos das lojas e limites em `docs/plano-demo.md`. O jogo não pode depender de internet: as letras ficam embutidas em `<style id="letras">`, com as licenças em `docs/licencas/`.
 
 ## Sugerido e ainda não confirmado por ele
