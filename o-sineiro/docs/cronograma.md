@@ -4,6 +4,8 @@ Atualizado em 2 de janeiro de 2027. Decidido pelo Guilherme: lançar no celular 
 
 **Até o lançamento no celular: 32%.** Até o jogo completo, com a Steam: 20%. Com cinco vilões eram 33% e 25%: nada andou para trás, o jogo é que ficou maior.
 
+**Prioridade de janeiro: a demo do capítulo 1** nas três lojas, em `plano-demo.md`. Ela antecipa as etapas 4, 5 e 6; as datas da etapa 7 em diante serão revistas quando a demo sair.
+
 As porcentagens são estimativas. O total soma o avanço de cada etapa multiplicado pelo peso dela. As datas supõem cerca de 5 horas do Guilherme por semana. O que mais pesa no prazo é gerar arte, testar com pessoas e a aprovação das lojas, não a programação.
 
 | # | Etapa | Peso | Pronto | Período |

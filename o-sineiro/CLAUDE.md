@@ -33,6 +33,7 @@ RPG de ação para Android e iOS, gratuito com anúncios. Título provisório. R
 - Escolhas do jogador levam a vilões e finais diferentes; Brasa é sempre o primeiro. Caminhos e seis finais aprovados em 28/12/2026, descritos em `docs/conceito.md`. No protótipo, a escolha fica em `CAMINHO`, `MUDOU` e `G.caminho`.
 - Fé católica dentro da história, sem ser um jogo só para católicos (31/12/2026): a voz no sino como tentação, capela, medalha de São Bento e terço de Clara em sete partes. A capela, a medalha e a primeira parte já estão no protótipo.
 - Sete vilões inspirados nos pecados capitais, de forma subjetiva: o jogo nunca nomeia o pecado. Na Steam, anjos caídos como chefes extras e cerca de 2 horas de jogo. Ajudantes (pets) ao longo da história; o primeiro, o cão Fubá, já está no protótipo (02/01/2027). Ele ainda tem mais ideias. As propostas de detalhe estão em `docs/conceito.md` e ainda não foram aprovadas.
+- Demo do capítulo 1 na Steam, no Android e no iPhone até o fim de janeiro de 2027 (pedido em 02/01/2027). Plano, prazos das lojas e limites em `docs/plano-demo.md`. O jogo não pode depender de internet: as letras ficam embutidas em `<style id="letras">`, com as licenças em `docs/licencas/`.
 
 ## Sugerido e ainda não confirmado por ele
 
